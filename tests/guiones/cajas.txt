@@ -1,0 +1,42 @@
+# Varias cajas: abrir cada bolsa en la suya, repartir piezas, quitar y deshacer (con clics reales)
+elige 72046
+raton 124 860
+clic
+cuenta 1 41
+raton 166 860
+clic
+raton 430 700
+clic
+cuenta 1 41
+cuenta 2 130
+tecla n
+cuenta 3 0
+coge 303526
+raton 200 806
+clic
+cuenta 3 1
+cuenta 1 40
+espera 0 0
+tecla ctrl+z
+cuenta 3 0
+cuenta 1 41
+raton 116 806
+clic
+coge 4163334
+raton 158 806
+clic
+cuenta 2 131
+coge 416226
+tecla escape
+mayus 1
+tecla 3
+mayus 0
+cuenta 3 3
+cuenta 1 37
+tecla v
+raton 580 330
+raton 284 806
+clic
+cuenta 2 168
+tecla ctrl+z
+cuenta 1 37

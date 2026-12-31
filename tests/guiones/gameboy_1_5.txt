@@ -1,0 +1,73 @@
+# Arma los pasos 1 a 5 de la Game Boy y comprueba cada posición
+elige 72046
+abrir 1
+vista 0 20 0 -.5 .75 700
+paso 1
+coge 303526
+apunta 0 0 0
+clic
+en 303526 0 0 0
+coge 265326
+tecla e
+apunta 70 8 0
+clic
+en 265326 70 8 0
+espera 2 2
+paso 2
+coge 265326
+tecla q
+apunta -70 8 0
+clic
+en 265326 -70 8 0
+coge 265326
+apunta 0 8 -30
+clic
+en 265326 0 8 -30
+espera 4 4
+paso 3
+coge 4163334
+apunta 0 32 -20
+clic
+en 4163334 0 32 -20
+coge 416226
+apunta 0 32 10
+clic
+en 416226 0 32 10
+coge 416226
+apunta 0 32 30
+clic
+en 416226 0 32 30
+espera 7 7
+paso 4
+coge 6313116
+apunta -20 56 -30
+clic
+en 6313116 -20 56 -30
+coge 6313116
+apunta 20 56 -30
+clic
+en 6313116 20 56 -30
+espera 9 9
+paso 5
+coge 614126
+apunta -70 56 -30
+clic
+en 614126 -70 56 -30
+coge 614126
+apunta -50 56 -30
+clic
+en 614126 -50 56 -30
+coge 614126
+apunta 50 56 -30
+clic
+en 614126 50 56 -30
+coge 614126
+apunta 70 56 -30
+clic
+en 614126 70 56 -30
+espera 13 13
+foto gb5.png
+tam 1000 600
+foto gbp.png
+menu
+foto gbm.png

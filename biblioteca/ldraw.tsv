@@ -1,0 +1,252 @@
+# forma	pieza LDraw	orientación (0-23, vacía = automática)	desplazamiento
+agujeros_barra	85940
+aleta	10190
+anillo_embrague	18947
+antena	63965a
+arco_concavo	18653
+baldosa 1 1	3070b
+baldosa 2 1	3069b
+baldosa 2 2	3068b
+baldosa 3 1	63864
+baldosa 3 2	26603
+baldosa 4 1	2431
+baldosa 4 2	87079
+baldosa 4 2 DIAL2	87079
+baldosa 4 2 ROTULO	87079
+baldosa 6 1	6636
+baldosa 6 2	69729
+baldosa 6 2 DIAL1	69729
+baldosa 8 1	4162
+baldosa_clip	15712
+baldosa_clips	65886	20	0,8,0
+baldosa_macarron	27925
+baldosa_macarron OFF	27925
+baldosa_macarron ON	27925
+baldosa_redonda11	98138
+baldosa_redonda22	15535
+barra 3	87994
+barra_tope 2	78258
+base_barco	2654b
+bisagra_hembra	30553
+bisagra_macho	41532
+bloque_lateral	99206
+bombilla	58176
+casquillo	3713
+conector_doble	45590
+conector_eje 2	59443
+conector_eje 3	18948
+cono	59900
+cubo_3ejes	57585
+curva_corte 1	11477
+curva_corte 2	15068
+curva_doble11	49307
+curva_inv 1	24201
+curva_inv 2	32803
+curva_inv_alta	1750
+curva_plataforma 1	6091
+curva_plataforma 4	6081
+disco	2723
+eje 2	32062
+eje 3	4519
+eje 4	3705
+eje3_pin	18651
+eje_bola	2736
+eje_centro 4	99008
+eje_tope 3	24316
+eje_tope 5	15462
+eje_tope 8	55013
+engranaje 12	32270
+engranaje 16	18946
+engranaje 20	18575
+engranaje 8	10928
+engranaje_conico	6589
+esc_abajo 1 1 2	79389
+esc_abajo 2 2 2	44728
+esc_abajo 2 4 2	93274
+esc_arriba 1 1 1	36840
+esc_arriba 1 1 2	73825
+esc_arriba 2 2 1	99780
+esc_arriba 2 2 2	99207
+esc_centrada	41682	6
+faro	4070
+goma	85543
+ladrillo 1 1	3005
+ladrillo 10 1	6111
+ladrillo 12 1	6112
+ladrillo 2 1	3004
+ladrillo 3 1	3622
+ladrillo 4 1	3010
+ladrillo 6 1	3009
+ladrillo 8 1	3008
+ladrillo_abierto	86996
+ladrillo_alto 120	46212a
+ladrillo_alto 72	22886
+ladrillo_asa	2921
+ladrillo_eje	73230
+ladrillo_esquina	2357
+ladrillo_lateral 1	87087
+ladrillo_lateral 2	11211
+ladrillo_lateral 4	30414
+ladrillo_macarron	3063b
+ladrillo_redondo22	92947
+ladrillo_sonido	blender
+ladrillo_technic 2	3700
+ladrillo_technic 4	3701
+ladrillo_technic_placa	73109
+ladrillo_tronco	30136
+leva_naranja	35188
+leva_oval	6575b
+lingote	99563
+media_baldosa	1745
+medio_casquillo	32123b
+panel 2 48	87552
+panel 2 72	87544
+panel 4 48	14718
+panel_bajo 2	4865b
+panel_bajo 2 AM_FM	4865b
+panel_bajo 4	15207
+panel_curvo	71682
+patin	11253
+pin2	2780
+pin3	6558
+pin_agujero	65487
+pin_bola	6628
+pin_eje	3749	2
+placa 1 1	3024
+placa 10 1	4477
+placa 10 2	3832
+placa 10 4	3030
+placa 12 1	60479
+placa 12 2	2445
+placa 12 4	3029
+placa 14 2	91988
+placa 16 8	92438
+placa 2 1	3023b
+placa 2 2	3022
+placa 3 1	3623
+placa 3 2	3021
+placa 4 1	3710
+placa 4 2	3020
+placa 4 4	3031
+placa 6 1	3666
+placa 6 2	3795
+placa 6 4	3032
+placa 8 1	3460
+placa 8 2	3034
+placa 8 6	3036
+placa_2studs 3	34103
+placa_2studs 4	92593
+placa_agujeros 4	3709b
+placa_agujeros 6	32001
+placa_asa	48336
+placa_asa_redonda	26047
+placa_barra	30043
+placa_borde44	6179
+placa_clip	44861
+placa_cuna	24307
+placa_curva33	68568
+placa_escalera	4175
+placa_esq_redonda33	30357
+placa_esquina 2	2420
+placa_esquina 3	77844
+placa_pin_abajo	18677
+placa_pin_arriba	11458
+placa_redonda12	35480
+placa_redonda22	4032b
+placa_riel 2	32028
+placa_riel 8	4510
+porta_clip	11090
+rampa30	85984
+rampa45	3040b
+rampa_corte	28192
+rampa_doble	1762	0
+rampa_inv33	4287c
+rampa_inv45 2	3660b
+rampa_inv_corte	2310
+redonda11	6141
+redonda11_abierta	85861
+redonda_barra	20482
+rejilla	2412b
+rotula	32474	5
+saltador12	15573
+saltador22	87580
+separador	96874
+sinfin	73763
+tubo_antena	37762
+tuerca	73764	0
+varita	36752a
+viga_L	32526
+viga_eje_pin	60483
+viga_fina_4	32449
+viga_fina_ejes 2	41677
+altavoz	blender
+arco13	4490	0
+arco_curvo12	5907	0
+baldosa 3 1 SOUND	63864
+baldosa 4 1 EXT	2431
+baldosa 4 2 PHONES	87079
+baldosa 6 1 DOT	6636
+baldosa 6 1 NINTENDO	6636
+baldosa 6 2 CARTUCHO	69729
+baldosa 6 6	10202
+baldosa 8 1 CONTRAST	4162
+baldosa 8 1 OFFON	4162
+baldosa 8 1 VOL	4162
+baldosa 8 6 TAPA	6320
+baldosa_2studs22	33909	0
+baldosa_cuarto	25269
+baldosa_esquina	14719
+baldosa_pin22	2460	0
+baldosa_redonda22_lisa MONEDA	14769	0
+boton	blender
+cristal66	42509	0
+curva_plataforma_baja 1	5841	0
+curva_plataforma_baja 4	5842	0
+curva_plataforma_esquina	5846
+disco15	blender
+esc_abajo 1 1 1	36841	0
+esc_arriba 2 4 2	7452	0
+esc_panel	4585	14
+esquina_curva22	5924
+ladrillo 1 1 A	3005
+ladrillo 1 1 BATTERY	3005
+ladrillo 2 2	3003
+ladrillo 4 2	3001
+ladrillo_columna	2453b	0
+ladrillo_curvo12	37352
+ladrillo_lateral_alto	32952	0
+ladrillo_medio_lateral	3386	0
+ladrillo_ranura	2653	0	0,24,0
+ladrillo_redondo11	3062b	0
+ladrillo_technic11	6541	0
+ladrillo_technic12_2	32000	0
+marco_ventana66	42205	0
+neumatico	3139b	0
+pantalla MARIO	blender
+pantalla NINTENDO	blender
+pantalla ZELDA	blender
+placa 5 1	78329
+placa 6 6	3958
+placa 8 4	3035
+placa11_clip_lado	61252	0
+placa12_clip_lado	11476	0
+placa_bisagra2	44302b	0
+placa_bisagra34	44570	0
+placa_borde46	6180	0
+placa_clip_lado	63868	0
+placa_cruz	15397	0
+placa_esquina_redonda22	79491
+placa_hueco23	73831	0
+placa_lateral26	87609	0
+placa_marco44	64799	0
+placa_pin_rueda	21445	0
+placa_punta26	18980	0
+placa_redonda1 3	77850	0
+placa_redonda1 4	77845	0
+rampa18	5404	22
+rampa18 SELECT	5404	22
+rampa18 START	5404	22
+rampa45_8	4445	0
+rampa75	3684c	0
+redonda_barra_lado	32828	0
+saltador_redondo22	18674	0

@@ -1,0 +1,110 @@
+# Arma los pasos 1 a 7 del manual por el mismo camino que ratón y teclado, y comprueba dónde queda cada pieza
+abrir 1
+vista -100 0 110 -.6 .8 1100
+paso 1
+coge 6211476
+apunta 0 0 0
+clic
+en 6211476 0 0 0
+coge 6221607
+apunta -20 8 -10
+clic
+en 6221607 -20 8 -10
+espera 2 2
+paso 2
+coge 4211067
+tecla q
+apunta -20 8 120
+clic
+en 4211067 -20 8 120
+espera 3 3
+paso 3
+coge 6211476
+tecla x
+apunta -10 16 40
+clic
+en 6211476 0 0 40
+coge 6211476
+apunta -10 16 80
+clic
+en 6211476 0 0 80
+coge 6211476
+apunta -10 16 120
+clic
+en 6211476 0 0 120
+coge 6211476
+apunta -10 16 160
+clic
+en 6211476 0 0 160
+coge 6211476
+apunta -10 16 200
+clic
+en 6211476 0 0 200
+coge 6211476
+apunta -10 16 240
+clic
+en 6211476 0 0 240
+espera 9 9
+paso 4
+coge 6187008
+tecla x q
+apunta 0 16 10
+clic
+en 6187008 0 16 10
+coge 6051511
+tecla q
+apunta 10 16 60
+clic
+en 6051511 10 16 60
+coge 4211356
+tecla q
+apunta 10 16 120
+clic
+en 4211356 10 16 120
+coge 4560183
+tecla q
+apunta 0 16 200
+clic
+en 4560183 0 16 200
+espera 13 13
+paso 5
+coge 6094066
+tecla x
+apunta -180 0 180
+clic
+en 6094066 -180 0 180
+espera 14 14
+paso 6
+coge 4211481
+tecla x
+apunta -80 8 250
+clic
+en 4211481 -80 8 250
+coge 6211969
+apunta -190 8 250
+clic
+en 6211969 -190 8 250
+coge 6211969
+apunta -290 8 250
+clic
+en 6211969 -290 8 250
+espera 17 17
+paso 7
+coge 6133611
+apunta -100 16 250
+clic
+en 6133611 -100 16 250
+espera 18 18
+tecla f
+foto paso7.png
+# mover el conjunto entero y deshacer
+mayus 1
+apunta -180 8 180
+clic
+mayus 0
+apunta 100 0 500
+clic
+espera 18 18
+tecla ctrl+z
+en 6133611 -100 16 250
+en 6094066 -180 0 180

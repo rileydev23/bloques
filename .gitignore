@@ -1,0 +1,10 @@
+/build/
+/build_*/
+__pycache__/
+# Los manuales son de cada persona: nunca se suben
+/manuales/*
+!/manuales/LEEME.txt
+/sets/*/manual/
+/sets/*/portada.jpg
+*.pdf
+*.sav

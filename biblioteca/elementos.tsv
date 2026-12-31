@@ -1,0 +1,407 @@
+# elemento	forma	color
+6052864	rotula	blanco
+407001	faro	blanco
+6345886	ladrillo_eje	blanco
+302401	placa 1 1	blanco
+6337079	esc_arriba 1 1 2	blanco
+4544140	goma	blanco
+6210272	placa_redonda12	blanco
+6371416	viga_fina_ejes 2	blanco
+6357680	barra_tope 2	blanco
+6174937	placa_asa_redonda	blanco
+403201	placa_redonda22	blanco
+6210076	lingote	blanco
+6347309	placa_clip	blanco
+4121932	rampa45	blanco
+6051511	saltador12	blanco
+302301	placa 2 1	blanco
+300401	ladrillo 2 1	blanco
+6458097	rampa_inv_corte	blanco
+6166894	rampa_corte	blanco
+6117940	esc_abajo 2 2 2	blanco
+6097637	esc_arriba 2 2 2	blanco
+6250019	esc_centrada	blanco
+6317345	placa_escalera	blanco
+6047220	curva_corte 2	blanco
+6126046	saltador22	blanco
+362301	placa 3 1	blanco
+6110019	arco_concavo	blanco
+4550745	placa_esq_redonda33	blanco
+6158058	esc_abajo 2 4 2	blanco
+6360072	viga_fina_4	blanco
+301001	ladrillo 4 1	blanco
+4143254	ladrillo_lateral 4	blanco
+243101	baldosa 4 1	blanco
+6428165	placa_esquina 3	blanco
+366601	placa 6 1	blanco
+663601	baldosa 6 1	blanco
+6332042	baldosa 6 2	blanco
+379501	placa 6 2	blanco
+346001	placa 8 1	blanco
+300801	ladrillo 8 1	blanco
+4501853	placa_riel 8	blanco
+447701	placa 10 1	blanco
+611101	ladrillo 10 1	blanco
+611201	ladrillo 12 1	blanco
+4514842	placa 12 1	blanco
+6146217	panel_bajo 2	rojo
+362321	placa 3 1	rojo
+4533742	baldosa 3 1	rojo
+6474268	varita	rojo
+6189130	baldosa 3 2	rojo
+6215539	redonda_barra	rojo
+6271820	casquillo	rojo
+6177500	patin	rojo
+407021	faro	rojo
+6278441	curva_doble11	rojo
+6360104	pin_bola	rojo
+4142865	eje 2	rojo
+6100930	engranaje 16	rojo
+4513174	conector_eje 2	rojo
+6167483	baldosa_redonda22	lima
+6335185	conector_eje 3	lima
+4565452	engranaje_conico	arena
+4666579	pin_eje	arena
+4121921	placa 3 1	arena
+4666999	eje_centro 4	arena
+614123	redonda11	azul
+6396479	engranaje 12	azul
+6360123	viga_fina_ejes 2	azul
+4206482	pin_eje	azul
+6299413	pin3	azul
+6271167	medio_casquillo	amarillo
+4624985	ladrillo_lateral 1	amarillo
+4519010	conector_eje 2	amarillo
+6130007	eje 3	amarillo
+302124	placa 3 2	amarillo
+6507868	bombilla	naranja_t
+6135494	eje_tope 3	marron
+6159763	eje_tope 5	marron
+6168646	redonda11_abierta	negro
+4529236	cono	negro
+302426	placa 1 1	negro
+307026	baldosa 1 1	negro
+6335317	esc_arriba 1 1 2	negro
+6210270	placa_redonda12	negro
+6173124	agujeros_barra	negro
+6024730	ladrillo_redondo22	negro
+4278359	base_barco	negro
+6279875	pin2	negro
+4198367	conector_doble	negro
+4512363	conector_eje 2	negro
+6172936	aleta	negro
+302326	placa 2 1	negro
+6156991	lingote	negro
+4593678	panel 2 48	negro
+241226	rejilla	negro
+6147050	curva_inv 1	negro
+6047276	curva_corte 1	negro
+6114987	placa_pin_arriba	negro
+6020193	esc_arriba 2 2 1	negro
+6271542	bisagra_macho	negro
+4218868	disco	negro
+242026	placa_esquina 2	negro
+235726	ladrillo_esquina	negro
+6211476	curva_inv 2	negro
+6417813	tuerca	negro
+6089119	eje3_pin	negro
+362226	ladrillo 3 1	negro
+362326	placa 3 1	negro
+4558170	baldosa 3 1	negro
+370526	eje 4	negro
+243126	baldosa 4 1	negro
+6115117	panel 4 48	negro
+6254045	placa_2studs 4	negro
+6092570	panel_bajo 4	negro
+371026	placa 4 1	negro
+6360129	baldosa_clips	negro
+302026	placa 4 2	negro
+4142823	viga_L	negro
+366626	placa 6 1	negro
+379526	placa 6 2	negro
+3200126	placa_agujeros 6	negro
+6146220	panel_bajo 2	negro
+300826	ladrillo 8 1	negro
+416226	baldosa 8 1	negro
+346026	placa 8 1	negro
+303226	placa 6 4	negro
+303426	placa 8 2	negro
+447726	placa 10 1	negro
+303626	placa 8 6	negro
+303026	placa 10 4	negro
+244526	placa 12 2	negro
+302926	placa 12 4	negro
+6094066	placa 16 8	negro
+6307452	rotula	naranja
+6472962	baldosa_clip	naranja
+6227330	leva_naranja	naranja
+6240515	separador	naranja
+6244796	faro	cristal
+6252041	placa 1 1	cristal
+6253231	panel 2 48	cristal
+6507949	panel 2 72	cristal
+6251285	ladrillo_alto 120	cristal
+6355025	porta_clip	gris
+4529241	cono	gris
+6168647	redonda11_abierta	gris
+6284071	baldosa_redonda11	gris
+4211415	baldosa 1 1	gris
+4211399	placa 1 1	gris
+6170569	ladrillo_asa	gris
+6362975	esc_abajo 1 1 2	gris
+6443149	eje_bola	gris
+6420741	media_baldosa	gris
+4568637	rampa30	gris
+4550325	ladrillo_tronco	gris
+6282142	pin_agujero	gris
+4657459	ladrillo_lateral 2	gris
+6265089	viga_eje_pin	gris
+6134378	lingote	gris
+6146223	panel_bajo 2	gris
+6483027	panel_bajo 2 AM_FM	gris
+4211398	placa 2 1	gris
+4211414	baldosa 2 1	gris
+6168633	placa_pin_abajo	gris
+4211440	ladrillo_technic 2	gris
+4654580	esc_arriba 2 2 2	gris
+6507810	rampa_doble	gris
+4502595	cubo_3ejes	gris
+4244627	placa_asa	gris
+4211353	placa_esquina 2	gris
+6326478	ladrillo_technic_placa	gris
+4211413	baldosa 2 2	gris
+6483026	baldosa_macarron ON	gris
+6163990	baldosa_macarron	gris
+6483025	baldosa_macarron OFF	gris
+4567448	ladrillo_macarron	gris
+6211969	placa_2studs 3	gris
+6118827	esc_abajo 2 4 2	gris
+4211396	placa 3 2	gris
+6163477	placa_cuna	gris
+4211568	placa_riel 2	gris
+4558169	baldosa 3 1	gris
+4211441	ladrillo_technic 4	gris
+4211356	baldosa 4 1	gris
+4211445	placa 4 1	gris
+6071299	panel_bajo 4	gris
+6173095	placa_barra	gris
+6383110	placa_curva33	gris
+4560183	baldosa 4 2	gris
+6483023	baldosa 4 2 DIAL2	gris
+6483024	baldosa 4 2 ROTULO	gris
+4211549	baldosa 6 1	gris
+4211438	placa 6 1	gris
+4211393	ladrillo 6 1	gris
+4211837	placa_borde44	gris
+6483022	baldosa 6 2 DIAL1	gris
+6417811	sinfin	gris
+4211481	baldosa 8 1	gris
+4211425	placa 8 1	gris
+4211498	placa_riel 8	gris
+4251149	placa 10 1	gris
+4211522	ladrillo 12 1	gris
+6396480	engranaje 20	azul_osc
+6284596	baldosa_redonda11	gris_osc
+6012451	engranaje 8	gris_osc
+4211098	ladrillo 1 1	gris_osc
+6435043	esc_abajo 1 1 2	gris_osc
+6225494	esc_arriba 1 1 1	gris_osc
+6221607	placa_redonda12	gris_osc
+4211042	placa_redonda22	gris_osc
+4211095	ladrillo_tronco	gris_osc
+6168776	rampa_corte	gris_osc
+6331866	lingote	gris_osc
+4211063	placa 2 1	gris_osc
+6344754	placa_clip	gris_osc
+6019987	placa_pin_arriba	gris_osc
+6117972	esc_abajo 2 2 2	gris_osc
+6285244	placa_escalera	gris_osc
+6146321	placa_asa	gris_osc
+4210759	leva_oval	gris_osc
+6310596	barra 3	gris_osc
+4211094	placa 2 2	gris_osc
+4211068	rampa_inv33	gris_osc
+6118832	esc_abajo 2 4 2	gris_osc
+6187008	baldosa 3 2	gris_osc
+6257592	placa_2studs 4	gris_osc
+4227398	placa_agujeros 4	gris_osc
+4243831	placa 4 4	gris_osc
+4499858	eje_tope 8	gris_osc
+4210998	placa 8 1	gris_osc
+4211008	baldosa 8 1	gris_osc
+6133611	placa 12 1	gris_osc
+4211067	placa 12 2	gris_osc
+6100931	anillo_embrague	gris_osc
+6000970	placa 14 2	gris_osc
+6271538	bisagra_hembra	gris_osc
+6215606	placa 1 1	cuero
+6177146	baldosa 1 1	cuero
+6218358	rampa30	cuero
+6218360	placa 2 1	cuero
+6021997	baldosa 2 1	cuero
+6312473	curva_corte 2	cuero
+6474265	panel_curvo	cuero
+6102998	baldosa 4 1	cuero
+6167700	placa 4 1	cuero
+6102995	baldosa 6 1	cuero
+6347603	placa 8 1	cuero
+6474266	esc_abajo 1 1 2	cuero
+6336564	tubo_antena	plata
+6474270	antena	plata
+6322819	baldosa_redonda11	celeste
+6119126	curva_corte 2	celeste
+6070756	rampa_inv45 2	celeste
+6070757	placa 4 1	celeste
+4619815	ladrillo_lateral 1	aqua
+6058016	placa 1 1	aqua
+6481909	ladrillo_abierto	aqua
+4616211	rampa30	aqua
+6146701	placa 2 1	aqua
+6328085	ladrillo_alto 72	aqua
+6022032	ladrillo 2 1	aqua
+6133247	baldosa 2 1	aqua
+6411361	curva_plataforma 1	aqua
+6135112	ladrillo_alto 120	aqua
+6470182	bloque_lateral	aqua
+6474261	ladrillo_technic 2	aqua
+6474269	curva_inv_alta	aqua
+6218162	ladrillo 4 1	aqua
+6102537	baldosa 4 1	aqua
+6138662	placa 4 2	aqua
+6474267	curva_plataforma 4	aqua
+6242256	baldosa 4 2	aqua
+6146702	placa 6 1	aqua
+6227921	ladrillo 6 1	aqua
+6488969	ladrillo_sonido	aqua
+6355730	placa 10 2	aqua
+6474259	esc_arriba 2 2 1	aqua
+6447501	barra_tope 2	arena
+6284577	baldosa_redonda11	amarillo
+6248971	placa_redonda12	amarillo
+614126	redonda11	negro
+6551139	engranaje_conico	negro
+4548180	rampa30	negro
+306926	baldosa 2 1	negro
+302126	placa 3 2	negro
+6439175	placa_esquina 3	negro
+4560182	baldosa 4 2	negro
+6318582	baldosa 6 2	negro
+6210271	placa_redonda12	verde
+4157120	placa_esquina 2	verde
+4109679	ladrillo 3 1	verde
+4107758	placa 3 1	verde
+366628	placa 6 1	verde
+6223506	redonda_barra	verde_claro
+6343326	placa 2 1	verde_vivo
+6395814	placa 4 1	verde_vivo
+6013102	placa 2 1	verde_osc
+6020923	placa 4 1	verde_osc
+4211152	placa 3 1	marron
+6335328	esc_arriba 1 1 1	gris
+6510058	media_baldosa	gris
+4211388	ladrillo 2 1	gris
+4211350	rejilla	gris
+4593679	panel 2 48	gris
+6117967	esc_abajo 2 2 2	gris
+4211397	placa 2 2	gris
+4514846	placa 12 1	gris
+6569663	pin3	gris
+6551141	tuerca	gris
+4211429	placa 3 1	gris
+6129340	arco_concavo	gris
+4645412	placa_esq_redonda33	gris
+6171894	baldosa 3 2	gris
+4211394	ladrillo 4 1	gris
+6257593	placa_2studs 4	gris
+6537857	curva_plataforma_baja 4	gris
+6539831	curva_plataforma_baja 1	gris
+6318584	baldosa 6 2	gris
+4210719	placa 1 1	gris_osc
+4210848	baldosa 1 1	gris_osc
+6000606	esc_arriba 2 2 1	gris_osc
+6469463	bloque_lateral	gris_osc
+4211104	ladrillo 3 1	gris_osc
+4211001	placa 4 1	gris_osc
+4211065	placa 4 2	gris_osc
+4210651	baldosa 6 1	gris_osc
+6190252	redonda11	oro
+6069887	placa 1 1	oro
+6501308	esc_arriba 1 1 1	oro
+4490599	rejilla	oro
+6177535	placa_esquina 2	cuero
+6431822	placa_esquina 3	cuero
+6237231	baldosa_redonda22_lisa MONEDA	gris
+300121	ladrillo 4 2	rojo
+4211387	ladrillo 2 2	gris
+303526	placa 8 4	negro
+4525858	placa 6 6	lima
+6343854	placa 5 1	cuero
+6147337	baldosa 6 6	gris_osc
+6540620	baldosa 8 6 TAPA	gris
+6384112	redonda_barra_lado	rojo
+6346804	placa_clip_lado	rojo
+6354568	placa_clip_lado	gris
+6424674	ladrillo_medio_lateral	negro
+6212077	baldosa_2studs22	gris
+6228923	ladrillo_lateral_alto	gris_osc
+6456718	placa_redonda1 4	gris
+6463591	placa_redonda1 4	marron
+6428168	placa_redonda1 3	negro
+6284379	placa11_clip_lado	oro
+6176433	baldosa_cuarto	gris
+6313116	placa12_clip_lado	negro
+4521187	placa_bisagra2	gris_osc
+6266281	placa_bisagra34	gris_osc
+6421522	placa_hueco23	gris
+6336665	placa_hueco23	cuero
+6569357	placa_esquina_redonda22	gris
+6227184	ladrillo_curvo12	gris
+6569356	curva_plataforma_esquina	gris
+6172869	ladrillo_redondo11	magenta
+6195325	saltador_redondo22	negro
+6393567	saltador_redondo22	aqua
+6492305	ladrillo_abierto	marron
+6065824	baldosa_esquina	gris
+4211541	ladrillo_technic12_2	gris
+4210639	ladrillo_technic11	gris_osc
+4210690	ladrillo_columna	gris_osc
+6413106	esc_abajo 1 1 1	gris_osc
+6313191	baldosa_pin22	negro
+6007896	rampa75	negro
+6097283	placa_cruz	negro
+265326	ladrillo_ranura	negro
+4163334	rampa45_8	negro
+6223291	placa_marco44	arena
+6133852	placa_punta26	verde
+6401210	placa_lateral26	gris_osc
+4211838	placa_borde46	gris
+4645397	arco13	gris
+6493586	rampa18	gris
+6540622	rampa18 START	gris
+6540623	rampa18 SELECT	gris
+6511024	cristal66	cristal
+6563948	marco_ventana66	gris_osc
+6549523	arco_curvo12	gris_osc
+6395349	placa_pin_rueda	gris
+6541316	neumatico	gris_osc
+6508151	disco15	blanco
+6592858	boton	magenta
+6501710	esquina_curva22	gris
+6569354	esc_panel	gris
+6546601	esc_arriba 2 4 2	gris
+6567190	altavoz	gris
+6540618	baldosa 6 1 NINTENDO	gris
+6540616	baldosa 6 2 CARTUCHO	gris_osc
+6540617	baldosa 4 2 PHONES	gris
+6567193	baldosa 4 1 EXT	gris
+6567192	baldosa 8 1 CONTRAST	gris
+6567194	baldosa 8 1 VOL	gris
+6540621	baldosa 8 1 OFFON	gris
+6540614	baldosa 6 1 DOT	gris_osc
+6540615	baldosa 3 1 SOUND	gris_osc
+6567191	ladrillo 1 1 A	gris
+6540619	ladrillo 1 1 BATTERY	gris_osc
+6568579	pantalla MARIO	gris_osc
+6568580	pantalla ZELDA	gris_osc
+6568577	pantalla NINTENDO	gris_osc
+4529240	cono	gris_osc

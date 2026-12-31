@@ -1,0 +1,39 @@
+# Arma dos conjuntos aparte, toma uno entero con el modo conjunto y lo acopla sobre el otro
+elige 72046
+abrir 1
+vista 0 20 60 -.5 .75 900
+coge 303526
+apunta 0 0 0
+clic
+coge 265326
+apunta 0 0 200
+clic
+en 265326 0 0 200
+coge 265326
+apunta 0 24 200
+clic
+en 265326 0 24 200
+tecla c
+apunta 0 40 200
+foto j0.png
+clic
+mano 2
+apunta 0 8 0
+foto j1.png
+clic
+mano 0
+apunta 0 40 0
+foto j2.png
+clic
+mano 3
+tecla escape
+mano 0
+tecla c
+apunta 0 44 0
+clic
+mano 1
+tecla escape
+mayus 1
+apunta 0 44 0
+clic
+mano 3

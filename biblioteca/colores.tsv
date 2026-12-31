@@ -1,0 +1,25 @@
+# id	nombre	r	g	b	alfa	metal	código LDraw
+blanco	Blanco	244	244	244	1	0	15
+rojo	Rojo	180	0	0	1	0	4
+arena	Arena	215	186	140	1	0	19
+azul	Azul	30	90	168	1	0	1
+amarillo	Amarillo	250	200	10	1	0	14
+naranja_t	Naranja transparente	240	143	28	0.65	0	57
+marron	Marrón rojizo	95	49	9	1	0	70
+negro	Negro	32	33	36	1	0	0
+naranja	Naranja	214	121	35	1	0	25
+cristal	Transparente	252	252	252	0.32	0	47
+gris	Gris claro	150	150	150	1	0	71
+gris_osc	Gris oscuro	100	100	100	1	0	72
+lima	Lima	165	202	24	1	0	27
+celeste	Azul celeste	104	195	226	1	0	322
+azul_osc	Celeste oscuro	70	155	195	1	0	321
+cuero	Nougat	170	125	85	1	0	84
+aqua	Aqua claro	211	242	234	1	0	323
+plata	Plata metalizada	176	172	170	1	1	80
+verde	Verde	0	133	43	1	0	2
+verde_vivo	Verde vivo	88	171	65	1	0	10
+verde_osc	Verde oscuro	0	69	26	1	0	288
+verde_claro	Verde amarillento	226	249	154	1	0	326
+magenta	Magenta	144	31	118	1	0	26
+oro	Oro perla	170	127	46	1	1	297
