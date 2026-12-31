@@ -9,6 +9,7 @@
 #include <fstream>
 #include <map>
 #include <sstream>
+#include "intro.h"
 #include "pdf.h"
 #include "render.h"
 #include "ui.h"
@@ -99,6 +100,23 @@ struct App {
   }
   void abrirCarpeta() { std::error_code ec; fs::create_directories(manuales, ec); string u = "file:///"; for (unsigned char c : fs::absolute(manuales).generic_string()) if (isalnum(c) || strchr("/:.-_~", c)) u += (char)c; else u += fmt("%%%02X", c); if (SDL_OpenURL(u.c_str())) di("La carpeta es " + manuales); }
   void elegir(const Ficha& f) { if (f.pdf.empty()) di(f.pega.empty() ? "Falta su manual: deja " + f.manual + " en la carpeta manuales" : f.pega); else elegido = f.id; }
+  // Pantalla de inicio: se arma la palabra, y la última imagen sube como un telón que descubre el menú. Cualquier tecla o clic la salta.
+  Intro in; Render ri; float tIn = -1, telon = -1; GLuint tTel = 0, fTel = 0; int wTel = 0, hTel = 0;
+  bool enIntro() const { return tIn >= 0; }
+  void empezarIntro() { Mundo x; if (!x.cargarFormas(raiz, Intro::formas())) return; in.armar(); if (ri.iniciar(x)) { tIn = 0; telon = -1; } else ri.liberar(); sucio = true; }
+  void saltarIntro() { if (enIntro() && telon < 0) telon = 0; sucio = true; }
+  void acabarIntro() { tIn = telon = -1; ri.liberar(); if (tTel) { glDeleteTextures(1, &tTel); glDeleteFramebuffers(1, &fTel); tTel = fTel = 0; } sucio = true; }
+  void escenaIntro() {
+    std::vector<std::vector<Inst>> f(Intro::formas().size()); for (auto& B : in.b) { if (tIn <= B.cae) continue; Pose p = Intro::pose(B, tIn); f[B.forma].push_back({{p.q.x, p.q.y, p.q.z, p.q.w}, {p.t.x, p.t.y, p.t.z}, 1, {B.rgb.x, B.rgb.y, B.rgb.z}, 0}); }
+    float k = clampf(tIn / (in.fin + Intro::PAUSA), 0, 1); k = k * k * (3 - 2 * k); Camara c; c.c = {0, 78, 0}; c.yaw = lerpf(-.55f, -.16f, k); c.pitch = lerpf(.34f, .20f, k); c.dist = fmaxf(1750 * H / W * 1.12f, 1000) * lerpf(1.12f, 1, k);
+    ri.tam(W, H); ri.escena(f, c, 0, 0, W, H);
+  }
+  void cuadroIntro(float dt) {
+    if (telon < 0) { float a = tIn; tIn += dt; bool toca = false; for (auto& B : in.b) toca |= a < B.cae + Intro::VUELO && tIn >= B.cae + Intro::VUELO; if (toca) so.golpe(420, .06f, .09f); anim = true; ratonNuevo = false; escenaIntro(); if (tIn > in.fin + Intro::PAUSA) telon = 0; return; }
+    if (!tTel) { escenaIntro(); wTel = W; hTel = H; glGenTextures(1, &tTel); glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, tTel); glBindFramebuffer(GL_FRAMEBUFFER, 0); glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, 0, 0, W, H, 0); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); glGenFramebuffers(1, &fTel); glBindFramebuffer(GL_FRAMEBUFFER, fTel); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tTel, 0); glBindFramebuffer(GL_FRAMEBUFFER, 0); }
+    telon += dt / Intro::TELON; if (telon >= 1) { acabarIntro(); menu(); return; }
+    menu(); int y = int(H * telon * telon * (3 - 2 * telon)); glBindFramebuffer(GL_READ_FRAMEBUFFER, fTel); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0); glDisable(GL_SCISSOR_TEST); glBlitFramebuffer(0, 0, wTel, hTel, 0, y, W, y + H, GL_COLOR_BUFFER_BIT, GL_LINEAR); glBindFramebuffer(GL_FRAMEBUFFER, 0); anim = true; ratonNuevo = false;
+  }
   void irMenu() { if (!m.mano.vacia()) m.cancelar(); if (!set.empty() && partida.size() && !m.guardar(partida)) { di("No se pudo guardar la partida"); return; } guardarEn = 0; avisoHasta = 0; leerFichas(); enMenu = sucio = true; ayuda = false; boton = 0; }
   bool abrirSet(const string& id) {  // deja la app lista para armar ese set, con su partida guardada
     if (id != set) {
@@ -162,6 +180,7 @@ struct App {
     m.girar(e, s * (mayus ? PI / 12 : PI / 2)); tab = 0; ratonNuevo = sucio = true;
   }
   void tecla(SDL_Keycode k, bool ctrl) {
+    if (enIntro() && k != SDLK_F11) { saltarIntro(); return; }
     sucio = true; if (enMenu) { if (k == SDLK_ESCAPE && !set.empty()) abrirSet(set); else if (k >= SDLK_1 && k <= SDLK_9 && k - SDLK_1 < (int)fichas.size()) elegir(fichas[k - SDLK_1]); else if (k == SDLK_F11) SDL_SetWindowFullscreen(v, SDL_GetWindowFlags(v) & SDL_WINDOW_FULLSCREEN_DESKTOP ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP); return; }
     if (ctrl) { if (k == SDLK_z || k == SDLK_y) { bool ok = (k == SDLK_z && !mayus) ? m.deshacer() : m.rehacer(); di(ok ? (k == SDLK_z && !mayus ? "Deshecho" : "Rehecho") : "No hay más"); tab = 0; cambio(); } return; }
     switch (k) {
@@ -179,7 +198,7 @@ struct App {
   void revolver() { if (!m.mano.vacia()) return; m.foto(); m.remover(act); so.golpe(240, .2f, .3f); cambio(); }
   void abrir(int b, int k = 0) {  // k < 0: en una caja nueva
     if (!m.mano.vacia()) return; if (k < 0 && m.cajas + 1 == 1u << Mundo::MAXC) { di("No caben más cajas"); return; } m.foto(); bool nueva = k < 0; if (nueva) k = m.ponerCaja(); act = k; if (foco == 2 || nueva) enfocar(foco == 2 ? 2 : 0); std::vector<int> n; for (size_t i = 0; i < m.piezas.size(); i++) if (m.piezas[i].est == BOLSA) n.push_back((int)i); m.abrirBolsa(b, k); for (int i : n) if (m.piezas[i].est == CAJA) { vis[i] = m.piezas[i].p; vis[i].t.y += 260 + (i * 37 % 160); } so.golpe(260, .25f, .35f); di(m.cajas == 1 ? fmt("Bolsa %d abierta", b) : fmt("Bolsa %d, en la caja %d", b, k + 1)); cambio(); }
-  void pulsa(int b, vec2 p) { ui.abajo = b == 1; raton = p; ui.raton = p; boton = b; desde = p; arrastra = false; tomado = false; sucio = true; if (enMenu) { ui.clic = b == 1; boton = 0; return; } if (panel && hayPag && !modal() && hojaV.dentro(p)) { hojaAsida = true; boton = 0; return; } if (ui.encima(p) || p.x >= vw() || modal()) { if (b == 1) { ui.clic = true; } boton = 0; return; }
+  void pulsa(int b, vec2 p) { if (enIntro()) { raton = ui.raton = p; saltarIntro(); return; } ui.abajo = b == 1; raton = p; ui.raton = p; boton = b; desde = p; arrastra = false; tomado = false; sucio = true; if (enMenu) { ui.clic = b == 1; boton = 0; return; } if (panel && hayPag && !modal() && hojaV.dentro(p)) { hojaAsida = true; boton = 0; return; } if (ui.encima(p) || p.x >= vw() || modal()) { if (b == 1) { ui.clic = true; } boton = 0; return; }
     apuntar(); if (b == 1) { if (!m.mano.vacia()) dejar(); else if (encima >= 0) { coger(encima, porGrupo()); tomado = true; } } }
   void suelta(int b) { hojaAsida = false; ui.abajo = false; sucio = true; if (b == 1 && tomado && arrastra && !m.mano.vacia()) dejar(); if (b == boton) boton = 0; tomado = false; ratonNuevo = true; }
   void mueve(vec2 p) {
@@ -265,6 +284,7 @@ struct App {
     ui.termina();
   }
   void cuadro(float dt) {
+    if (enIntro()) { cuadroIntro(dt); return; }
     if (enMenu) { anim = ratonNuevo = false; menu(); return; }
     float k = 1 - expf(-dt * 9); auto ac = [&](float& a, float b) { if (fabsf(a - b) > .0008f * fmaxf(1, fabsf(b))) { a = lerpf(a, b, k); anim = true; } else a = b; }; anim = false; if (guion.size()) k = 1;
     ac(cam.yaw, camObj.yaw); ac(cam.pitch, camObj.pitch); ac(cam.dist, camObj.dist); for (int i = 0; i < 3; i++) if (fabsf(cam.c[i] - camObj.c[i]) > .3f) { cam.c[i] = lerpf(cam.c[i], camObj.c[i], k); anim = true; } else cam.c[i] = camObj.c[i];
@@ -287,6 +307,7 @@ struct App {
       else if (c == "abrir") { s >> x; y = 1; s >> y; abrir((int)x, (int)y - 1); ver(); } else if (c == "cuenta") { s >> x >> y; ver(1); if (!(m.cajas >> ((int)x - 1) & 1) || hayCaja[(int)x - 1] != (int)y) { printf("l.%d caja %d: hay %d, esperaba %d\n", n, (int)x, hayCaja[(int)x - 1], (int)y); fallas++; } } else if (c == "paso") { s >> x; irPaso((int)x - 1); ver(); }
       else if (c == "vista") { float yw, pi, d; s >> x >> y >> z >> yw >> pi >> d; camObj = cam = {{x, y, z}, yw, pi, d}; ver(); }
       else if (c == "apunta") { s >> x >> y >> z; mueve(punto({x, y, z})); ver(); }
+      else if (c == "intro") { if (!enIntro()) { irMenu(); empezarIntro(); } s >> x; while (enIntro() && telon < 0 && tIn < x) cuadro(.016f); if (!enIntro()) { printf("l.%d la intro no arranca\n", n); fallas++; } } else if (c == "telon") { s >> x; if (telon < 0) saltarIntro(); while (enIntro() && telon < x) cuadro(.016f); } else if (c == "sinintro") { if (enIntro()) { printf("l.%d la intro no ha terminado\n", n); fallas++; } }
       else if (c == "vigila") { miraEn = 0; vigilar(SDL_GetTicks()); ver(); } else if (c == "suelta") { std::getline(s >> std::ws, a); recibir(a); ver(); } else if (c == "manuales") { std::getline(s >> std::ws, manuales); leerFichas(); ver(); } else if (c == "activos") { s >> x; int k = 0; for (auto& f : fichas) k += !f.pdf.empty(); if (k != (int)x) { printf("l.%d sets activos: %d, esperaba %d\n", n, k, (int)x); fallas++; } } else if (c == "menu") { irMenu(); ver(); } else if (c == "elige") { s >> a; if (!abrirSet(a)) { printf("l.%d no abre el set %s\n", n, a.c_str()); fallas++; } ver(); }
       else if (c == "clic") { pulsa(1, raton); suelta(1); ver(); } else if (c == "raton") { s >> x >> y; mueve({x, y}); ver(); }
       else if (c == "coge") { s >> a; auto it = m.idElem.find(a); int id = -1; for (size_t i = 0; i < m.piezas.size(); i++) if (it != m.idElem.end() && m.piezas[i].elem == it->second && m.piezas[i].est == CAJA) { mueve(punto(m.piezas[i].p.en(m.formas[m.elems[m.piezas[i].elem].forma].c))); apuntar(); id = (int)i; if (encima == id) break; } if (id < 0) { printf("l.%d no está en la caja: %s\n", n, a.c_str()); fallas++; } else { bool visb = encima == id; if (visb) { pulsa(1, raton); suelta(1); } else coger(id, false); } ver(); }
@@ -308,7 +329,7 @@ struct App {
     SDL_GLContext gl = SDL_GL_CreateContext(v); if (!gl || !gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress)) return error("Se necesita OpenGL 3.3"); SDL_GL_SetSwapInterval(guion.empty() ? 1 : 0); SDL_SetWindowMinimumSize(v, 900, 560); SDL_GL_GetDrawableSize(v, &W, &H);
     if (!ui.iniciar(raiz + "/data/Baloo2-SemiBold.ttf", raiz + "/data/iconos.png")) return error("Faltan data/Baloo2-SemiBold.ttf o data/iconos.png"); so.iniciar();
     partidaFija = !partida.empty(); string pide = set; set.clear(); if (pide.empty() && guion.size()) pide = "10334"; leerFichas();
-    if (pide.empty()) enMenu = true; else if (!abrirSet(pide)) { if (guion.size()) return error(aviso); enMenu = true; }
+    if (pide.empty()) { enMenu = true; empezarIntro(); } else if (!abrirSet(pide)) { if (guion.size()) return error(aviso); enMenu = true; }
     if (guion.size()) { int f = correrGuion(); if (partida.size()) m.guardar(partida); return f != 0; }
     Uint32 t0 = SDL_GetTicks();
     while (vivo) { SDL_Event e; bool hay = (sucio || anim || ratonNuevo) ? SDL_PollEvent(&e) : SDL_WaitEventTimeout(&e, 200);

@@ -41,6 +41,10 @@ bool Mundo::cargar(const string& raiz, const string& set) {
   if (piezas.empty() || pasos.empty()) { error = "set vacio: " + dirSet; return false; }
   return true;
 }
+bool Mundo::cargarFormas(const string& raiz, const vector<string>& claves) {
+  for (auto& f : claves) { Forma F; F.clave = f; string a = f; std::replace(a.begin(), a.end(), ' ', '_'); if (!leePza(raiz + "/biblioteca/mallas/" + a + ".pza", F)) { error = "falta la malla: " + a; return false; } formas.push_back(std::move(F)); }
+  return true;
+}
 
 // ---------------------------------------------------------------- caja
 std::map<int, Pose> Mundo::monton(int b, int sem) const {

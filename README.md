@@ -6,6 +6,8 @@ Sets incluidos: Radio retro (10334) y Game Boy (72046).
 
 Sólo Windows 10/11. Compílala (abajo) y ábrela con `Abrir Bloques.cmd`. Al empezar eliges el set; cada uno guarda su propia partida.
 
+Al abrirla, la palabra BLOQUES se arma con ladrillos y da paso al menú; cualquier tecla o clic la salta.
+
 ## Manuales
 
 El juego no incluye los manuales. Deja el PDF de cada set en `manuales/` o arrástralo a la ventana: se reconoce por su nombre o tamaño y por el número de hojas, y el set se activa. Se lee en tu PC con el lector de PDF de Windows 10/11.

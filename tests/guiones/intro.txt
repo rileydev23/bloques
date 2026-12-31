@@ -1,0 +1,16 @@
+# La palabra se arma, el telón sube y queda el menú; una tecla la salta
+intro 0.9
+foto i0.png
+intro 1.5
+foto i1.png
+intro 2.9
+foto i2.png
+telon 0.5
+foto i3.png
+telon 2
+sinintro
+foto i4.png
+intro 0.5
+tecla space
+telon 2
+sinintro

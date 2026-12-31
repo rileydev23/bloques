@@ -34,7 +34,7 @@ struct Mundo {
   std::vector<Forma> formas; std::vector<Color> colores; std::vector<Elem> elems; std::vector<Paso> pasos; std::vector<Pieza> piezas;
   std::map<std::string, int> idElem; std::string dirSet, error;
   Mano mano; int paso = 0; unsigned bolsas = 0; int nBolsas = 0; int semilla = 1;
-  bool cargar(const std::string& raiz, const std::string& set);
+  bool cargar(const std::string& raiz, const std::string& set); bool cargarFormas(const std::string& raiz, const std::vector<std::string>& claves);  // la segunda, sólo mallas sueltas
   // caja
   void abrirBolsa(int b, int k = 0); void remover(int k = 0); void asentar(const std::vector<int>& nuevas, int k); void aCaja(int id, vec3 donde);
   int ponerCaja(); int quitarCaja(int k); void mover(const std::vector<int>& ids, int k);  // quitarCaja pasa lo que tenga a otra y dice a cuál

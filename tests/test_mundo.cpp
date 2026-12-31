@@ -1,8 +1,11 @@
+#include "../src/intro.h"
 #include "../src/mundo.h"
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <map>
+#include <tuple>
 using namespace bl;
 static int mal = 0, tot = 0; static Mundo W;
 #define OK(c, ...) do { tot++; if (!(c)) { mal++; printf("FALLA l.%d %s  ", __LINE__, #c); printf(__VA_ARGS__); puts(""); } } while (0)
@@ -63,6 +66,10 @@ int main() {
   { limpia(); W.bolsas = 0; std::vector<int> g[2]; int k = 0; for (size_t i = 0; i < W.piezas.size() && k < 600; i++) { auto& F = W.formas[W.elems[W.piezas[i].elem].forma]; if (F.con.empty()) continue; int q = k % 2, j = k++ / 2; W.piezas[i].est = ESCENA; W.piezas[i].p = {{}, {q * 1500.f + j % 10 * 60, 8.f + j / 100 * 40, j / 10 % 10 * 60.f}}; g[q].push_back((int)i); }
     auto t0 = std::chrono::steady_clock::now(); auto ms = [&] { auto t = std::chrono::steady_clock::now(); double d = std::chrono::duration<double, std::milli>(t - t0).count(); t0 = t; return d; }; double tg = 0; { auto P = W.piezas; int pl = nueva("placa 4 2"), e = W.piezas[pl].elem, j = 0; W.piezas[pl].est = BOLSA; for (int q = 0; q < 2; q++) for (int i : g[q]) { int c = j / 20; W.piezas[i].elem = e; W.piezas[i].p = {{}, {j % 5 * 80.f + c % 2 * 40, c * 8.f, j / 5 % 4 * 40.f + c % 2 * 20}}; j++; } ms(); size_t u = W.grupo(g[0][0]).size(); tg = ms(); OK(u == 600, "muro trabado: %zu", u); W.piezas = P; } W.tomar(g[0][5], false); for (size_t i = 1; i < g[0].size(); i++) if (g[0][i] != W.mano.ids[0]) { Pose r = W.piezas[g[0][i]].p; W.mano.ids.push_back(g[0][i]); W.mano.rel.push_back({r.q, r.t - W.piezas[g[0][5]].p.t}); W.piezas[g[0][i]].est = MANO; for (auto& c : W.formas[W.elems[W.piezas[g[0][i]].elem].forma].con) W.mano.con.push_back({{c.t, W.mano.rel.back().en(c.p), c.a, c.l}, r.q}); }
     ms(); for (int i = 0; i < 10; i++) W.proponer(mira({1500.f + i * 50, 80, 200}), 0, false); double tp = ms() / 10; printf("conjunto de 300 sobre 300: grupo de 600 %.1f ms, encaje %.1f ms\n", tg, tp); OK(tg < 60 && tp < 60, "lento"); W.cancelar(); }
+  // pantalla de inicio: ladrillos sin cruces, apoyados en la fila de abajo, y ninguno cae antes que su apoyo
+  { Intro I; I.armar(); std::map<std::tuple<int, int, int>, int> c; int cr = 0, aire = 0, antes = 0; for (size_t i = 0; i < I.b.size(); i++) { auto& B = I.b[i]; for (int x = 0; x < B.an; x++) for (int z = 0; z < B.fo; z++) cr += !c.insert({{B.x + x, B.fila, B.z + z}, (int)i}).second; }
+    for (auto& B : I.b) { if (!B.fila) continue; bool ap = false; for (int x = 0; x < B.an; x++) for (int z = 0; z < B.fo; z++) { auto it = c.find({B.x + x, B.fila - 1, B.z + z}); if (it != c.end()) { ap = true; antes += I.b[it->second].cae >= B.cae; } } aire += !ap; }
+    OK(I.b.size() > 60 && !cr && !aire && !antes, "%zu ladrillos, %d cruces, %d en el aire, %d antes de tiempo", I.b.size(), cr, aire, antes); OK(I.fin < 3, "dura %.1f s", I.fin); Mundo x; OK(x.cargarFormas(BL_RAIZ, Intro::formas()), "%s", x.error.c_str()); printf("intro: %zu ladrillos, %.1f s\n", I.b.size(), I.fin + Intro::PAUSA + Intro::TELON); }
   // caja y partida
   limpia(); W.bolsas = 0; W.abrirBolsa(1); int n = 0, fu = 0; float mx = 0; for (auto& P : W.piezas) if (P.est == CAJA) { n++; auto& F = W.formas[W.elems[P.elem].forma]; vec3 c = P.p.en(F.c); fu += !W.sobreCaja(c) || c.y < -1; mx = fmaxf(mx, c.y); } OK(n == 106 && !fu, "bolsa1 n=%d fuera=%d", n, fu); printf("bolsa 1: alto %.0f\n", mx);
   for (int k = 2; k <= 8; k++) W.abrirBolsa(k); n = fu = 0; mx = 0; for (auto& P : W.piezas) { n += P.est == CAJA; vec3 c = P.p.en(W.formas[W.elems[P.elem].forma].c); fu += !W.sobreCaja(c); mx = fmaxf(mx, c.y); } OK(n == 906 && !fu, "todas %d %d", n, fu); printf("todas: alto %.0f\n", mx); W.remover(); mx = 0; for (auto& P : W.piezas) mx = fmaxf(mx, P.p.t.y); printf("removidas: alto %.0f\n", mx);
