@@ -1,0 +1,137 @@
+# paso	elemento	x	y	z	arriba	eje X de la pieza	forma (posición real leída del manual; origen = centro de la base de la pieza)
+1	6027625	0	48	0	+y	+x	placa 4 4
+1	4502089	0	56	-30	+y	+x	placa 4 1
+2	6103985	0	56	30	+y	+x	baldosa 4 1
+2	4667595	0	56	0	+y	+x	placa 4 2
+3	4539061	0	64	-30	+y	+x	placa 4 1
+3	6052777	0	72	-30	+y	+x	ladrillo 4 1
+3	4539061	0	96	-30	+y	+x	placa 4 1
+4	4527943	0	64	0	+y	+x	ladrillo_redondo22
+4	6314224	0	88	0	+y	+x	placa_redonda22
+5	6123809	-30	64	0	+y	+z	ladrillo_lateral12_4
+5	6123809	30	64	0	+y	-z	ladrillo_lateral12_4
+5	6198156	0	96	-10	+y	+x	placa 2 1
+6	6118832	0	96	10	+y	+x	esc_abajo 2 4 2
+7	4539071	0	84	24	+z	+x	placa 4 2
+7	6579867	0	84	32	+z	+x	baldosa 4 2 CHALECO
+8	4539061	-30	104	0	+y	+z	placa 4 1
+8	4585479	0	104	-20	+y	+x	placa 2 2
+9	4539061	30	104	0	+y	+z	placa 4 1
+9	6330401	-10	104	20	+y	+z	placa 2 1
+9	6330401	10	104	20	+y	+z	placa 2 1
+10	6123809	0	112	-30	+y	-x	ladrillo_lateral12_4
+10	6123809	-30	112	-20	+y	+z	ladrillo_lateral12_4
+10	6123809	30	112	-20	+y	-z	ladrillo_lateral12_4
+11	4625032	0	112	0	+y	+x	placa 2 2
+11	6314224	0	120	0	+y	+x	placa_redonda22
+11	4550359	0	128	0	+y	+x	ladrillo 2 2
+12	6123809	0	112	30	+y	+x	ladrillo_lateral12_4
+12	6123809	-30	112	20	+y	+z	ladrillo_lateral12_4
+12	6123809	30	112	20	+y	-z	ladrillo_lateral12_4
+13	6469454	-20	152	-20	+y	+z	placa22_2studs
+13	6469454	-20	152	20	+y	+z	placa22_2studs
+13	6469454	20	152	-20	+y	-z	placa22_2studs
+13	6469454	20	152	20	+y	-z	placa22_2studs
+14	4211395	0	160	0	+y	+z	placa 4 2
+15	4667595	0	40	0	+y	+x	placa 4 2
+16	6198156	-30	32	0	+y	+z	placa 2 1
+16	6330401	-30	24	0	+y	+z	placa 2 1
+16	4528604	-30	16	0	+y	+z	placa 2 1
+16	6198156	30	32	0	+y	+z	placa 2 1
+16	6330401	30	24	0	+y	+z	placa 2 1
+16	4528604	30	16	0	+y	+z	placa 2 1
+17	6330401	-40	84	-10	-x	+y	placa 2 1
+17	6330401	-40	84	10	-x	+y	placa 2 1
+17	6516868	-48	94	0	-x	+z	baldosa 2 1
+17	6489706	-48	74	0	-x	+z	placa12_clip_lado
+17	6330401	40	84	-10	+x	+y	placa 2 1
+17	6330401	40	84	10	+x	+y	placa 2 1
+17	6516868	48	94	0	+x	+z	baldosa 2 1
+17	6489706	48	74	0	+x	-z	placa12_clip_lado
+18	6550606	0	122	40	+z	+x	placa 4 1
+18	6551008	0	122	48	+z	+x	baldosa 4 1 CICATRIZ
+19	6550606	0	142	40	+z	+x	placa 4 1
+19	6533136	0	142	48	+z	+x	placa_2studs 4
+19	6284077	-30	142	56	+z	+x	baldosa_redonda11 OJO
+19	6284077	30	142	56	+z	+x	baldosa_redonda11 OJO
+20	302326	40	142	20	+x	+z	placa 2 1
+20	6516868	40	122	20	+x	+z	baldosa 2 1
+20	6330401	40	132	-10	+x	+y	placa 2 1
+20	302326	40	132	-30	+x	+y	placa 2 1
+21	6273589	48	142	-30	+x	+y	curva_doble11
+21	6546045	48	132	-10	+x	-z	rampa30
+21	4504382	48	142	10	+x	+z	rampa30_1
+22	6020193	40	162	-20	+x	+z	esc_arriba 2 2 1
+22	4504382	48	162	-10	+x	+z	rampa30_1
+22	4504382	48	162	-30	+x	+z	rampa30_1
+23	6020193	40	162	20	+x	+z	esc_arriba 2 2 1
+23	6273589	48	162	10	+x	+y	curva_doble11
+23	6181720	40	162	40	+x	-y	curva21_i
+24	6254045	0	122	-40	-z	-x	placa_2studs 4
+24	6254045	0	142	-40	-z	-x	placa_2studs 4
+25	302126	20	142	-48	-z	+y	placa 3 2
+25	6020193	20	162	-40	-z	+x	esc_arriba 2 2 1
+25	6273589	30	142	-56	-z	+y	curva_doble11
+25	6273589	10	162	-56	-z	+y	curva_doble11
+25	302126	-20	142	-48	-z	+y	placa 3 2
+25	6020193	-20	162	-40	-z	+x	esc_arriba 2 2 1
+25	6273589	-10	142	-56	-z	+y	curva_doble11
+25	6273589	-30	162	-56	-z	+y	curva_doble11
+26	302326	-40	142	20	-x	+z	placa 2 1
+26	6516868	-40	122	20	-x	+z	baldosa 2 1
+26	6330401	-40	132	-10	-x	+y	placa 2 1
+26	302326	-40	132	-30	-x	+y	placa 2 1
+27	6273589	-48	142	-30	-x	+y	curva_doble11
+27	6546045	-48	132	-10	-x	-z	rampa30
+27	302426	-48	142	30	-x	+z	placa 1 1
+27	6181713	-48	142	40	-x	+y	curva21_d
+28	6020193	-40	162	20	-x	-z	esc_arriba 2 2 1
+28	6273589	-48	162	10	-x	+y	curva_doble11
+28	6047276	-40	162	40	-x	+z	curva_corte 1
+29	6020193	-40	162	-20	-x	-z	esc_arriba 2 2 1
+29	4504382	-48	162	-10	-x	-z	rampa30_1
+29	4504382	-48	162	-30	-x	-z	rampa30_1
+30	6176303	0	176	-40	+y	-x	placa_medialuna
+31	4612621	0	168	0	+y	+x	placa_marco44
+32	6176303	0	176	40	+y	+x	placa_medialuna
+33	6020193	-20	162	40	+z	-x	esc_arriba 2 2 1
+33	6020193	20	162	40	+z	-x	esc_arriba 2 2 1
+33	6550606	0	162	48	+z	+x	placa 4 1
+33	6172383	-30	162	56	+z	+x	baldosa_cuarto
+33	6172383	-10	162	56	+z	+x	baldosa_cuarto
+33	6172383	10	162	56	+z	+x	baldosa_cuarto
+33	6172383	30	162	56	+z	+x	baldosa_cuarto
+35	4612621	0	184	0	+y	+x	placa_marco44
+36	6072668	-50	184	0	+y	+z	baldosa 4 1
+36	6072668	50	184	0	+y	+z	baldosa 4 1
+36	6072668	0	184	-50	+y	+x	baldosa 4 1
+36	6072668	0	184	50	+y	+x	baldosa 4 1
+36	6214457	-50	184	-50	+y	-x	baldosa_cuarto
+36	6214457	-50	184	50	+y	+z	baldosa_cuarto
+36	6214457	50	184	-50	+y	-z	baldosa_cuarto
+36	6214457	50	184	50	+y	+x	baldosa_cuarto
+37	6523916	0	192	-30	+y	-x	ladrillo_lateral12_4
+37	6523916	-30	192	-20	+y	+z	ladrillo_lateral12_4
+37	6523916	30	192	-20	+y	-z	ladrillo_lateral12_4
+38	4114306	0	184	0	+y	+x	ladrillo 2 2
+38	6314224	0	208	0	+y	+x	placa_redonda22
+38	4114306	0	216	0	+y	+x	ladrillo 2 2
+39	6523916	0	192	30	+y	+x	ladrillo_lateral12_4
+39	6523916	-30	192	20	+y	+z	ladrillo_lateral12_4
+39	6523916	30	192	20	+y	-z	ladrillo_lateral12_4
+40	4539060	0	202	40	+z	+x	baldosa 4 1
+40	6072668	0	222	40	+z	+x	baldosa 4 1
+40	4539060	40	202	0	+x	+z	baldosa 4 1
+40	6072668	40	222	0	+x	+z	baldosa 4 1
+41	4539060	0	202	-40	-z	+x	baldosa 4 1
+41	6072668	0	222	-40	-z	+x	baldosa 4 1
+41	4539060	-40	202	0	-x	+z	baldosa 4 1
+41	6072668	-40	222	0	-x	+z	baldosa 4 1
+42	6549868	-20	232	-20	+y	-x	cupula22
+42	6549868	-20	232	20	+y	+z	cupula22
+42	6549868	20	232	-20	+y	-z	cupula22
+42	6549868	20	232	20	+y	+x	cupula22
+43	395826	0	0	0	+y	+x	placa 6 6
+43	6254045	0	8	10	+y	+x	placa_2studs 4
+43	243126	0	8	30	+y	+x	baldosa 4 1
+43	4560182	0	8	-20	+y	+x	baldosa 4 2

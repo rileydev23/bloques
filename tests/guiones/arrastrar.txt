@@ -1,0 +1,70 @@
+# Modo arrastrar: la pieza sólo se mueve con el botón apretado y nunca se queda pegada
+elige 72046
+abrir 1
+vista 0 20 0 -.5 .75 700
+paso 1
+arrastrar 0
+tecla f3
+arrastrar 1
+# un clic sin mover no la toma
+coge 303526
+mano 0
+sube 1
+mano 0
+espera 0 0
+# arrastrar y soltar la pone, aunque a medias se gire la vista
+coge 303526
+apunta 40 0 40
+mano 1
+baja 3
+sube 3
+mano 1
+apunta 0 0 0
+sube 1
+mano 0
+en 303526 0 0 0
+# soltarla sobre el manual o un botón la devuelve a su sitio
+coge 265326
+apunta 70 8 0
+mano 1
+raton 1200 400
+sube 1
+mano 0
+cuenta 1 40
+coge 265326
+apunta 70 8 0
+raton 40 30
+sube 1
+mano 0
+cuenta 1 40
+# se gira mientras se arrastra
+coge 265326
+apunta 60 8 10
+tecla e
+apunta 70 8 0
+sube 1
+mano 0
+cuenta 1 39
+# soltarla sobre el número de una caja la echa ahí
+tam 1500 900
+apunta 0 4 0
+baja 1
+raton 300 500
+mano 1
+raton 115 806
+sube 1
+mano 0
+cuenta 1 40
+tecla f1
+foto ayuda.png
+# el interruptor cambia con un clic y la ventana sigue abierta
+raton 967 158
+clic
+arrastrar 0
+clic
+arrastrar 1
+tecla f1
+tecla f3
+arrastrar 0
+coge 265326
+mano 1

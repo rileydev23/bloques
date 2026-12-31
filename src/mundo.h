@@ -34,6 +34,7 @@ struct Mundo {
   std::vector<Forma> formas; std::vector<Color> colores; std::vector<Elem> elems; std::vector<Paso> pasos; std::vector<Pieza> piezas;
   std::map<std::string, int> idElem; std::string dirSet, error;
   Mano mano; int paso = 0; unsigned bolsas = 0; int nBolsas = 0; int semilla = 1;
+  double segundos = 0; int previas = 0;  // tiempo armando; piezas que ya estaban puestas cuando empezó a contarse (partidas antiguas)
   bool cargar(const std::string& raiz, const std::string& set); bool cargarFormas(const std::string& raiz, const std::vector<std::string>& claves);  // la segunda, sólo mallas sueltas
   // caja
   void abrirBolsa(int b, int k = 0); void remover(int k = 0); void asentar(const std::vector<int>& nuevas, int k); void aCaja(int id, vec3 donde);
@@ -50,7 +51,7 @@ struct Mundo {
   bool choca(const std::vector<int>& ids, const std::vector<Pose>& rel, const Pose& g, bool suelo = false) const;
   bool unidas(int a, int b) const; std::vector<int> grupo(int id) const;
   // pasos
-  int colocadas(int elem) const; int necesarias(int elem, int hasta) const; bool pasoCompleto(int p) const;
+  int colocadas(int elem) const; int necesarias(int elem, int hasta) const; bool pasoCompleto(int p) const; int faltan() const;  // piezas que faltan para acabar el set
   // historia y partida
   void foto(); bool deshacer(); bool rehacer(); bool guardar(const std::string& f) const; bool leer(const std::string& f);
  private:

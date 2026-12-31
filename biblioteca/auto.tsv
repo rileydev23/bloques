@@ -1,0 +1,79 @@
+# forma	pieza LDraw	orientación (0-23)	nombre	extra (sistema=1: también busca agarres en la base | mas=TIPO,x,y,z,ax,ay,az,largo;... | sin=TIPO | cajas=x0,y0,z0,x1,y1,z1;... | radio=r: sin colisión más allá de r del eje Z, para que engranen los dientes)
+viga 3	32523		Viga 3	
+viga 5	32316		Viga 5	
+viga 7	32524		Viga 7	
+viga 9	40490		Viga 9	
+viga 11	32525		Viga 11	
+viga 15	32278		Viga 15	
+viga_alterna 11	73507		Viga 11 con agujeros alternos	
+viga_fina_7	32065		Viga fina 7	
+viga_fina_9	4586		Viga fina 9 con 3 agujeros	
+viga_L24	32140		Viga en L 2×4	
+viga_L33_ejes	32056		Viga fina en L 3×3	
+viga_T33	60484		Viga en T 3×3	
+viga_cuarto25	80286		Viga curva 2×5	
+viga_cuarto23	71708		Viga curva 2×3	
+viga_eje90	7244		Viga 2 con eje perpendicular	
+conector_angular1	32013		Conector angular n.º 1	
+conector_angular2	32034		Conector angular n.º 2 (180°)	
+conector_angular3	32016		Conector angular n.º 3 (157,5°)	
+conector_angular7	4450		Conector angular n.º 7 (168,75°)	
+conector_4vias	6611		Conector de 4 vías a 60°	
+conector_2ejes	10197		Conector con 2 ejes a 90°	
+cruce12	6536		Cruce 1×2 (eje/pin)	
+cruce13	42003		Cruce 1×3 (eje/pin/pin)	
+cruce13_ejes	32184		Cruce 1×3 (eje/pin/eje)	
+cruce22	32291		Cruce 2×2 (eje/2 pins)	
+cruce13_4pins	65489		Cruce 1×3 con 4 pins	
+bloque_horquilla	72008		Bloque 2×2 en horquilla	
+conector_31_2pins	15461		Conector 3×1 con 2 pins	
+conector_pin	18654		Conector redondo de pin	
+eje_agujero	22961		Eje con agujero perpendicular	
+eje3_agujero	5713		Eje 3L con agujero perpendicular	
+articulacion	32126		Articulación lisa	
+eje 5	32073		Eje 5L	
+eje 6	3706		Eje 6L	
+eje 7	44294		Eje 7L	
+eje 9	60485		Eje 9L	
+eje_tope 4	87083		Eje 4L con tope	
+eje_tope_35	8168		Eje 3,5L con tope	
+eje_pin3	11214		Eje con pin 2L	
+pin_liso	3673		Pin sin fricción	
+pin_34	32002		Pin ¾	
+pin_medio	4274		Medio pin	
+pin_medio_friccion	89678		Medio pin con fricción	
+pin_medio_tubo	65826		Medio pin con stud hueco	
+pin3_tope	65304		Pin 3L con casquillo	
+pin_doble_agujero	44874		Pin largo con agujero	
+panel_curvo1	89679		Panel curvo 1×2×1	
+panel_curvo3	2457		Panel curvo 3×2×1 acodado	
+panel_7	2387		Panel carenado n.º 7	
+panel_8	2389		Panel carenado n.º 8	
+panel_curvo9	5427		Panel curvo 3×9×2	
+diferencial	62821		Diferencial	radio=30 mas=AXLE,0,51,0,0,1,0,10
+cremallera7	87761		Cremallera 1×7	cajas=-69,.5,-9.5,-29,19.5,9.5;29,.5,-9.5,69,19.5,9.5;-29,.5,-9.5,29,11,9.5
+volante	16091		Volante	mas=ANTI,0,0,0,0,-1,0,4
+llanta14	56904		Llanta 30×14	mas=TUBE,0,38,0,0,0,1,20
+llanta20	56145		Llanta 30×20	mas=TUBE,0,38,0,0,0,1,20
+cubierta14	30699		Neumático 43×14	mas=TUBEHOLE,0,54.5,0,0,0,1,20
+cubierta22	44309		Neumático 43×22	mas=TUBEHOLE,0,54,0,0,0,1,20
+rampa30_1	54200		Rampa 30° 1×1	sistema=1
+curva_corte3	24309		Rampa curva 3×2	sistema=1 sin=HOLE
+curva_muesca_d	5093		Rampa curva 2×2 con muesca (derecha)	sistema=1
+curva_muesca_i	5095		Rampa curva 2×2 con muesca (izquierda)	sistema=1
+curva21_d	29119		Rampa curva 2×1 cortada (derecha)	sistema=1
+curva21_i	29120		Rampa curva 2×1 cortada (izquierda)	sistema=1
+cuna15_d	3389		Cuña 1×5 (derecha)	sistema=1
+cuna15_i	3388		Cuña 1×5 (izquierda)	sistema=1
+baldosa12_corte_i	5091		Baldosa 1×2 en ángulo (izquierda)	sistema=1
+baldosa12_corte_d	5092		Baldosa 1×2 en ángulo (derecha)	sistema=1
+baldosa22_corte_i	7828		Baldosa 2×2 en ángulo (izquierda)	sistema=1
+baldosa22_corte_d	7829		Baldosa 2×2 en ángulo (derecha)	sistema=1
+panel12_divisor	93095		Panel 1×2×1 con divisor	sistema=1
+panel11_esquina	6231		Panel de esquina 1×1×1	sistema=1
+placa11_barra	3661		Placa 1×1 con barra vertical	sistema=1
+ladrillo_lateral12_4	22885		Ladrillo 1×2×1⅔ con 4 studs laterales	sistema=1
+placa_medialuna	22888		Placa semicircular 4×8	sistema=1
+placa22_2studs	4304		Placa 2×2 con 2 studs laterales	sistema=1
+cupula22	5852		Cuarto de cúpula 2×2	sistema=1
+eje_flexible	32199		Eje flexible 11L	

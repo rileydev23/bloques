@@ -489,6 +489,7 @@ def viga_L(p):
 @forma('Conector doble de ejes')
 def conector_doble(p):
     c = arco(10, 0, 9, -115, 115, 12) + [(0, 6.4)] + arco(-10, 0, 9, 65, 295, 12) + [(0, -6.4)]; _viga(p, [(-10, 0), (10, 0)], [], c, 20, 9)
+    for x in (-10, 10): p.lin('BARHOLE', (x, 9, 0), (0, 0, 1), 20)  # es de goma: también traga una barra (Game Boy, p. 53)
 @forma('Doble agujero con barra')
 def agujeros_barra(p):
     y = 24; p.pon(p.prisma([(a + 10, b + y) for a, b in capsula(20, 9)], 'z', -10, 10)); q = sqrt(.5)
@@ -861,3 +862,95 @@ def pantalla(p, dec):  # lámina con impreso; la imagen es una simplificación
         q(-56, 56, 2, 14, OL3, 4); q(-56, 56, 14, 42, OL2, 4); q(-56, 56, 36, 42, OL1, 5)
         for i in R(4): p.trazo([(-54 + 9 * k, 17 + 6 * i + (k % 2) * 2) for k in R(13)], .8, 'y', y + .22, OL1 if i % 2 else OL3)
         for x, z in ((-34, 27), (-4, 24), (4, 22), (30, 27)): q(x - 5, x + 5, z - 3, z + 4, OL4, 6); q(x - 2.5, x + 2.5, z - 7, z - 3, OL4, 6)
+
+# --- Ferrari 488 Pista (42235) y Luffy (40799): piezas sin equivalente en LDraw, medidas sobre el manual a escala y sobre sus parientes de LDraw ---
+def _nudo(p, x, y, z, eje, largo, dy=0):  # extremo redondo con agujero de pin (o dos apilados a 20)
+    pl = [(u + (0 if eje == 'z' else 0), v) for v, u in capsula(dy, 9)] if dy else arco(0, 0, 9, 0, 337.5, 15); c = {'x': (z, y), 'z': (x, y)}[eje]; a, b = {'x': x, 'z': z}[eje] - largo / 2, {'x': x, 'z': z}[eje] + largo / 2
+    m = y + dy / 2; hu = [p.cil(eje, (x, y + d, z), 6.1, a - 1, b + 1, 24, 0) for d in ((0, 20) if dy else (0,))]
+    p.pon(p.restar(p.prisma([(c[0] + u, m + v) for u, v in pl], eje, a + .1, b - .1, .3), hu)); ax = (1, 0, 0) if eje == 'x' else (0, 0, 1)
+    for d in ((0, 20) if dy else (0,)): p.lin('HOLE', (x, y + d, z), ax, largo)
+    if eje == 'x': p.col(a, b, y - 8, y + 8 + dy, z - 8, z + 8)
+    else: p.col(x - 8, x + 8, y - 8, y + 8 + dy, a, b)
+def _panel39(p, s):  # como el 5427 (3×9×2), con los nudos en el borde x = 20·s en vez de centrados
+    h = lambda z: 38 - 13.2 * (z / 66) ** 2; an = []
+    for i in R(25):
+        z = -78 + 6.5 * i; y = h(z); g = min(5, 5 if abs(z) < 70 else 3.4)
+        an.append([(-29.9, y - g, z), (29.9, y - g, z), (29.9, y - 1, z), (28.6, y, z), (-28.6, y, z), (-29.9, y - 1, z)])
+    hu = [p.caja(20 * s - 10.2, 20 * s + 10.2, -5, 60, *(sorted((k * 70, k * 95))), bis=0) for k in (-1, 1)]
+    p.pon(p.restar(p.loft(an, .3), hu))
+    for k in (-1, 1):
+        _nudo(p, 20 * s, 9, 80 * k, 'x', 20); a, b = sorted((20 * s - 9.8, 20 * s + 9.8)); z0, z1 = 80 * k, 66 * k
+        p.pon(p.loft([[(x, 13, z0 - 6 * k), (x, 17.8, z0 - 2 * k), (x, h(z1), z1), (x, h(z1) - 5, z1)] for x in (a, b)], .2))
+    for i in R(7): z = -60 + 20 * i; y0, y1 = sorted((h(z - 9), h(z + 9))); p.col(-29, 29, min(y0, y1) - 3.5, h(max(0, abs(z) - 9)) - .5, z - 10, z + 10)
+@forma('Panel curvo 3×9×2 n.º 57')
+def panel_57(p): _panel39(p, -1)
+@forma('Panel curvo 3×9×2 n.º 56')
+def panel_56(p): _panel39(p, 1)
+@forma('Aleta de rueda 3×9 n.º 45')
+def aleta_45(p):  # z = largo; +X = lado del carril; arriba dos agujeros en X, abajo dos parejas de agujeros a lo largo
+    ar = lambda z: 59 + 24 * sqrt(max(0, 1 - (z / 104) ** 2)) - 11; ab = lambda z: 2 + 56 * sqrt(max(0, 1 - (z / 76) ** 2)); an = []
+    for i in R(31):
+        z = -84 + 5.6 * i; t = ar(z); b = min(ab(z), t - 16); m = (t + b) / 2 + 5
+        an.append([(-29.8, t, z), (-29.8, t - 4.6, z), (-6, t - 6, z), (11, m - 4, z), (15.5, b, z), (19.8, b, z), (17.4, m, z), (8, t - 5, z), (-6, t - .8, z)])
+    hu = [p.caja(-31, -9.6, 20, 200, *sorted((69.8 * k, 100 * k)), bis=0) for k in (-1, 1)] + [p.caja(-.2, 21, -5, 39.5, *sorted((69.8 * k, 100 * k)), bis=0) for k in (-1, 1)]
+    p.pon(p.restar(p.loft(an), hu))
+    for k in (-1, 1): _nudo(p, -20, 49, 80 * k, 'x', 20); _nudo(p, 10, 9, 80 * k, 'z', 20, 20)
+    for i in R(7): z = -60 + 20 * i; t = min(ar(z - 9), ar(z + 9)); b = max(ab(z - 9), ab(z + 9)); p.col(-29, 6, t - 5, t - .5, z - 10, z + 10); p.col(12, 18, min(b, t - 14), max(t - 12, b + 4), z - 10, z + 10)
+@forma('Asiento curvo 3×5')
+def asiento(p):  # respaldo inclinado y banqueta; nudo de pin en cada extremo
+    ej = [(-42, 13), (-34, 24), (-25, 41), (-19, 50), (-9, 54), (8, 54), (24, 51.5), (36, 46), (42, 41)]; an = []
+    for i, (z, y) in enumerate(ej):
+        a, b = ej[max(0, i - 1)], ej[min(len(ej) - 1, i + 1)]; dz, dy = b[0] - a[0], b[1] - a[1]; l = sqrt(dz * dz + dy * dy); nz, ny = -dy / l * 5, dz / l * 5
+        an.append([(-29.9, y, z), (29.9, y, z), (29.9, y + ny * .8, z + nz * .8), (28.7, y + ny, z + nz), (-28.7, y + ny, z + nz), (-29.9, y + ny * .8, z + nz * .8)])
+    hu = [p.caja(-40, -10.2, -5, 27, -60, -30, bis=0), p.caja(10.2, 40, -5, 27, -60, -30, bis=0), p.cil('x', (0, 9, -40), 8.8, -40, 40, 24, 0), p.cil('x', (0, 39, 40), 8.8, -40, 40, 24, 0)]
+    p.pon(p.restar(p.loft(an), hu)); _nudo(p, 0, 9, -40, 'x', 20); _nudo(p, 0, 39, 40, 'x', 20)
+    p.col(-29, 29, 29, 39, -35, -27); p.col(-29, 29, 39, 50, -28, -20); p.col(-29, 29, 50, 57, -20, 26); p.col(-29, 29, 50, 54, 26, 36)
+@forma('Panel curvo 5×2×1 con 3 agujeros')
+def panel_curvo5(p):
+    q = [(20, 9), (17, 2), (10, 0), (3, 3), (0, 9), (3, 14), (-10, 25), (-14, 31), (-12, 34), (0, 32), (12, 24), (18, 15)]
+    s = p.prisma(q, 'x', -49.9, 49.9, .3); hu = [p.prisma([(10 + u, 9 + v) for u, v in cruz(6.2, 2.1)], 'x', *sorted((x, x - 21 * (1 if x > 0 else -1))), bis=0) for x in (-51, 51)]
+    c = p.prisma([(u, 9 + v) for u, v in capsula(40, 9)], 'z', .5, 19.9, .3); ag = lambda: [p.cil('z', (x, 9, 0), 6.1, -30, 40, 24, 0) for x in (-20, 0, 20)]
+    p.pon(p.restar(s, hu + [p.prisma([(u, 9 + v) for u, v in capsula(40, 9.2)], 'z', -40, 60, 0)])); p.pon(p.restar(c, ag()))
+    p.pon(p.prisma([(1, 13), (-10, 25), (-14, 31), (-12, 34), (0, 32), (12, 24), (17, 18.2), (3, 18.2)], 'x', -29, 29, .2))
+    for x in (-40, 40): p.lin('AXHOLE', (x, 9, 10), (1, 0, 0), 20)
+    for x in (-20, 0, 20): p.lin('HOLE', (x, 9, 10), (0, 0, 1), 20)
+    p.col(-49, 49, 2, 17, 2, 18); p.col(-49, 49, 20, 30, -9, 8)
+@forma('Horquilla 3×3 con 5 agujeros')
+def horquilla33(p):  # brazos hacia -X con dos agujeros cada uno; agujero central en el puente
+    pl = [(-20, 9 + 20)] ; b = lambda s: [(29, 0), (29, s * 12), (14, s * 29.9), (-20, s * 29.9)]
+    s = p.prisma([(29.9, -12), (29.9, 12), (13, 29.9)] + [(-20 - 9 * sin(radians(a)), 20.9 + 9 * cos(radians(a))) for a in R(0, 91, 15)][:0] + [(-20, 29.9), (-29, 29.9), (-29, 10.1), (10.1, 10.1), (10.1, -10.1), (-29, -10.1), (-29, -29.9), (-20, -29.9), (13, -29.9)], 'y', 0, 18, 0)
+    re = [p.restar(p.caja(-31, -20, -1, 19, -31, 31, bis=0), [p.cil('z', (-20, 9, 0), 9, -32, 32, 32, 0)])]
+    p.pon(p.restar(s, re + [p.cil('z', (x, 9, 0), 6.1, -40, 40, 24, 0) for x in (-20, 0)] + [p.cil('x', (0, 9, 0), 6.1, 0, 40, 24, 0)]))
+    for z in (-20, 20):
+        for x in (-20, 0): p.lin('HOLE', (x, 9, z), (0, 0, 1), 20)
+        p.col(-28, 12, 1, 17, z - 9, z + 9)
+    p.lin('HOLE', (20, 9, 0), (1, 0, 0), 20); p.col(11, 29, 1, 17, -20, 20)
+@forma('Disco excéntrico')
+def leva_disco(p):  # eje a 5 del centro del disco
+    cz = p.prisma([(u, 20 + v) for u, v in cruz(6.2, 2.1)], 'z', -20, 20, bis=0)
+    b = p.torno('z', (0, 25, 0), [(0, -4), (22, -4), (25, -3), (25, 3), (22, 4), (0, 4)], 48); p.pon(p.restar(b, [cz]))
+    cz = p.prisma([(u, 20 + v) for u, v in cruz(6.2, 2.1)], 'z', -20, 20, bis=0); p.pon(p.restar(p.cil('z', (0, 20, 0), 9, -9.8, 9.8, 28), [cz]))
+    p.pon(p.tubo('z', (0, 25, 0), 18, 16.4, -5, 5, 40)); p.lin('AXHOLE', (0, 20, 0), (0, 0, 1), 20); p.col(-15, 15, 10, 40, -3.4, 3.4); p.col(-7, 7, 13, 27, -10, 10)
+@forma('Pistón 2L')
+def piston(p):  # resbala por los agujeros de pin; cabeza estriada en -X y horquilla en +X
+    s = p.torno('x', (0, 6, 0), [(0, -20), (4.6, -20), (5.9, -18.6), (5.9, -15.4), (5.1, -15), (5.1, -14), (5.9, -13.6), (5.9, -10.4), (5.1, -10), (5.1, -9), (5.9, -8.6), (5.9, 19), (5.2, 20), (0, 20)], 28)
+    p.pon(p.restar(s, [p.caja(5, 22, -1, 13, -1.7, 1.7, bis=0)])); p.lin('PIN', (0, 6, 0), (1, 0, 0), 40)
+@forma('Placa redonda 1×1 con ala')
+def placa_redonda_ala(p):
+    p.pon(p.torno('y', (0, 0, 0), [(0, 5), (6, 5), (6, 0), (12.6, 0), (13.3, .7), (13.3, 3.3), (12.6, 4), (10, 4.6), (9.9, 7.6), (9.5, 8), (0, 8)], 40)); p.anti(0, 0, 0); p.stud(0, 8, 0, hueco=True); p.col(-9.4, 9.4, 0, 3.6, -9.4, 9.4); p.col(-7, 7, 0, 8, -7, 7)
+@forma('Eje 4,5L con tope')
+def eje_tope_45(p):  # tope a 1L del extremo
+    for a, b in ((-45, -25), (-25, 45)): _eje(p, a, b)
+    p.pon(p.cil('x', (0, 6, 0), 7.2, -25, -22, 24)); p.pon(p.cil('x', (0, 6, 0), 5.9, -22, -12, 20))
+def _imp_ojo(p): p.trazo([(-4.4, -1.5), (-1.2, -1.5)], 4.4, 'y', 8.06, 3); p.trazo([(-2.8, -3.4), (-2.8, .4)], 3.4, 'y', 8.07, 3); p.trazo([(3.9, 3), (4.7, 3)], 2.6, 'y', 8.06, 3)
+def _imp_cicatriz(p): p.trazo([(24, -4), (29, 1), (31, 6)], 1.1, 'y', 8.06, RELIEVE); p.trazo([(25, 3), (30, -2)], .8, 'y', 8.07, RELIEVE); p.trazo([(28, 6), (33, 2)], .8, 'y', 8.07, RELIEVE)
+def _imp_chaleco(p):  # escote en -Z, tres botones y el borde del fajín
+    for i in R(12): w = 17 * (1 - i / 12); p.trazo([(-w, -18.6 + 1.7 * i), (w + .01, -18.6 + 1.7 * i)], 1.9, 'y', 8.06, 12)
+    p.trazo([(-18, -19.5), (0, 2), (18, -19.5)], .9, 'y', 8.09, 1); p.trazo([(0, 2), (0, 15)], .7, 'y', 8.09, 1)
+    for z in (5, 9, 13): p.trazo([(3, z), (3.6, z)], 2.2, 'y', 8.09, 13)
+    p.trazo([(-39, 17.6), (39, 17.6)], 2.6, 'y', 8.07, 4)
+IMPRESOS.update(OJO=_imp_ojo, CICATRIZ=_imp_cicatriz, CHALECO=_imp_chaleco); _redonda_lisa = baldosa_redonda11
+@forma('Baldosa redonda 1×1')
+def baldosa_redonda11(p, dec=None):
+    _redonda_lisa(p)
+    if dec: IMPRESOS[dec](p)

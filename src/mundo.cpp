@@ -243,15 +243,16 @@ Propuesta Mundo::proponer(const Rayo& r, int tab, bool libre, bool abajo) const 
 int Mundo::colocadas(int e) const { int n = 0; for (auto& P : piezas) n += P.elem == e && P.est == ESCENA; return n; }
 int Mundo::necesarias(int e, int h) const { int n = 0; for (int i = 0; i <= h && i < (int)pasos.size(); i++) for (auto& [k, c] : pasos[i].piezas) if (k == e) n += c; return n; }
 bool Mundo::pasoCompleto(int p) const { for (auto& [e, c] : pasos[p].piezas) if (colocadas(e) < necesarias(e, p)) return false; return true; }
+int Mundo::faltan() const { vector<int> n(elems.size(), 0); for (auto& P : pasos) for (auto& [e, c] : P.piezas) n[e] += c; for (auto& P : piezas) if (P.est == ESCENA && n[P.elem] > 0) n[P.elem]--; int t = 0; for (int x : n) t += x; return t; }
 bool Mundo::guardar(const string& f) const {
-  string tmp = f + ".tmp"; { std::ofstream o(tmp); o << "BLOQUES1 " << piezas.size() << ' ' << paso << ' ' << bolsas << ' ' << semilla; if (cajas != 1) o << ' ' << cajas; o << '\n'; o.precision(8);
+  string tmp = f + ".tmp"; { std::ofstream o(tmp); o << "BLOQUES1 " << piezas.size() << ' ' << paso << ' ' << bolsas << ' ' << semilla; o << ' ' << cajas << ' ' << (long long)(segundos + .5) << ' ' << previas << '\n'; o.precision(8);
     const auto& z = mano.vacia() ? piezas : antes_.z; for (auto& P : z) o << P.elem << ' ' << P.est << ' ' << P.p.q.x << ' ' << P.p.q.y << ' ' << P.p.q.z << ' ' << P.p.q.w << ' ' << P.p.t.x << ' ' << P.p.t.y << ' ' << P.p.t.z << '\n'; if (!o) return false; }
   std::remove(f.c_str()); return std::rename(tmp.c_str(), f.c_str()) == 0;
 }
 bool Mundo::leer(const string& f) {
   std::ifstream i(f); string m; size_t n; int pa, se; unsigned b; if (!(i >> m >> n >> pa >> b >> se) || m != "BLOQUES1" || n != piezas.size()) return false;
-  unsigned cj = 1; string cola; std::getline(i, cola); { std::istringstream q(cola); if (!(q >> cj) || !(cj &= (1u << MAXC) - 1)) cj = 1; }  // las partidas de una sola caja no llevan este dato
+  unsigned cj = 1; double sg = 0; int pv = -1; string cola; std::getline(i, cola); { std::istringstream q(cola); if (!(q >> cj) || !(cj &= (1u << MAXC) - 1)) cj = 1; else if (!(q >> sg >> pv) || sg < 0) { sg = 0; pv = -1; } }  // las partidas antiguas no llevan la caja o el tiempo
   auto z = piezas; for (auto& P : z) { int e; if (!(i >> e >> P.est >> P.p.q.x >> P.p.q.y >> P.p.q.z >> P.p.q.w >> P.p.t.x >> P.p.t.y >> P.p.t.z) || e != P.elem || P.est < 0 || P.est > ESCENA) return false; }
-  piezas = z; paso = std::clamp(pa, 0, (int)pasos.size() - 1); bolsas = b; cajas = cj; semilla = se; mano = {}; hist.clear(); fut.clear(); return true;
+  if (pv < 0) { pv = 0; for (auto& P : z) pv += P.est == ESCENA; } segundos = sg; previas = pv; piezas = z; paso = std::clamp(pa, 0, (int)pasos.size() - 1); bolsas = b; cajas = cj; semilla = se; mano = {}; hist.clear(); fut.clear(); return true;
 }
 }

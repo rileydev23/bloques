@@ -3,7 +3,7 @@ La geometría sale de LDraw (tabla ldraw.tsv: forma, pieza, orientación); los c
 Comprueba que los studs y agujeros de LDraw coincidan con los conectores y avisa de las diferencias."""
 import sys, os, re, struct, itertools, hashlib, inspect, numpy as np
 sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding='utf8'); AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
-import formas; from ldraw import LDraw
+import formas, auto; from ldraw import LDraw
 from trazos import Trazos, TIPO
 from scipy.spatial import cKDTree
 ROT = []
@@ -25,12 +25,50 @@ def dentro(P, T):
     r = np.array([.5773, .2113, .7887]); r /= np.linalg.norm(r); a, e1, e2 = T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]; h = np.cross(r, e2); d = (e1 * h).sum(1); k = np.abs(d) > 1e-9; a, e1, e2, h, d = a[k], e1[k], e2[k], h[k], d[k]; out = []
     for p in P: s = p - a; u = (s * h).sum(1) / d; q = np.cross(s, e1); v = (q @ r) / d; t = (e2 * q).sum(1) / d; out.append(((u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)).sum() % 2)
     return np.array(out, bool)
+def hornea_auto(L, out, fk, dat, giro, nombre, extra=''):
+    tr, col, ar, pr = L.malla(dat + '.dat'); G = (ROT[int(giro)] if giro else np.eye(3)) @ YZ.T; T = tr @ G.T; mn, mx = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0); of = -np.array([(mn[0] + mx[0]) / 2, mn[1], (mn[2] + mx[2]) / 2]); ex = dict(x.split('=', 1) for x in extra.split()); sis = 'sistema' in ex
+    if sis: of[[0, 2]] = np.round(of[[0, 2]] / 10) * 10  # las piezas recortadas no llegan a la rejilla: el centro es el de la rejilla
+    T = T + of; E = ar @ G.T + of; F = np.eye(4); F[:3, :3] = G; F[:3, 3] = of; pr = [(n, F @ m) for n, m in pr]; con, ma = auto.conectores(T, pr); st = auto.studs(pr); K = []
+    an = auto.antis(T, st) if sis else []; con = [c for c in con if not (c[0] in ('PIN', 'BAR') and c[3] < 7) and not (sis and c[0] == 'HOLE') and not (sis and c[0] in ('PIN', 'BAR', 'BARHOLE') and any(np.linalg.norm(np.cross(c[1] - p, d)) < 1 for p, d, h in st))]
+    for x in ex.get('mas', '').split(';'):  # conectores añadidos a mano: TIPO,x,y,z,ax,ay,az,largo
+        if x: t, *v = x.split(','); v = [float(q) for q in v]; con.append((t, np.array(v[:3]), np.array(v[3:6]), v[6]))
+    for x in ex.get('sin', '').split(','): con = [c for c in con if c[0] != x]
+    for t, p, a, l in con:
+        K.append((TIPO[t], *p, *a, l))
+        if t == 'HOLE' and l >= 8: K += [(TIPO['ANTI'], *(p + a * g * l / 2), *(a * g), 4) for g in (-1, 1)]
+    for p, d, h in st:
+        K.append((TIPO['STUD'], *p, *d, 4))
+        if h: K.append((TIPO['BARHOLE'], *p, *d, 8))
+    K += [(TIPO['ANTI'], *p, 0, -1, 0, 4) for p, h in an]
+    if 'cajas' in ex: B = [tuple(float(q) for q in c.split(',')) for c in ex['cajas'].split(';')]
+    else:
+        cuerpo = T; B = auto.cajas(cuerpo, con, ma, st)
+        B = [(*np.array(b[:3]) + 0, *np.array(b[3:])) for b in B] + [(p[0] - 8, p[1], p[2] - 8, p[0] + 8, p[1] + h, p[2] + 8) for p, h in an]
+        for p, d, h in st: B = [b for b in B if not all(b[i] > p[i] + min(0, d[i] * 4) - (6.5 if abs(d[i]) < .1 else .3) and b[i + 3] < p[i] + max(0, d[i] * 4) + (6.5 if abs(d[i]) < .1 else .3) for i in range(3))]
+    if 'radio' in ex: cy = T[..., 1].max() / 2; r = float(ex['radio']); B = [b for b in B if np.hypot((b[0] + b[3]) / 2, (b[1] + b[4]) / 2 - cy) < r]
+    if sis:
+        for X in (T, E):
+            for i in (0, 2): v = X[..., i]; q = np.abs(v).max(); v[v > q - .01] -= .25; v[v < .01 - q] += .25
+    mats = np.zeros(len(T)); 
+    for cc, m in ((0, 1), (256, 1), (72, 2), (8, 2), (15, 3), (4, 0)): mats[col == cc] = m
+    V, I = suaviza(T, mats); E = E.reshape(-1, 6); E = np.unique(np.round(E[np.linalg.norm(E[:, :3] - E[:, 3:], axis=1) > .05], 3), axis=0)
+    with open(out + fk.replace(' ', '_') + '.pza', 'wb') as g:
+        g.write(struct.pack('<4s5I', b'PZA2', len(V), len(I), len(K), len(B), len(E))); g.write(V.astype('<f4').tobytes()); g.write(I.astype('<u4').tobytes())
+        for k in K: g.write(struct.pack('<8f', *k))
+        for k in B: g.write(struct.pack('<6f', *k))
+        g.write(E.astype('<f4').tobytes())
+    import collections; print(f"auto {fk} [{dat}] {len(T)} tri, {len(B)} cajas, medidas {np.round(T.reshape(-1, 3).max(0) - T.reshape(-1, 3).min(0), 1)}:", dict(collections.Counter(list(TIPO)[k[0]] for k in K)), flush=True)
 def main():
     L = LDraw(sys.argv[1]); solo = set(sys.argv[2:]); out = AQUI + '/mallas/'; tab = {}
     for l in open(AQUI + '/ldraw.tsv', encoding='utf8'):
         if l[0] != '#' and l.strip(): c = l.rstrip('\n').split('\t'); tab[c[0]] = c[1:]
     claves = sorted({l.split('\t')[1] for l in open(AQUI + '/elementos.tsv', encoding='utf8') if l[0] != '#'}); av = 0; filas = []
+    AU = {c[0]: c[1:] for c in (l.rstrip('\n').split('\t') for l in open(AQUI + '/auto.tsv', encoding='utf8')) if c[0] and c[0][0] != '#'}
     for fk in claves:
+        if fk in AU:  # conectores y colisión sacados de la geometría (auto.py)
+            filas.append((fk, AU[fk][2], 'ldraw:' + AU[fk][0]))
+            if not solo or fk in solo: hornea_auto(L, out, fk, *AU[fk])
+            continue
         n, *a = fk.split(); f, nombre = formas.FORMAS[n]; a = [int(x) if x.isdigit() else x for x in a]; dat, *orient = tab[fk]; filas.append((fk, nombre.format(*(sorted(a[:2]) + a[2:] if n in ('placa', 'ladrillo', 'baldosa') else a)), 'ldraw:' + dat))
         if solo and fk not in solo: continue
         if dat == 'blender': continue

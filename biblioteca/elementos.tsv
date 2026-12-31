@@ -405,3 +405,209 @@
 6568580	pantalla ZELDA	gris_osc
 6568577	pantalla NINTENDO	gris_osc
 4529240	cono	gris_osc
+6332573	conector_angular1	blanco
+6598916	viga_cuarto25	blanco
+6434569	panel_curvo1	blanco
+6282148	pin_agujero	blanco
+6292916	cruce22	blanco
+6212049	conector_eje 2	blanco
+6034044	curva_corte 1	blanco
+6028103	viga 11	blanco
+302421	placa 1 1	rojo
+4159553	placa 1 1	arena
+307021	baldosa 1 1	rojo
+6602157	baldosa22_corte_i	rojo
+6563615	conector_2ejes	rojo
+6507845	curva_muesca_i	rojo
+6531939	placa11_barra	rojo
+6167939	eje_agujero	rojo
+6013938	pin_34	arena
+6510141	baldosa12_corte_d	rojo
+6390264	viga_eje_pin	rojo
+4113917	placa 2 1	arena
+6510127	baldosa12_corte_i	rojo
+6346517	engranaje 20	arena
+6510988	panel_7	rojo
+6330960	cruce13	blanco
+4113993	placa 6 2	arena
+6223427	redonda11_abierta	rojo
+6378122	panel_curvo1	rojo
+6280393	cruce22	rojo
+6332580	conector_angular1	rojo
+6323573	pin_doble_agujero	rojo
+6093950	conector_pin	rojo
+4153718	viga 3	rojo
+6381442	panel_curvo	rojo
+6130010	eje 9	amarillo
+6513871	panel_8	rojo
+6598914	articulacion	rojo
+6378120	pin_medio_friccion	rojo
+6261373	cruce12	rojo
+6563618	panel_curvo9	rojo
+6598915	panel_curvo3	rojo
+6332148	casquillo	negro
+6598917	eje3_agujero	rojo
+6598918	panel_57	rojo
+6271827	viga_L24	rojo
+6515220	cuna15_d	rojo
+6598919	panel_56	rojo
+6598687	aleta_45	rojo
+6609332	viga_L33_ejes	rojo
+6359066	bloque_horquilla	rojo
+6273712	cruce13	rojo
+4651524	rampa30	rojo
+6347789	pin3_tope	rojo
+6513907	curva_muesca_d	rojo
+6261396	conector_angular3	rojo
+4143154	viga_L	rojo
+4142132	viga 5	rojo
+6523807	panel_curvo5	rojo
+4113858	baldosa 6 1	rojo
+6613783	viga_fina_7	rojo
+6599371	eje_flexible	rojo
+6253260	eje_agujero	negro
+6542617	viga_eje90	negro
+6284699	conector_angular1	negro
+6326047	viga_cuarto23	negro
+6121485	conector_pin	negro
+4504382	rampa30_1	negro
+6115086	panel12_divisor	negro
+4106347	panel11_esquina	negro
+6234695	esc_abajo 1 1 1	negro
+4177431	engranaje 12	negro
+6282140	pin_agujero	negro
+6284070	baldosa_redonda11	negro
+6407068	viga_cuarto25	rojo
+6602155	baldosa22_corte_d	rojo
+6099801	conector_2ejes	negro
+4645733	viga 9	rojo
+6099736	placa_pin_arriba	rojo
+6371442	viga_fina_ejes 2	rojo
+6130008	eje 5	amarillo
+6515219	cuna15_i	rojo
+6334548	panel_curvo	blanco
+6271824	viga_L24	blanco
+4495933	viga 7	rojo
+302321	placa 2 1	rojo
+4208160	viga 3	blanco
+302101	placa 3 2	blanco
+6194079	viga_T33	rojo
+6276974	cruce13_ejes	amarillo
+4124067	placa 6 1	arena
+6402262	viga_T33	blanco
+6428803	barra 3	blanco
+6289797	eje3_pin	blanco
+4504379	rampa30_1	rojo
+6170390	baldosa_cuarto	rojo
+6177114	conector_pin	blanco
+6325521	conector_31_2pins	negro
+6510991	panel_7	negro
+6273708	cruce13	negro
+6396456	panel_curvo1	negro
+6469823	articulacion	amarillo
+6331822	pin_liso	amarillo
+6513874	panel_8	negro
+6452846	piston	amarillo
+6261371	cruce12	negro
+6261386	conector_angular3	negro
+6271869	conector_angular2	negro
+4142822	viga 3	negro
+370626	eje 6	negro
+6523971	conector_angular7	negro
+6518575	cubierta14	negro
+6434570	panel_curvo1	azul_marino
+6094143	curva_corte 1	azul_marino
+6268012	asiento	negro
+6147790	curva_corte3	negro
+6271165	medio_casquillo	gris
+4495935	viga 7	negro
+6362250	viga_alterna 11	gris
+6533802	conector_angular7	gris
+6508519	conector_4vias	gris
+4542577	viga 15	gris
+6271831	viga_L24	gris
+6588040	viga_fina_9	negro
+6119107	placa 3 1	azul_osc
+6296859	conector_angular1	gris
+6278412	horquilla33	negro
+4645732	viga 9	negro
+6183784	conector_pin	gris
+6301284	pin_medio_tubo	verde_vivo
+4211483	pin_medio	gris
+6534874	placa_redonda_ala	rojo_t
+6261375	cruce12	gris
+6344866	viga_eje_pin	lima
+4211807	pin_liso	gris
+4525184	diferencial	gris_osc
+4541318	llanta14	gris
+4495931	viga 7	gris_osc
+4297210	llanta20	gris
+6350415	placa 5 1	negro
+6083620	eje_tope 4	gris_osc
+6448793	ladrillo_medio_lateral	gris
+6015356	eje_pin3	gris_osc
+6327430	cremallera7	negro
+4516546	conector_eje 2	gris_osc
+6102449	viga 9	gris
+6346487	conector_angular2	gris
+6510092	panel_curvo3	negro
+6005331	conector_2ejes	gris_osc
+4535768	eje 9	gris
+6282158	cruce13_4pins	gris
+6434566	viga_cuarto25	azul_marino
+4184286	cubierta22	negro
+6395635	pin_medio_friccion	gris_osc
+4495930	viga 7	gris
+6321747	pin3_tope	gris
+6598920	conector_angular2	azul_marino
+6331026	panel_curvo	negro
+4211815	eje 3	gris
+6601618	eje_tope_35	azul_marino
+6296856	conector_angular1	gris_osc
+4211805	eje 7	gris
+4580509	volante	negro
+4142135	viga 5	negro
+6123815	eje_agujero	gris
+6569661	eje_tope_45	arena_osc
+6273728	cruce13	lima
+6452845	leva_disco	gris
+4211651	viga 5	gris
+6546045	rampa30	piel
+6330401	placa 2 1	piel
+6516868	baldosa 2 1	piel
+6489706	placa12_clip_lado	piel
+6550606	placa 4 1	piel
+6284077	baldosa_redonda11 OJO	negro
+6273589	curva_doble11	negro
+6172383	baldosa_cuarto	negro
+6181720	curva21_i	negro
+6533136	placa_2studs 4	piel
+6181713	curva21_d	negro
+6551008	baldosa 4 1 CICATRIZ	piel
+395826	placa 6 6	negro
+6314224	placa_redonda22	lima
+4527943	ladrillo_redondo22	lima
+4550359	ladrillo 2 2	rosa
+4502089	placa 4 1	azul_marino
+6103985	baldosa 4 1	azul_marino
+4667595	placa 4 2	azul_marino
+6027625	placa 4 4	azul_marino
+4114306	ladrillo 2 2	arena
+6469454	placa22_2studs	arena
+6214457	baldosa_cuarto	amarillo_nar
+6549868	cupula22	amarillo_nar
+6523916	ladrillo_lateral12_4	amarillo_nar
+6072668	baldosa 4 1	amarillo_nar
+4528604	placa 2 1	arena_osc
+4211395	placa 4 2	gris
+4585479	placa 2 2	rojo_osc
+4539061	placa 4 1	rojo_osc
+6052777	ladrillo 4 1	rojo_osc
+4625032	placa 2 2	azul_osc
+4612621	placa_marco44	gris
+6198156	placa 2 1	azul_arena
+6123809	ladrillo_lateral12_4	gris
+4539060	baldosa 4 1	rojo_osc
+4539071	placa 4 2	rojo_osc
+6176303	placa_medialuna	amarillo_nar
+6579867	baldosa 4 2 CHALECO	rojo_osc

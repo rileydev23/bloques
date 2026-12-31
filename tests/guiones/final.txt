@@ -1,0 +1,45 @@
+# El set no se acaba solo: hay que pulsar Listo en la última hoja, con todas las piezas puestas
+elige 40799
+completa 3
+paso 43
+# el reloj corre armando, para a los 2 minutos sin tocar nada, en el menú y con el set completo
+cuenta_s 60 60
+cuenta_s 300 120
+menu
+cuenta_s 10 0
+elige 40799
+enfinal 0
+tecla return
+enfinal 0
+completa 0
+enfinal 0
+cuenta_s 10 0
+foto f0.png
+paso 1
+tecla return
+enfinal 0
+paso 43
+tecla return
+enfinal 1
+cuenta_s 10 0
+reloj 47 0 47 s
+reloj 754 0 12 min 34 s
+reloj 8000 0 2 h 13 min
+reloj 5 136 Sin medir
+foto f1.png
+tecla escape
+enfinal 0
+tecla return
+enfinal 1
+menu
+elige 40799
+enfinal 0
+animado 1
+tecla return
+pasa 0.3
+cuadro f2.png
+pasa 0.6
+cuadro f3.png
+pasa 5
+quieto
+enfinal 1

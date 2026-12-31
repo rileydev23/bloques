@@ -1,3 +1,4 @@
+#include <fstream>
 #include "../src/intro.h"
 #include "../src/mundo.h"
 #include <algorithm>
@@ -73,7 +74,7 @@ int main() {
   // caja y partida
   limpia(); W.bolsas = 0; W.abrirBolsa(1); int n = 0, fu = 0; float mx = 0; for (auto& P : W.piezas) if (P.est == CAJA) { n++; auto& F = W.formas[W.elems[P.elem].forma]; vec3 c = P.p.en(F.c); fu += !W.sobreCaja(c) || c.y < -1; mx = fmaxf(mx, c.y); } OK(n == 106 && !fu, "bolsa1 n=%d fuera=%d", n, fu); printf("bolsa 1: alto %.0f\n", mx);
   for (int k = 2; k <= 8; k++) W.abrirBolsa(k); n = fu = 0; mx = 0; for (auto& P : W.piezas) { n += P.est == CAJA; vec3 c = P.p.en(W.formas[W.elems[P.elem].forma].c); fu += !W.sobreCaja(c); mx = fmaxf(mx, c.y); } OK(n == 906 && !fu, "todas %d %d", n, fu); printf("todas: alto %.0f\n", mx); W.remover(); mx = 0; for (auto& P : W.piezas) mx = fmaxf(mx, P.p.t.y); printf("removidas: alto %.0f\n", mx);
-  W.paso = 7; OK(W.guardar("prueba.sav"), "guardar"); Pose q = W.piezas[5].p; W.remover(); W.paso = 0; OK(W.leer("prueba.sav") && W.paso == 7 && length(W.piezas[5].p.t - q.t) < .01f, "leer"); std::remove("prueba.sav"); OK(!W.leer("noexiste"), "inexistente");
+  W.paso = 7; OK(W.guardar("prueba.sav"), "guardar"); Pose q = W.piezas[5].p; W.remover(); W.paso = 0; OK(W.leer("prueba.sav") && W.paso == 7 && length(W.piezas[5].p.t - q.t) < .01f, "leer"); std::remove("prueba.sav"); OK(!W.leer("noexiste"), "inexistente"); { W.segundos = 3725; W.previas = 0; W.guardar("t.sav"); W.segundos = 0; OK(W.leer("t.sav") && W.segundos == 3725 && !W.previas, "leer tiempo"); std::ifstream i("t.sav"); std::string l, r; std::getline(i, l); std::getline(i, r, '\0'); i.close(); std::ofstream("t.sav") << "BLOQUES1 " << W.piezas.size() << " 7 1 4\n" << r; int n = 0; for (auto& P : W.piezas) n += P.est == ESCENA; OK(W.leer("t.sav") && W.segundos == 0 && W.previas == n, "partida sin tiempo"); std::remove("t.sav"); W.segundos = 0; W.previas = 0; }
   // ---- segundo set: Game Boy
   W = Mundo{}; if (!W.cargar(BL_RAIZ, "72046")) { puts(W.error.c_str()); return 1; }
   OK(W.piezas.size() == 420 && W.pasos.size() == 177 && W.nBolsas == 5, "%zu %zu %d", W.piezas.size(), W.pasos.size(), W.nBolsas); OK(W.pasos[148].impreso == 127 && W.pasos[162].impreso == 1, "numeración impresa");

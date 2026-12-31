@@ -7,7 +7,7 @@ Para cambiar un sonido del juego, deja aquí un archivo .wav con uno de estos no
   remover    remover la caja
   hoja       pasar la hoja del manual
   boton      pulsar un botón
-  listo      paso u hoja completa, y final de la intro
+  listo      final de la intro
   final      última pieza del set
   ladrillo   cada ladrillo que cae en la intro
   telon      paso de la intro al menú

@@ -11,4 +11,5 @@ cd "$HERE"; export PATH="/ucrt64/bin:$PATH"; B=build
 cmake -S . -B "$B" -G Ninja -DCMAKE_BUILD_TYPE=Release > /dev/null
 cmake --build "$B"
 for d in SDL2 SDL3 libiconv-2; do [ -f "$B/$d.dll" ] || cp "/ucrt64/bin/$d.dll" "$B/"; done
-"$B/test_mundo.exe"
+T="$(mktemp -d)"; for s in sets/*/; do s=$(basename "$s"); "$B/test_armado.exe" "$s" > "$T/$s" & P="$P $!"; done  # cada set se arma en su proceso
+"$B/test_mundo.exe"; mal=0; for p in $P; do wait "$p" || mal=1; done; cat "$T"/*; rm -r "$T"; exit $mal
