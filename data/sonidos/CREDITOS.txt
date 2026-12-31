@@ -5,5 +5,6 @@ Sonidos de Freesound (https://freesound.org), todos con licencia Creative Common
   soltar4, boton, remover, bolsa        LEGO Sound FX, de rioforce       https://freesound.org/people/rioforce/packs/14369/
   bolsa (plástico)                      Lego bag sound, de Helweg        https://freesound.org/people/Helweg/sounds/753922/
   hoja                                  Page Turn, de davidbain          https://freesound.org/people/davidbain/sounds/136778/
-
-listo, final y telon los genera la app.
+  listo                                 Task Complete Pop, de Qvantor    https://freesound.org/people/Qvantor/sounds/878606/
+  final                                 Level win, de Tuudurt            https://freesound.org/people/Tuudurt/sounds/258142/
+  telon                                 Wooden Stick Swing, de Joao_Janz https://freesound.org/people/Joao_Janz/sounds/485279/

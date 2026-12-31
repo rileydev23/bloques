@@ -1,5 +1,5 @@
 # El sonido se apaga y enciende en la intro, el menú y el juego
-grabados 24
+grabados 27
 encendido
 intro 1
 tecla f2

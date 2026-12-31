@@ -1,0 +1,41 @@
+# Las animaciones duran lo que su sonido y al acabar todo queda en su sitio
+elige 72046
+animado 1
+abrir 1
+pasa 0.45
+cuadro a0.png
+pasa 0.35
+cuadro a1.png
+pasa 1.6
+quieto
+cuadro a2.png
+cuenta 1 41
+tecla r
+pasa 0.4
+cuadro a3.png
+pasa 0.25
+cuadro a4.png
+pasa 1.6
+quieto
+tecla right
+pasa 0.2
+cuadro a5.png
+pasa 0.6
+quieto
+tecla left
+pasa 0.2
+cuadro a6.png
+pasa 0.6
+quieto
+animado 0
+coge 303526
+apunta 0 0 0
+clic
+animado 1
+celebra
+pasa 1.2
+cuadro a7.png
+pasa 2.6
+quieto
+cuadro a8.png
+animado 0

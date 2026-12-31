@@ -47,7 +47,7 @@ struct App {
   std::pair<int, int> hoja(int pg) const { int a = 0, n = (int)m.pasos.size(); while (a < n && m.pasos[a].pagina < pg) a++; int b = a; while (b < n && m.pasos[b].pagina == pg) b++; return {a, b}; }
   bool hojaLista() const { auto [a, b] = hoja(pagina); bool hay = false; for (int i = a; i < b; i++) { if (!m.pasoCompleto(i)) return false; hay |= !m.pasos[i].piezas.empty(); } return hay; }
   void alPaso() { auto [a, b] = hoja(pagina); if (a == b) return; m.paso = b - 1; for (int i = a; i < b; i++) if (!m.pasoCompleto(i)) { m.paso = i; break; } }
-  void irHoja(int p) { if (p != pagina) so.toca(HOJA); pagina = p; busca = -1; zm = 1; zc = {.5f, .5f}; cargarPagina(); alPaso(); auto [a, b] = hoja(pagina); if (a < b && !(m.bolsas >> m.pasos[a].bolsa & 1)) di(fmt("Esta hoja usa la bolsa %d: ábrela en la caja", m.pasos[a].bolsa)); cambio(); }
+  void irHoja(int p) { int a = pagCargada; bool habia = hayPag && animar && panel; float dura = p != pagina ? so.toca(HOJA) : 0; if (habia && p != pagina) std::swap(tPag, tAnt); pagina = p; busca = -1; zm = 1; zc = {.5f, .5f}; cargarPagina(); if (habia && dura > 0) { if (pagCargada != a && hayPag) { tHoja = 0; dHoja = dura; sHoja = pagCargada > a ? 1 : -1; } else if (pagCargada == a) std::swap(tPag, tAnt); } alPaso(); auto [i0, i1] = hoja(pagina); if (i0 < i1 && !(m.bolsas >> m.pasos[i0].bolsa & 1)) di(fmt("Esta hoja usa la bolsa %d: ábrela en la caja", m.pasos[i0].bolsa)); cambio(); }
   void irPaso(int p) { irHoja(m.pasos[std::clamp(p, 0, (int)m.pasos.size() - 1)].pagina); }
   // Zoom del manual: zm aumentos, zc centro visible (0..1); hojaV es el marco en pantalla y hojaB la hoja entera sin zoom.
   float zm = 1; vec2 zc{.5f, .5f}, hojaB; Rect hojaV{}; bool hojaAsida = false;
@@ -127,7 +127,7 @@ struct App {
       m = std::move(x); set = id; if (!r.iniciar(m)) SDL_Log("aviso GL al iniciar");
       if (!partidaFija && guion.empty()) partida = rutaPartida(id);
       bool nueva = true; if (partida.size() && fs::exists(partida)) { if (m.leer(partida)) nueva = false; else { std::error_code ec; fs::rename(partida, partida + ".dañada", ec); di("La partida guardada no se pudo leer; empiezas de nuevo"); } }
-      vis.assign(m.piezas.size(), {}); for (size_t i = 0; i < vis.size(); i++) vis[i] = m.piezas[i].p; prop = {}; act = m.primeraCaja(); bolsaEn = 0; vuelve = -1; busca = filtroColor = encima = -1; tab = 0; pista = abajo = false; nGrupo = 0; pagCargada = -1; hayPag = false; doc.cerrar(); for (auto& f : fichas) if (f.id == id && !f.pdf.empty()) doc.abrir(f.pdf); pagina = m.pasos[m.paso].pagina; zm = 1; zc = {.5f, .5f}; alPaso(); ayuda = nueva && guion.empty();
+      vis.assign(m.piezas.size(), {}); for (size_t i = 0; i < vis.size(); i++) vis[i] = m.piezas[i].p; pararAnim(); prop = {}; act = m.primeraCaja(); bolsaEn = 0; vuelve = -1; busca = filtroColor = encima = -1; tab = 0; pista = abajo = false; nGrupo = 0; pagCargada = -1; hayPag = false; doc.cerrar(); for (auto& f : fichas) if (f.id == id && !f.pdf.empty()) doc.abrir(f.pdf); pagina = m.pasos[m.paso].pagina; zm = 1; zc = {.5f, .5f}; alPaso(); ayuda = nueva && guion.empty();
     }
     enMenu = false; enfocar(0); cam = camObj; ratonNuevo = sucio = true; string t = "Bloques"; for (auto& f : fichas) if (f.id == id) t += " · " + f.nombre; SDL_SetWindowTitle(v, t.c_str()); return true;
   }
@@ -175,7 +175,7 @@ struct App {
     if (m.mano.vacia()) return; apuntar(); if (enCaja()) { vec3 p = puntoCaja(); int k = m.cajaEn(p, 60); m.manoACaja(p); soltada(k); return; }
     if (!prop.valida) { di("Ahí no cabe. Gira la pieza, prueba Tab o mantén Alt para colocarla libre"); return; }
     int p0 = m.paso; bool antes = m.pasoCompleto(p0), lista = hojaLista(); m.soltar(prop); so.toca(prop.encaja ? ENCAJAR : SOLTAR); tab = 0; bool fin = true; for (size_t i = 0; i < m.pasos.size() && fin; i++) fin = m.pasoCompleto((int)i);
-    if ((!lista && hojaLista()) || (!antes && m.pasoCompleto(p0))) so.toca(fin ? FINAL : LISTO);
+    if ((!lista && hojaLista()) || (!antes && m.pasoCompleto(p0))) celebrar(fin);
     if (!lista && hojaLista()) di(fin ? "¡Esa era la última pieza!" : "Hoja completa. Enter: siguiente hoja"); else if (!antes && m.pasoCompleto(p0)) { alPaso(); di(fmt("Paso %d listo. Sigue el %d", m.pasos[p0].impreso, m.pasos[m.paso].impreso)); } cambio();
   }
   void girar(int eje, int s) {
@@ -187,7 +187,7 @@ struct App {
     if (k == SDLK_F2) { sonido(!so.on); return; }
     if (enIntro() && k != SDLK_F11) { saltarIntro(); return; }
     sucio = true; if (enMenu) { if (k == SDLK_ESCAPE && !set.empty()) abrirSet(set); else if (k >= SDLK_1 && k <= SDLK_9 && k - SDLK_1 < (int)fichas.size()) elegir(fichas[k - SDLK_1]); else if (k == SDLK_F11) SDL_SetWindowFullscreen(v, SDL_GetWindowFlags(v) & SDL_WINDOW_FULLSCREEN_DESKTOP ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP); return; }
-    if (ctrl) { if (k == SDLK_z || k == SDLK_y) { bool ok = (k == SDLK_z && !mayus) ? m.deshacer() : m.rehacer(); di(ok ? (k == SDLK_z && !mayus ? "Deshecho" : "Rehecho") : "No hay más"); tab = 0; cambio(); } return; }
+    if (ctrl) { if (k == SDLK_z || k == SDLK_y) { pararAnim(); bool ok = (k == SDLK_z && !mayus) ? m.deshacer() : m.rehacer(); di(ok ? (k == SDLK_z && !mayus ? "Deshecho" : "Rehecho") : "No hay más"); tab = 0; cambio(); } return; }
     switch (k) {
       case SDLK_q: girar(0, 1); break; case SDLK_e: girar(0, -1); break; case SDLK_w: girar(1, -1); break; case SDLK_s: girar(1, 1); break; case SDLK_a: girar(2, 1); break; case SDLK_d: girar(2, -1); break;
       case SDLK_TAB: tab += mayus ? (tab ? -1 : 0) : 1; if (prop.opciones >= 0 && tab > prop.opciones) tab = 0; ratonNuevo = true; break;
@@ -200,9 +200,9 @@ struct App {
       case SDLK_RETURN: case SDLK_KP_ENTER: case SDLK_RIGHT: case SDLK_PAGEDOWN: irHoja(pagina + 1); break; case SDLK_LEFT: case SDLK_PAGEUP: irHoja(pagina - 1); break;
       case SDLK_F11: SDL_SetWindowFullscreen(v, SDL_GetWindowFlags(v) & SDL_WINDOW_FULLSCREEN_DESKTOP ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP); break; }
   }
-  void revolver() { if (!m.mano.vacia()) return; m.foto(); m.remover(act); so.toca(REMOVER); cambio(); }
+  void revolver() { if (!m.mano.vacia()) return; m.foto(); std::vector<Pose> de(m.piezas.size()); for (size_t i = 0; i < de.size(); i++) de[i] = m.piezas[i].p; m.remover(act); cae.assign(m.piezas.size(), 0); float t = so.toca(REMOVER); if (animar) { deCaja = de; agitar(act, t, 30); } cambio(); }
   void abrir(int b, int k = 0) {  // k < 0: en una caja nueva
-    if (!m.mano.vacia()) return; if (k < 0 && m.cajas + 1 == 1u << Mundo::MAXC) { di("No caben más cajas"); return; } m.foto(); bool nueva = k < 0; if (nueva) k = m.ponerCaja(); act = k; if (foco == 2 || nueva) enfocar(foco == 2 ? 2 : 0); std::vector<int> n; for (size_t i = 0; i < m.piezas.size(); i++) if (m.piezas[i].est == BOLSA) n.push_back((int)i); m.abrirBolsa(b, k); for (int i : n) if (m.piezas[i].est == CAJA) { vis[i] = m.piezas[i].p; vis[i].t.y += 260 + (i * 37 % 160); } so.toca(BOLSA_S); di(m.cajas == 1 ? fmt("Bolsa %d abierta", b) : fmt("Bolsa %d, en la caja %d", b, k + 1)); cambio(); }
+    if (!m.mano.vacia()) return; if (k < 0 && m.cajas + 1 == 1u << Mundo::MAXC) { di("No caben más cajas"); return; } m.foto(); bool nueva = k < 0; if (nueva) k = m.ponerCaja(); act = k; if (foco == 2 || nueva) enfocar(foco == 2 ? 2 : 0); std::vector<int> n; for (size_t i = 0; i < m.piezas.size(); i++) if (m.piezas[i].est == BOLSA) n.push_back((int)i); m.abrirBolsa(b, k); for (int i : n) if (m.piezas[i].est == CAJA) vis[i] = m.piezas[i].p; if (animar) { float t = so.toca(BOLSA_S); cae.resize(m.piezas.size(), 0); deCaja.clear(); std::vector<int> q; for (int i : n) if (m.piezas[i].est == CAJA) q.push_back(i); std::sort(q.begin(), q.end(), [&](int a, int b) { return m.piezas[a].p.t.y < m.piezas[b].p.t.y; }); for (size_t j = 0; j < q.size(); j++) cae[q[j]] = CAE + .22f + fmaxf(0, t - .30f - CAE) * powf(float(j) / q.size(), 1.3f); agitar(k, t, 5); } else so.toca(BOLSA_S); di(m.cajas == 1 ? fmt("Bolsa %d abierta", b) : fmt("Bolsa %d, en la caja %d", b, k + 1)); cambio(); }
   void pulsa(int b, vec2 p) { if (enIntro()) { raton = ui.raton = p; if (b == 1 && telon < 0 && ui.encima(p)) ui.clic = true; else saltarIntro(); return; } ui.abajo = b == 1; raton = p; ui.raton = p; boton = b; desde = p; arrastra = false; tomado = false; sucio = true; if (enMenu) { ui.clic = b == 1; boton = 0; return; } if (panel && hayPag && !modal() && hojaV.dentro(p)) { hojaAsida = true; boton = 0; return; } if (ui.encima(p) || p.x >= vw() || modal()) { if (b == 1) { ui.clic = true; } boton = 0; return; }
     apuntar(); if (b == 1) { if (!m.mano.vacia()) dejar(); else if (encima >= 0) { coger(encima, porGrupo()); tomado = true; } } }
   void suelta(int b) { hojaAsida = false; ui.abajo = false; sucio = true; if (b == 1 && tomado && arrastra && !m.mano.vacia()) dejar(); if (b == boton) boton = 0; tomado = false; ratonNuevo = true; }
@@ -213,10 +213,27 @@ struct App {
   }
   void rueda(float y) { if (enMenu || modal()) return; if (panel && raton.x >= vw()) { if (hayPag && hojaV.dentro(raton)) zoomHoja(powf(1.2f, y), raton); return; } float f = powf(.86f, y), nd = clampf(camObj.dist * f, 120, 9000); f = nd / camObj.dist; Rayo q = rayo(); Golpe g = m.rayo(q, ESCENA); float t = g.pieza >= 0 ? g.t : q.d.y < -.05f ? -q.o.y / q.d.y : cam.dist; if (t < 9000) camObj.c = lerp(q.o + q.d * fminf(t, cam.dist * 2), camObj.c, f); camObj.dist = nd; ratonNuevo = sucio = true; }
 
+  // --- animaciones acompasadas con su sonido (mide = lo que dura) ---
+  std::vector<float> cae; float tCaja = 0, dCaja = 0, aCaja = 0, tHoja = 0, dHoja = 0, tGiro = 0, dGiro = 0, yGiro = 0, tBrillo = 0; int kCaja = -1, sHoja = 1; std::vector<Pose> deCaja; GLuint tAnt = 0; bool animar = true;
+  static constexpr float CAE = .32f;  // lo que tarda en caer una pieza de la bolsa
+  void agitar(int k, float dura, float fuerza) { if (!animar) return; kCaja = k; tCaja = 0; dCaja = dura; aCaja = fuerza; }
+  void celebrar(bool fin) { float t = so.toca(fin ? FINAL : LISTO); if (!animar) return; tBrillo = t; if (fin) { enfocar(1); tGiro = 0; dGiro = t; yGiro = camObj.yaw; } }  // brilla lo armado; al terminar el set, la vista le da una vuelta
+  void pararAnim() { cae.assign(m.piezas.size(), 0); deCaja.clear(); kCaja = -1; dHoja = dGiro = tBrillo = 0; }
+  vec3 vaiven(int k) const { if (k != kCaja) return {}; float u = tCaja / dCaja, e = sinf(PI * clampf(u * 1.15f, 0, 1)), w = TAU * 3.5f * tCaja; return {aCaja * e * sinf(w), aCaja * .28f * e * fabsf(sinf(w)), aCaja * .3f * e * sinf(w * .5f)}; }
+  void avanzar(float dt) {
+    if (kCaja >= 0) { anim = true; if ((tCaja += dt) >= dCaja) { kCaja = -1; deCaja.clear(); } }
+    if (dHoja > 0) { anim = true; if ((tHoja += dt) >= dHoja) dHoja = 0; }
+    if (tBrillo > 0) { anim = true; tBrillo = fmaxf(0, tBrillo - dt); }
+    if (dGiro > 0) { anim = true; if (boton == 3) dGiro = 0; else { tGiro += dt; float u = clampf(tGiro / dGiro, 0, 1); cam.yaw = camObj.yaw = yGiro + TAU * u * u * (3 - 2 * u); if (u >= 1) { cam.yaw = camObj.yaw = yGiro; dGiro = 0; } } }
+  }
   void cargarPagina() {
     pagina = std::clamp(pagina, 1, doc.abierto() ? doc.paginas() : m.pasos.back().pagina); if (pagina == pagCargada) return; const int AN = 2764; int n; std::vector<unsigned char> b; doc.lista(pagina, AN, b, true); unsigned char* d = b.empty() ? nullptr : stbi_load_from_memory(b.data(), (int)b.size(), &pw, &ph, &n, 3);
     hayPag = d; pagCargada = pagina; doc.pedir(pagina + 1, AN); doc.pedir(pagina - 1, AN);  // las vecinas, para pasar hoja sin espera
     if (!d) return; if (!tPag) glGenTextures(1, &tPag); glBindTexture(GL_TEXTURE_2D, tPag); glPixelStorei(GL_UNPACK_ALIGNMENT, 1); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, pw, ph, 0, GL_RGB, GL_UNSIGNED_BYTE, d); glGenerateMipmap(GL_TEXTURE_2D); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR); for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D, q, GL_CLAMP_TO_EDGE); stbi_image_free(d);
+  }
+  void pasaHoja(Rect d) {  // la hoja gira sobre el borde izquierdo: al avanzar se va la anterior, al volver llega la que se pide
+    if (dHoja <= 0 || !tAnt) return; float u = clampf(tHoja / dHoja, 0, 1); u = u * u * (3 - 2 * u); float a = sHoja > 0 ? cosf(u * PI / 2) : sinf(u * PI / 2); if (sHoja < 0) ui.imagen(tAnt, d);
+    float w = d.w * a, som = 40 * ui.esc * sinf(u * PI); for (int i = 0; i < 6; i++) ui.rect({d.x + w, d.y, fminf(som * (i + 1) / 6, d.w - w), d.h}, {0, 0, 0, .05f}); float l = 1 - .30f * sinf(u * PI); ui.imagen(sHoja > 0 ? tAnt : tPag, {d.x, d.y, w, d.h}, {0, 0, 1, 1}, {l, l, l, 1});
   }
   void icono(int e, Rect q, float a = 1) { float n = (float)r.icN, x = e % r.icN / n, y = e / r.icN / n; ui.imagen(r.iconos, q, {x, y + 1 / n, x + 1 / n, y}, {1, 1, 1, a}); }
   void interfaz() {
@@ -232,7 +249,7 @@ struct App {
       auto sep = [&] { ui.rect({x + 5 * s, y + 4 * s, 1, hb - 10 * s}, tema::LINEA); x += 12 * s; };
       for (int k = 0; k < 4; k++) { float bw = txt ? ui.anchoBoton(ic[k], n[k]) : hb; if (ui.boton({x, y, bw, hb}, ic[k], txt ? n[k] : "", k && foco == k - 1, true, tp[k])) { if (!k) { irMenu(); ui.termina(); return; } enfocar(k - 1); } x += bw + (k == 3 ? 0 : g); if (!k || k == 3) sep(); }
       { float bw = txt ? ui.anchoBoton(I_EXTENSION_PUZZLE, "Conjunto") : hb; if (ui.boton({x, y, bw, hb}, I_EXTENSION_PUZZLE, txt ? "Conjunto" : "", conjunto, true, "Tomar todo lo unido, no una pieza (C)")) porConjunto(); x += bw; sep(); }
-      if (ui.boton({x, y, hb, hb}, I_ARROW_UNDO, "", 0, true, "Deshacer (Ctrl Z)")) { di(m.deshacer() ? "Deshecho" : "No hay más"); tab = 0; cambio(); } x += hb + g; if (ui.boton({x, y, hb, hb}, I_ARROW_REDO, "", 0, true, "Rehacer (Ctrl Y)")) { di(m.rehacer() ? "Rehecho" : "No hay más"); tab = 0; cambio(); } x += hb + g; if (ui.boton({x, y, hb, hb}, I_HELP_CIRCLE, "", ayuda, true, "Controles (F1)")) ayuda = !ayuda; x += hb + g; if (ui.boton({x, y, hb, hb}, so.on ? I_VOLUME_HIGH : I_VOLUME_MUTE, "", 0, true, so.on ? "Apagar el sonido (F2)" : "Encender el sonido (F2)")) sonido(!so.on);
+      if (ui.boton({x, y, hb, hb}, I_ARROW_UNDO, "", 0, true, "Deshacer (Ctrl Z)")) { pararAnim(); di(m.deshacer() ? "Deshecho" : "No hay más"); tab = 0; cambio(); } x += hb + g; if (ui.boton({x, y, hb, hb}, I_ARROW_REDO, "", 0, true, "Rehacer (Ctrl Y)")) { di(m.rehacer() ? "Rehecho" : "No hay más"); tab = 0; cambio(); } x += hb + g; if (ui.boton({x, y, hb, hb}, I_HELP_CIRCLE, "", ayuda, true, "Controles (F1)")) ayuda = !ayuda; x += hb + g; if (ui.boton({x, y, hb, hb}, so.on ? I_VOLUME_HIGH : I_VOLUME_MUTE, "", 0, true, so.on ? "Apagar el sonido (F2)" : "Encender el sonido (F2)")) sonido(!so.on);
       float xc = x0 - M - cw - mw; ui.tarjeta({xc, M, cw, hb + 2 * g}); ui.icono(I_LAYERS, xc + 22 * s, M + 19 * s, 18 * s, G); ui.texto(xc + 37 * s, M + 11 * s, cu, T); ui.rect({xc + 12 * s, M + 36 * s, cw - 24 * s, 4 * s}, tema::LINEA, 2 * s); if (puestas) ui.rect({xc + 12 * s, M + 36 * s, fmaxf(4 * s, (cw - 24 * s) * puestas / m.piezas.size()), 4 * s}, OKc, 2 * s);
       if (!panel) { float bw = mw - 2 * g - M; ui.tarjeta({x0 - M - bw - 2 * g, M, bw + 2 * g, hb + 2 * g}); if (ui.boton({x0 - M - bw - g, y, bw, hb}, I_BOOK, "Manual", 0, true, "Mostrar el manual (M)")) panel = true; } }
     // abajo izquierda: bolsas, remover, pista y colores de la caja
@@ -266,7 +283,7 @@ struct App {
       // un recuadro por paso, con sus piezas; se reparten en filas
       struct Caj { Rect q; int fc; }; std::vector<Caj> cj; const float cw = 64 * s, ch = 78 * s, sp = 4 * s, bo = 7 * s, cab = 25 * s; float alto = 0; { float cx = 0, cy = 0, fila = 0; int tope = std::max(1, int((w - 2 * bo + sp) / (cw + sp)));
         for (int i = pa; i < pb; i++) { int k = (int)m.pasos[i].piezas.size(), fc = std::clamp(k, 1, tope), fl = (k + fc - 1) / fc; float bx = k ? fmaxf(2 * bo + fc * (cw + sp) - sp, ui.ancho(fmt("Paso %d", m.pasos[i].impreso)) + 2 * bo + 26 * s) : ui.ancho("sin piezas nuevas", 3) + 2 * bo + 4 * s, by = cab + bo + (k ? fl * (ch + sp) - sp : 20 * s); if (cx > 0 && cx + bx > w) { cx = 0; cy += fila + 7 * s; fila = 0; } cj.push_back({{cx, cy, bx, by}, fc}); cx += bx + 7 * s; fila = fmaxf(fila, by); } alto = cy + fila; }
-      if (hayPag) { float mx = fmaxf(150 * s, H - y - (grande ? 58 * s : 82 * s + alto + 26 * s)), ih = fminf(w * ph / pw, mx); hojaV = {x, y, w, ih}; hojaB = {fminf(w, ih * pw / ph), fminf(w * ph / pw, ih)}; vec2 t; Rect d = hojaR(t); if (zm > 1) ui.rect(hojaV, tema::FONDO); ui.imagen(tPag, d, {zc.x - t.x / 2, zc.y - t.y / 2, zc.x + t.x / 2, zc.y + t.y / 2}); y += ih + 9 * s;
+      if (hayPag) { float mx = fmaxf(150 * s, H - y - (grande ? 58 * s : 82 * s + alto + 26 * s)), ih = fminf(w * ph / pw, mx); hojaV = {x, y, w, ih}; hojaB = {fminf(w, ih * pw / ph), fminf(w * ph / pw, ih)}; vec2 t; Rect d = hojaR(t); if (zm > 1) ui.rect(hojaV, tema::FONDO); ui.imagen(tPag, d, {zc.x - t.x / 2, zc.y - t.y / 2, zc.x + t.x / 2, zc.y + t.y / 2}); pasaHoja(d); y += ih + 9 * s;
         if (ui.boton({x + w - bw, y, bw, 32 * s}, grande ? I_CONTRACT : I_EXPAND, "", 0, true, grande ? "Reducir el manual" : "Ampliar el manual")) { grande = !grande; ratonNuevo = true; } string z = fmt("%d %%", (int)roundf(zm * 100)); float bz = ui.anchoBoton(I_SCAN, z); if (zm > 1.001f && ui.boton({x + w - bw - g - bz, y, bz, 32 * s}, I_SCAN, z, ACTIVO, true, "Ver la hoja entera")) { zm = 1; zc = {.5f, .5f}; } }
       else { hojaV = {}; ui.texto(x, y, "No se puede mostrar el manual", T, 1); ui.texto(x, y + 26 * s, "Comprueba su PDF en la carpeta manuales", G); y += 60 * s; }
       if (hayPag && (grande || !np)) ui.texto(x, y + 7 * s, np ? "Rueda: zoom. Arrastra para mover" : "Esta hoja no lleva pasos: pasa a la siguiente", G);
@@ -291,14 +308,18 @@ struct App {
   void cuadro(float dt) {
     if (enIntro()) { cuadroIntro(dt); return; }
     if (enMenu) { anim = ratonNuevo = false; menu(); return; }
-    float k = 1 - expf(-dt * 9); auto ac = [&](float& a, float b) { if (fabsf(a - b) > .0008f * fmaxf(1, fabsf(b))) { a = lerpf(a, b, k); anim = true; } else a = b; }; anim = false; if (guion.size()) k = 1;
+    float k = 1 - expf(-dt * 9); auto ac = [&](float& a, float b) { if (fabsf(a - b) > .0008f * fmaxf(1, fabsf(b))) { a = lerpf(a, b, k); anim = true; } else a = b; }; anim = false; avanzar(dt); if (guion.size()) k = 1;
     ac(cam.yaw, camObj.yaw); ac(cam.pitch, camObj.pitch); ac(cam.dist, camObj.dist); for (int i = 0; i < 3; i++) if (fabsf(cam.c[i] - camObj.c[i]) > .3f) { cam.c[i] = lerpf(cam.c[i], camObj.c[i], k); anim = true; } else cam.c[i] = camObj.c[i];
     r.tam(vw(), H); if (anim) ratonNuevo = true; if (ratonNuevo) apuntar();
-    std::vector<std::vector<Inst>> f(m.formas.size()); bool filtro = busca >= 0 || filtroColor >= 0 || pista; float k2 = guion.size() ? 1 : 1 - expf(-dt * 14); r.cajas.clear(); for (int i = 0; i < Mundo::MAXC; i++) { hayCaja[i] = hallo[i] = 0; if (m.cajas >> i & 1) r.cajas.push_back(Mundo::posCaja(i)); }
+    std::vector<std::vector<Inst>> f(m.formas.size()); bool filtro = busca >= 0 || filtroColor >= 0 || pista; float k2 = guion.size() ? 1 : 1 - expf(-dt * 14); r.cajas.clear(); for (int i = 0; i < Mundo::MAXC; i++) { hayCaja[i] = hallo[i] = 0; if (m.cajas >> i & 1) r.cajas.push_back(Mundo::posCaja(i) + vaiven(i)); }
     for (size_t i = 0; i < m.piezas.size(); i++) { auto& P = m.piezas[i]; Pose d = P.p; float ef = 0; if (P.est == BOLSA) { vis[i] = P.p; continue; } int cj = m.cajaDe((int)i); bool bu = filtro && cj >= 0 && buscada(P); if (cj >= 0) { hayCaja[cj]++; hallo[cj] += bu; }
       if (P.est == MANO) { size_t q = std::find(m.mano.ids.begin(), m.mano.ids.end(), (int)i) - m.mano.ids.begin(); d = prop.g * m.mano.rel[q]; ef = prop.opciones < 0 ? 0 : prop.valida ? (prop.encaja ? 3 : 0) : 2; } else if ((int)i == encima || (nGrupo && enGrupo[i])) ef = 1; else if (filtro && P.est == CAJA) ef = bu ? 5 : 4;
       if (length(vis[i].t - d.t) > .15f || fabsf(vis[i].q.x * d.q.x + vis[i].q.y * d.q.y + vis[i].q.z * d.q.z + vis[i].q.w * d.q.w) < .99995f) { float kk = P.est == MANO ? 1 - powf(1 - k2, 2.2f) : k2; vis[i] = {slerp(vis[i].q, d.q, kk), lerp(vis[i].t, d.t, kk)}; anim = true; } else vis[i] = d;
-      auto& E = m.elems[P.elem]; auto& K = m.colores[E.color]; Pose o = vis[i]; f[E.forma].push_back({{o.q.x, o.q.y, o.q.z, o.q.w}, {o.t.x, o.t.y, o.t.z}, K.metal > 0 ? 2.f : K.alfa, {K.rgb.x, K.rgb.y, K.rgb.z}, ef}); }
+      auto& E = m.elems[P.elem]; auto& K = m.colores[E.color]; Pose o = vis[i];
+      if (P.est == CAJA && i < cae.size() && cae[i] > 0) { cae[i] -= dt; anim = true; vis[i] = d; if (cae[i] > CAE) continue; float u = clampf(1 - cae[i] / CAE, 0, 1); o = d; o.t.y += 430 * (1 - u * u); o.q = norma(quat::axis_angle({float(i % 3) - 1, 0, float(i % 5) - 2.1f}, (1 - u) * 1.6f) * d.q); } else if (i < cae.size()) cae[i] = 0;
+      if (P.est == CAJA && cj == kCaja && cj >= 0) { if (deCaja.size() == m.piezas.size()) { float u = clampf(tCaja / dCaja, 0, 1), v = u * u * (3 - 2 * u); vis[i] = d; o = {slerp(deCaja[i].q, d.q, v), lerp(deCaja[i].t, d.t, v)}; o.t.y += 46 * sinf(PI * u) * fabsf(sinf(TAU * 3.5f * tCaja * .5f + i * .9f)); } o.t += vaiven(cj); }
+      if (tBrillo > 0 && P.est == ESCENA && !ef) ef = 3;
+      f[E.forma].push_back({{o.q.x, o.q.y, o.q.z, o.q.w}, {o.t.x, o.t.y, o.t.z}, K.metal > 0 ? 2.f : K.alfa, {K.rgb.x, K.rgb.y, K.rgb.z}, ef}); }
     glBindFramebuffer(GL_FRAMEBUFFER, 0); glDisable(GL_SCISSOR_TEST); glClearColor(1, 1, 1, 1); glClear(GL_COLOR_BUFFER_BIT); r.escena(f, cam, 0, 0, W, H); interfaz();
   }
   void captura(const string& f) { std::vector<unsigned char> b(W * H * 3); glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, W, H, GL_RGB, GL_UNSIGNED_BYTE, b.data()); stbi_flip_vertically_on_write(1); stbi_write_png(f.c_str(), W, H, 3, b.data(), W * 3); }
@@ -312,6 +333,7 @@ struct App {
       else if (c == "abrir") { s >> x; y = 1; s >> y; abrir((int)x, (int)y - 1); ver(); } else if (c == "cuenta") { s >> x >> y; ver(1); if (!(m.cajas >> ((int)x - 1) & 1) || hayCaja[(int)x - 1] != (int)y) { printf("l.%d caja %d: hay %d, esperaba %d\n", n, (int)x, hayCaja[(int)x - 1], (int)y); fallas++; } } else if (c == "paso") { s >> x; irPaso((int)x - 1); ver(); }
       else if (c == "vista") { float yw, pi, d; s >> x >> y >> z >> yw >> pi >> d; camObj = cam = {{x, y, z}, yw, pi, d}; ver(); }
       else if (c == "apunta") { s >> x >> y >> z; mueve(punto({x, y, z})); ver(); }
+      else if (c == "animado") { s >> x; animar = x > 0; if (!animar) pararAnim(); } else if (c == "pasa") { s >> x; for (float t = 0; t < x; t += .016f) cuadro(.016f); } else if (c == "cuadro") { s >> a; cuadro(.001f); captura(a); SDL_GL_SwapWindow(v); } else if (c == "celebra") { celebrar(true); } else if (c == "quieto") { cuadro(.016f); if (anim) { printf("l.%d sigue animándose\n", n); fallas++; } }
       else if (c == "suena") { s >> x; if (so.tocados != (int)x) { printf("l.%d efectos: %d, esperaba %d\n", n, so.tocados, (int)x); fallas++; } } else if (c == "grabados") { s >> x; if (so.propios != (int)x) { printf("l.%d sonidos grabados: %d, esperaba %d\n", n, so.propios, (int)x); fallas++; } } else if (c == "callado") { if (so.on) { printf("l.%d el sonido sigue encendido\n", n); fallas++; } so.tocados = 0; } else if (c == "encendido") { if (!so.on) { printf("l.%d el sonido sigue apagado\n", n); fallas++; } so.tocados = 0; }
       else if (c == "intro") { if (!enIntro()) { irMenu(); empezarIntro(); } s >> x; while (enIntro() && telon < 0 && tIn < x) cuadro(.016f); if (!enIntro()) { printf("l.%d la intro no arranca\n", n); fallas++; } } else if (c == "telon") { s >> x; if (telon < 0) saltarIntro(); while (enIntro() && telon < x) cuadro(.016f); } else if (c == "sinintro") { if (enIntro()) { printf("l.%d la intro no ha terminado\n", n); fallas++; } }
       else if (c == "vigila") { miraEn = 0; vigilar(SDL_GetTicks()); ver(); } else if (c == "suelta") { std::getline(s >> std::ws, a); recibir(a); ver(); } else if (c == "manuales") { std::getline(s >> std::ws, manuales); leerFichas(); ver(); } else if (c == "activos") { s >> x; int k = 0; for (auto& f : fichas) k += !f.pdf.empty(); if (k != (int)x) { printf("l.%d sets activos: %d, esperaba %d\n", n, k, (int)x); fallas++; } } else if (c == "menu") { irMenu(); ver(); } else if (c == "elige") { s >> a; if (!abrirSet(a)) { printf("l.%d no abre el set %s\n", n, a.c_str()); fallas++; } ver(); }
@@ -333,7 +355,7 @@ struct App {
     if (guion.empty()) { SDL_Rect u; if (!SDL_GetDisplayUsableBounds(0, &u)) { W = int(u.w * .9f); H = int(u.h * .86f); } }
     v = SDL_CreateWindow("Bloques", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, W, H, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI | (guion.empty() ? 0 : SDL_WINDOW_HIDDEN)); if (!v) return error(SDL_GetError());
     SDL_GLContext gl = SDL_GL_CreateContext(v); if (!gl || !gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress)) return error("Se necesita OpenGL 3.3"); SDL_GL_SetSwapInterval(guion.empty() ? 1 : 0); SDL_SetWindowMinimumSize(v, 900, 560); SDL_GL_GetDrawableSize(v, &W, &H);
-    if (!ui.iniciar(raiz + "/data/Baloo2-SemiBold.ttf", raiz + "/data/iconos.png")) return error("Faltan data/Baloo2-SemiBold.ttf o data/iconos.png"); so.cargar({raiz + "/sonidos", raiz + "/data/sonidos"}); if (guion.empty()) { leerAjustes(); so.iniciar(); }
+    if (!ui.iniciar(raiz + "/data/Baloo2-SemiBold.ttf", raiz + "/data/iconos.png")) return error("Faltan data/Baloo2-SemiBold.ttf o data/iconos.png"); animar = guion.empty(); so.cargar({raiz + "/sonidos", raiz + "/data/sonidos"}); if (guion.empty()) { leerAjustes(); so.iniciar(); }
     partidaFija = !partida.empty(); string pide = set; set.clear(); if (pide.empty() && guion.size()) pide = "10334"; leerFichas();
     if (pide.empty()) { enMenu = true; empezarIntro(); } else if (!abrirSet(pide)) { if (guion.size()) return error(aviso); enMenu = true; }
     if (guion.size()) { int f = correrGuion(); if (partida.size()) m.guardar(partida); return f != 0; }
