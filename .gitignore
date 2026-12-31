@@ -8,3 +8,7 @@ __pycache__/
 /sets/*/portada.jpg
 *.pdf
 *.sav
+
+# Sonidos propios de cada persona
+/sonidos/*
+!/sonidos/LEEME.txt

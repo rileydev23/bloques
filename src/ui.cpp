@@ -53,7 +53,7 @@ bool Ui::boton(Rect r, int ico, const std::string& s, int est, bool on, const st
   bool e = on && r.dentro(raton); vec4 f = est == ACTIVO ? tema::AMARILLO : est == VERDEB ? tema::VERDE : tema::FONDO, c = est == VERDEB ? tema::BLANCO : tema::TINTA; if (!on) { f = tema::FONDO; c = {.12f, .13f, .16f, .28f}; } else if (e) f = est ? tono(f, 1.18f) : vec4(.90f, .91f, .93f, 1);
   float l = 3 * esc, b = e && abajo ? 2 * esc : 0; if (on) rect(r, tono(f, est ? .76f : .84f), 8 * esc); rect({r.x, r.y + b, r.w, r.h - l}, f, 8 * esc);
   float w = (ico >= 0 ? 18 * esc + (s.empty() ? 0 : 7 * esc) : 0) + ancho(s), x = r.x + (r.w - w) / 2, cy = r.y + b + (r.h - l) / 2; if (ico >= 0) { icono(ico, x + 9 * esc, cy, 18 * esc, c); x += 25 * esc; } if (!s.empty()) texto(x, cy - .563f * 14 * esc, s, c);
-  if (r.dentro(raton) && !t.empty()) { tip = t; tipR = r; } return zona(r) && on;
+  if (r.dentro(raton) && !t.empty()) { tip = t; tipR = r; } bool p = zona(r) && on; pulsado |= p; return p;
 }
 void Ui::termina() {
   if (!tip.empty()) { float w = ancho(tip, 3) + 18 * esc, h = 25 * esc; Rect q{fminf(fmaxf(4 * esc, tipR.x + (tipR.w - w) / 2), W - w - 4 * esc), tipR.y + tipR.h + 8 * esc, w, h}; if (q.y + h > H) q.y = tipR.y - h - 8 * esc; rect(q, tema::TINTA, 6 * esc); texto(q.x + w / 2, q.y + 5 * esc, tip, tema::BLANCO, 3, 1); }

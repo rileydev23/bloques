@@ -17,7 +17,7 @@ struct Ui {
   void icono(int i, float cx, float cy, float t, vec4 c); void sombra(Rect r, float rad, float b, float a); void tarjeta(Rect r, float rad = 12); void tachon(float cx, float cy, float r, vec4 c); float tecla(float x, float y, const std::string& s);
   bool zona(Rect r); void tapa(Rect r) { tapas.push_back(r); }
   bool encima(vec2 p) const { for (auto& r : tapasPrev) if (r.dentro(p)) return true; return false; }
-  vec2 raton; bool clic = false, abajo = false; float esc = 1; int W = 0, H = 0; float alto(int t) const { return px[t]; }
+  vec2 raton; bool clic = false, abajo = false, pulsado = false; float esc = 1; int W = 0, H = 0; float alto(int t) const { return px[t]; }
  private:
   struct V { float x, y, u, v, r, g, b, a, lx, ly, hw, hh, rad, modo; }; struct L { GLuint t; int n; }; std::vector<V> vs; std::vector<L> ls; std::vector<Rect> tapas, tapasPrev; void quad(GLuint t, Rect r, vec4 uv, vec4 c, float rad, float modo); void hornea();
   GLuint prog = 0, vao = 0, vbo = 0, atlas = 0; std::vector<unsigned char> ttf; float px[5]{}, hecho = 0; struct G { float x0, y0, x1, y1, u0, v0, u1, v1, av; } g[5][224]; float asc[5]{}; GLuint icos = 0; std::string tip; Rect tipR{};

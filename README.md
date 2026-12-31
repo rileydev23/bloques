@@ -39,11 +39,15 @@ El juego no incluye los manuales. Deja el PDF de cada set en `manuales/` o arrá
 | N | añadir otra caja (hasta 12) |
 | Enter, flechas | cambiar de hoja (cada hoja muestra las piezas de todos sus pasos) |
 | Rueda sobre el manual | zoom; arrastra para mover la hoja |
-| M, F11, F1 | manual, pantalla completa, ayuda |
+| M, F11, F1, F2 | manual, pantalla completa, ayuda, sonido |
 
 La pieza en la mano se centra en el cursor: las grandes se colocan apuntando a donde irá su centro.
 
 La app comprueba que las piezas conecten y no se atraviesen, y lleva la cuenta de las de cada paso. **No** comprueba que estén en la posición exacta del manual.
+
+## Sonido
+
+Se apaga con el botón del altavoz (en la intro, el menú y el juego) o con F2, y se recuerda. Los efectos son grabaciones CC0 de Freesound ([créditos](data/sonidos/CREDITOS.txt)); para cambiar uno, deja un `.wav` en `sonidos/` con su nombre: ver `sonidos/LEEME.txt`.
 
 ## Biblioteca de piezas
 
@@ -81,6 +85,7 @@ Aparece solo en el menú.
 - Código: MIT ([LICENSE](LICENSE)).
 - Geometría de las piezas: derivada de la [LDraw.org Parts Library](https://www.ldraw.org), CC BY 4.0. [Autores y cambios](biblioteca/AUTORES-LDRAW.md), [licencia](biblioteca/LICENCIA-CC-BY-4.0.txt).
 - Texto: Baloo 2, OFL ([licencia](data/Baloo2-OFL.txt)). Iconos: Ionicons, MIT ([licencia](data/Ionicons-MIT.txt)); para cambiarlos, `tools/iconos.py <carpeta de los SVG>`.
+- Sonidos: Freesound, CC0 ([autores](data/sonidos/CREDITOS.txt)).
 - `third_party/`: glad y stb, con sus avisos dentro de cada archivo.
 
 ## Marcas

@@ -1,0 +1,25 @@
+# El sonido se apaga y enciende en la intro, el menú y el juego
+grabados 24
+encendido
+intro 1
+tecla f2
+callado
+intro 2.6
+suena 0
+foto s0.png
+telon 2
+sinintro
+suena 0
+foto s1.png
+tecla f2
+encendido
+elige 72046
+abrir 1
+suena 1
+tecla right
+suena 2
+foto s2.png
+tecla f2
+callado
+tecla right
+suena 0

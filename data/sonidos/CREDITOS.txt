@@ -1,0 +1,9 @@
+Sonidos de Freesound (https://freesound.org), todos con licencia Creative Commons 0
+(https://creativecommons.org/publicdomain/zero/1.0/). Recortados, en mono y nivelados.
+
+  tomar, encajar, soltar1-3, ladrillo   LEGO Sounds, de LauraWebdev      https://freesound.org/people/LauraWebdev/packs/15784/
+  soltar4, boton, remover, bolsa        LEGO Sound FX, de rioforce       https://freesound.org/people/rioforce/packs/14369/
+  bolsa (plástico)                      Lego bag sound, de Helweg        https://freesound.org/people/Helweg/sounds/753922/
+  hoja                                  Page Turn, de davidbain          https://freesound.org/people/davidbain/sounds/136778/
+
+listo, final y telon los genera la app.

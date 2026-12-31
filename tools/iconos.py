@@ -3,7 +3,7 @@ Dibuja los SVG en una rejilla con Edge sin ventana y guarda sólo su cobertura (
 import sys,os,subprocess,tempfile,re,pathlib
 from PIL import Image
 D=sys.argv[1]; R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); C,P,N=96,6,8
-L='grid bag cube file-tray-full help-circle book shuffle bulb arrow-undo arrow-redo chevron-back chevron-forward expand contract checkmark-circle refresh add swap-horizontal layers close trash lock-closed search return-down-back reload scan hand-left information-circle albums move play download extension-puzzle'.split()
+L='grid bag cube file-tray-full help-circle book shuffle bulb arrow-undo arrow-redo chevron-back chevron-forward expand contract checkmark-circle refresh add swap-horizontal layers close trash lock-closed search return-down-back reload scan hand-left information-circle albums move play download extension-puzzle volume-high volume-mute'.split()
 h='<style>*{margin:0}body{width:%dpx}svg{position:absolute;width:%dpx;height:%dpx}</style>'%(C*N,C-2*P,C-2*P)
 for i,n in enumerate(L):
     s=re.sub(r'<title>.*?</title>|<\?xml.*?\?>','',open(f'{D}/{n}.svg',encoding='utf8').read()); s=re.sub(r'<svg ','<svg style="left:%dpx;top:%dpx" '%(i%N*C+P,i//N*C+P),s,count=1); h+=s

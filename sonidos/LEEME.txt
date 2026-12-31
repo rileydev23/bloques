@@ -1,0 +1,16 @@
+Para cambiar un sonido del juego, deja aquí un archivo .wav con uno de estos nombres y vuelve a abrirlo:
+
+  tomar      coger una pieza
+  encajar    la pieza encaja
+  soltar     dejarla suelta o en la caja
+  bolsa      abrir una bolsa
+  remover    remover la caja
+  hoja       pasar la hoja del manual
+  boton      pulsar un botón
+  listo      paso u hoja completa, y final de la intro
+  final      última pieza del set
+  ladrillo   cada ladrillo que cae en la intro
+  telon      paso de la intro al menú
+
+Con varios (encajar1.wav, encajar2.wav...) suena uno al azar. Volumen y silencio inicial se ajustan solos; duran 4 segundos como mucho.
+Si vas a publicar el juego, usa sólo sonidos con licencia CC0 o cita a su autor.

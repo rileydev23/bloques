@@ -12,6 +12,7 @@
 #include "intro.h"
 #include "pdf.h"
 #include "render.h"
+#include "sonido.h"
 #include "ui.h"
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_BMP
@@ -21,10 +22,6 @@
 #include "stb_image_write.h"
 using namespace bl; using std::string; namespace fs = std::filesystem;
 static string fmt(const char* f, ...) { char b[512]; va_list a; va_start(a, f); vsnprintf(b, 512, f, a); va_end(a); return b; }
-
-struct Sonido { SDL_AudioDeviceID d = 0;
-  void iniciar() { SDL_AudioSpec s{}; s.freq = 44100; s.format = AUDIO_F32SYS; s.channels = 1; s.samples = 512; d = SDL_OpenAudioDevice(nullptr, 0, &s, nullptr, 0); if (d) SDL_PauseAudioDevice(d, 0); }
-  void golpe(float frec, float dur, float vol) { if (!d) return; SDL_ClearQueuedAudio(d); int n = int(dur * 44100); std::vector<float> b(n); unsigned r = 7; float lp = 0; for (int i = 0; i < n; i++) { float t = i / 44100.f; r = r * 1664525 + 1013904223; float ru = (r >> 16) / 32768.f - 1; lp += (ru - lp) * .5f; b[i] = vol * (expf(-t * 260) * lp * .9f + expf(-t * 95) * sinf(TAU * frec * t) * .5f + (t > .012f ? expf(-(t - .012f) * 300) * lp * .7f : 0)); } SDL_QueueAudio(d, b.data(), n * 4); } };
 
 struct App {
   Mundo m; Render r; Ui ui; Sonido so; SDL_Window* v = nullptr; string raiz, set, partida, guion; bool vivo = true, sucio = true; int W = 1600, H = 900;
@@ -50,7 +47,7 @@ struct App {
   std::pair<int, int> hoja(int pg) const { int a = 0, n = (int)m.pasos.size(); while (a < n && m.pasos[a].pagina < pg) a++; int b = a; while (b < n && m.pasos[b].pagina == pg) b++; return {a, b}; }
   bool hojaLista() const { auto [a, b] = hoja(pagina); bool hay = false; for (int i = a; i < b; i++) { if (!m.pasoCompleto(i)) return false; hay |= !m.pasos[i].piezas.empty(); } return hay; }
   void alPaso() { auto [a, b] = hoja(pagina); if (a == b) return; m.paso = b - 1; for (int i = a; i < b; i++) if (!m.pasoCompleto(i)) { m.paso = i; break; } }
-  void irHoja(int p) { pagina = p; busca = -1; zm = 1; zc = {.5f, .5f}; cargarPagina(); alPaso(); auto [a, b] = hoja(pagina); if (a < b && !(m.bolsas >> m.pasos[a].bolsa & 1)) di(fmt("Esta hoja usa la bolsa %d: ábrela en la caja", m.pasos[a].bolsa)); cambio(); }
+  void irHoja(int p) { if (p != pagina) so.toca(HOJA); pagina = p; busca = -1; zm = 1; zc = {.5f, .5f}; cargarPagina(); alPaso(); auto [a, b] = hoja(pagina); if (a < b && !(m.bolsas >> m.pasos[a].bolsa & 1)) di(fmt("Esta hoja usa la bolsa %d: ábrela en la caja", m.pasos[a].bolsa)); cambio(); }
   void irPaso(int p) { irHoja(m.pasos[std::clamp(p, 0, (int)m.pasos.size() - 1)].pagina); }
   // Zoom del manual: zm aumentos, zc centro visible (0..1); hojaV es el marco en pantalla y hojaB la hoja entera sin zoom.
   float zm = 1; vec2 zc{.5f, .5f}, hojaB; Rect hojaV{}; bool hojaAsida = false;
@@ -100,11 +97,16 @@ struct App {
   }
   void abrirCarpeta() { std::error_code ec; fs::create_directories(manuales, ec); string u = "file:///"; for (unsigned char c : fs::absolute(manuales).generic_string()) if (isalnum(c) || strchr("/:.-_~", c)) u += (char)c; else u += fmt("%%%02X", c); if (SDL_OpenURL(u.c_str())) di("La carpeta es " + manuales); }
   void elegir(const Ficha& f) { if (f.pdf.empty()) di(f.pega.empty() ? "Falta su manual: deja " + f.manual + " en la carpeta manuales" : f.pega); else elegido = f.id; }
+  // Sonido: el botón sale en la intro, el menú y el juego; se recuerda de una vez para otra.
+  string rutaAjustes() const { char* pp = SDL_GetPrefPath("bloques", "bloques"); string t = string(pp ? pp : "") + "ajustes.txt"; SDL_free(pp); return t; }
+  void sonido(bool on) { so.enciende(on); if (guion.empty()) { std::ofstream o(rutaAjustes()); o << "sonido " << (on ? 1 : 0) << "\n"; } if (on) so.toca(ENCAJAR); if (!enIntro()) di(on ? "Sonido activado" : "Sonido apagado"); sucio = true; }
+  void leerAjustes() { std::ifstream i(rutaAjustes()); string k; int x; while (i >> k >> x) if (k == "sonido") so.on = x; }
+  void botonSonido(float x, float y, float hb, float s) { ui.tarjeta({x - 7 * s, y - 7 * s, hb + 14 * s, hb + 14 * s}); if (ui.boton({x, y, hb, hb}, so.on ? I_VOLUME_HIGH : I_VOLUME_MUTE, "", 0, true, so.on ? "Apagar el sonido (F2)" : "Encender el sonido (F2)")) sonido(!so.on); }
   // Pantalla de inicio: se arma la palabra, y la última imagen sube como un telón que descubre el menú. Cualquier tecla o clic la salta.
   Intro in; Render ri; float tIn = -1, telon = -1; GLuint tTel = 0, fTel = 0; int wTel = 0, hTel = 0;
   bool enIntro() const { return tIn >= 0; }
   void empezarIntro() { Mundo x; if (!x.cargarFormas(raiz, Intro::formas())) return; in.armar(); if (ri.iniciar(x)) { tIn = 0; telon = -1; } else ri.liberar(); sucio = true; }
-  void saltarIntro() { if (enIntro() && telon < 0) telon = 0; sucio = true; }
+  void saltarIntro() { if (enIntro() && telon < 0) { telon = 0; so.toca(TELON_S); } sucio = true; }
   void acabarIntro() { tIn = telon = -1; ri.liberar(); if (tTel) { glDeleteTextures(1, &tTel); glDeleteFramebuffers(1, &fTel); tTel = fTel = 0; } sucio = true; }
   void escenaIntro() {
     std::vector<std::vector<Inst>> f(Intro::formas().size()); for (auto& B : in.b) { if (tIn <= B.cae) continue; Pose p = Intro::pose(B, tIn); f[B.forma].push_back({{p.q.x, p.q.y, p.q.z, p.q.w}, {p.t.x, p.t.y, p.t.z}, 1, {B.rgb.x, B.rgb.y, B.rgb.z}, 0}); }
@@ -112,7 +114,7 @@ struct App {
     ri.tam(W, H); ri.escena(f, c, 0, 0, W, H);
   }
   void cuadroIntro(float dt) {
-    if (telon < 0) { float a = tIn; tIn += dt; bool toca = false; for (auto& B : in.b) toca |= a < B.cae + Intro::VUELO && tIn >= B.cae + Intro::VUELO; if (toca) so.golpe(420, .06f, .09f); anim = true; ratonNuevo = false; escenaIntro(); if (tIn > in.fin + Intro::PAUSA) telon = 0; return; }
+    if (telon < 0) { float a = tIn; tIn += dt; bool toca = false; for (auto& B : in.b) toca |= a < B.cae + Intro::VUELO && tIn >= B.cae + Intro::VUELO; if (toca) so.toca(LADRILLO, .7f); if (a < in.fin + .12f && tIn >= in.fin + .12f) so.toca(LISTO, .8f); anim = true; ratonNuevo = false; escenaIntro(); if (tIn > in.fin + Intro::PAUSA) { telon = 0; so.toca(TELON_S); } float s = clampf(H / 900.f, .8f, 2.4f); ui.empieza(W, H, s); botonSonido(W - 74 * s, 26 * s, 34 * s, s); ui.termina(); return; }
     if (!tTel) { escenaIntro(); wTel = W; hTel = H; glGenTextures(1, &tTel); glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, tTel); glBindFramebuffer(GL_FRAMEBUFFER, 0); glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, 0, 0, W, H, 0); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); glGenFramebuffers(1, &fTel); glBindFramebuffer(GL_FRAMEBUFFER, fTel); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tTel, 0); glBindFramebuffer(GL_FRAMEBUFFER, 0); }
     telon += dt / Intro::TELON; if (telon >= 1) { acabarIntro(); menu(); return; }
     menu(); int y = int(H * telon * telon * (3 - 2 * telon)); glBindFramebuffer(GL_READ_FRAMEBUFFER, fTel); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0); glDisable(GL_SCISSOR_TEST); glBlitFramebuffer(0, 0, wTel, hTel, 0, y, W, y + H, GL_COLOR_BUFFER_BIT, GL_LINEAR); glBindFramebuffer(GL_FRAMEBUFFER, 0); anim = true; ratonNuevo = false;
@@ -136,6 +138,7 @@ struct App {
     using namespace tema; glBindFramebuffer(GL_FRAMEBUFFER, 0); glDisable(GL_SCISSOR_TEST); glViewport(0, 0, W, H); glClearColor(FONDO.x, FONDO.y, FONDO.z, 1); glClear(GL_COLOR_BUFFER_BIT);
     float s = clampf(H / 900.f, .8f, 2.4f); ui.empieza(W, H, s); float M = 48 * s, esp = 28 * s, sup = 150 * s, pie = 146 * s;
     franja({0, 0, (float)W, 200 * s}, 40 * s); ui.sombra({0, 196 * s, (float)W, 4 * s}, 0, 8 * s, .20f); { float w = fmaxf(ui.ancho("Bloques", 4), ui.ancho("¿Qué quieres armar?", 1)) + 96 * s; ui.tarjeta({M, 28 * s, w, 94 * s}, 14); ui.icono(I_CUBE, M + 40 * s, 75 * s, 44 * s, {.84f, .10f, .10f, 1}); ui.texto(M + 74 * s, 33 * s, "Bloques", TINTA, 4); ui.texto(M + 76 * s, 88 * s, "¿Qué quieres armar?", GRIS, 1); }
+    botonSonido(W - M - 41 * s, 35 * s, 34 * s, s);
     int n = (int)fichas.size(); if (!n) ui.texto(M, 230 * s, "No hay sets en la carpeta sets", GRIS, 1);
     int col = std::max(1, std::min(n, int((W - 2 * M + esp) / (300 * s + esp)))); float cw = fminf(440 * s, (W - 2 * M - esp * (col - 1)) / col); int fil = (n + col - 1) / std::max(1, col); float iw = cw * .64f, disp = (H - sup - 30 * s - esp * (fil - 1)) / std::max(1, fil) - pie; if (iw > disp) iw = fmaxf(60 * s, disp);
     for (int k = 0; k < n; k++) { auto& f = fichas[k]; Rect q{M + (k % col) * (cw + esp), sup + (k / col) * (iw + pie + esp), cw, iw + pie}; bool e = q.dentro(raton); if (e) q.y -= 3 * s; ui.sombra({q.x, q.y + 6 * s, q.w, q.h}, 14 * s, (e ? 20 : 13) * s, e ? .38f : .28f); ui.rect(q, BLANCO, 14 * s);
@@ -156,12 +159,12 @@ struct App {
     encima = e; const bool gr = e >= 0 && m.piezas[e].est == ESCENA && porGrupo(); if (gr && nGrupo && enGrupo[e]) return;  // sigue sobre el mismo conjunto
     if (nGrupo) { nGrupo = 0; sucio = true; } if (gr) { auto g = m.grupo(e); enGrupo.assign(m.piezas.size(), 0); for (int i : g) enGrupo[i] = 1; nGrupo = (int)g.size(); sucio = true; }
   }
-  void coger(int id, bool grupo) { bool deCaja = m.piezas[id].est == CAJA; m.tomar(id, grupo); tab = 0; encima = -1; so.golpe(900, .05f, .12f); vuelve = deCaja && foco == 2 ? act : -1; if (vuelve >= 0) enfocar(1); cambio(); }
-  void soltada(int k) { so.golpe(300, .08f, .25f); tab = 0; if (vuelve >= 0 && m.cajas >> vuelve & 1) { act = vuelve; enfocar(2); } else act = k; vuelve = -1; cambio(); }
+  void coger(int id, bool grupo) { bool deCaja = m.piezas[id].est == CAJA; m.tomar(id, grupo); tab = 0; encima = -1; so.toca(TOMAR); vuelve = deCaja && foco == 2 ? act : -1; if (vuelve >= 0) enfocar(1); cambio(); }
+  void soltada(int k) { so.toca(SOLTAR); tab = 0; if (vuelve >= 0 && m.cajas >> vuelve & 1) { act = vuelve; enfocar(2); } else act = k; vuelve = -1; cambio(); }
   // reparto directo: lo que llevas en la mano, o la pieza señalada, a la caja k
   void meter(int k) {
     if (k < 0 || k >= Mundo::MAXC || !(m.cajas >> k & 1)) { di(fmt("No hay caja %d. Añádela con +", k + 1)); return; } vec3 c = Mundo::posCaja(k);
-    if (m.mano.vacia() && encima >= 0 && m.piezas[encima].est == CAJA) { int de = m.cajaDe(encima), el = m.piezas[encima].elem; if (de == k) return; std::vector<int> ids; for (size_t i = 0; i < m.piezas.size(); i++) if ((int)i == encima || (mayus && m.piezas[i].elem == el && m.cajaDe((int)i) == de)) ids.push_back((int)i); m.foto(); m.mover(ids, k); so.golpe(300, .08f, .25f); di(ids.size() > 1 ? fmt("%d piezas iguales, a la caja %d", (int)ids.size(), k + 1) : fmt("A la caja %d", k + 1)); encima = -1; cambio(); return; }
+    if (m.mano.vacia() && encima >= 0 && m.piezas[encima].est == CAJA) { int de = m.cajaDe(encima), el = m.piezas[encima].elem; if (de == k) return; std::vector<int> ids; for (size_t i = 0; i < m.piezas.size(); i++) if ((int)i == encima || (mayus && m.piezas[i].elem == el && m.cajaDe((int)i) == de)) ids.push_back((int)i); m.foto(); m.mover(ids, k); so.toca(SOLTAR); di(ids.size() > 1 ? fmt("%d piezas iguales, a la caja %d", (int)ids.size(), k + 1) : fmt("A la caja %d", k + 1)); encima = -1; cambio(); return; }
     if (m.mano.vacia() && encima >= 0) { m.tomar(encima, porGrupo()); vuelve = -1; } if (m.mano.vacia()) return;
     int n = m.semilla * 7 + m.mano.ids[0]; m.manoACaja(c + vec3(float(n * 97 % 700 - 350), 0, float(n * 61 % 460 - 230))); di(fmt("A la caja %d", k + 1)); soltada(k);
   }
@@ -171,7 +174,8 @@ struct App {
   void dejar() {
     if (m.mano.vacia()) return; apuntar(); if (enCaja()) { vec3 p = puntoCaja(); int k = m.cajaEn(p, 60); m.manoACaja(p); soltada(k); return; }
     if (!prop.valida) { di("Ahí no cabe. Gira la pieza, prueba Tab o mantén Alt para colocarla libre"); return; }
-    int p0 = m.paso; bool antes = m.pasoCompleto(p0), lista = hojaLista(); m.soltar(prop); so.golpe(prop.encaja ? 1500 : 420, .09f, .32f); tab = 0; bool fin = true; for (size_t i = 0; i < m.pasos.size() && fin; i++) fin = m.pasoCompleto((int)i);
+    int p0 = m.paso; bool antes = m.pasoCompleto(p0), lista = hojaLista(); m.soltar(prop); so.toca(prop.encaja ? ENCAJAR : SOLTAR); tab = 0; bool fin = true; for (size_t i = 0; i < m.pasos.size() && fin; i++) fin = m.pasoCompleto((int)i);
+    if ((!lista && hojaLista()) || (!antes && m.pasoCompleto(p0))) so.toca(fin ? FINAL : LISTO);
     if (!lista && hojaLista()) di(fin ? "¡Esa era la última pieza!" : "Hoja completa. Enter: siguiente hoja"); else if (!antes && m.pasoCompleto(p0)) { alPaso(); di(fmt("Paso %d listo. Sigue el %d", m.pasos[p0].impreso, m.pasos[m.paso].impreso)); } cambio();
   }
   void girar(int eje, int s) {
@@ -180,6 +184,7 @@ struct App {
     m.girar(e, s * (mayus ? PI / 12 : PI / 2)); tab = 0; ratonNuevo = sucio = true;
   }
   void tecla(SDL_Keycode k, bool ctrl) {
+    if (k == SDLK_F2) { sonido(!so.on); return; }
     if (enIntro() && k != SDLK_F11) { saltarIntro(); return; }
     sucio = true; if (enMenu) { if (k == SDLK_ESCAPE && !set.empty()) abrirSet(set); else if (k >= SDLK_1 && k <= SDLK_9 && k - SDLK_1 < (int)fichas.size()) elegir(fichas[k - SDLK_1]); else if (k == SDLK_F11) SDL_SetWindowFullscreen(v, SDL_GetWindowFlags(v) & SDL_WINDOW_FULLSCREEN_DESKTOP ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP); return; }
     if (ctrl) { if (k == SDLK_z || k == SDLK_y) { bool ok = (k == SDLK_z && !mayus) ? m.deshacer() : m.rehacer(); di(ok ? (k == SDLK_z && !mayus ? "Deshecho" : "Rehecho") : "No hay más"); tab = 0; cambio(); } return; }
@@ -195,10 +200,10 @@ struct App {
       case SDLK_RETURN: case SDLK_KP_ENTER: case SDLK_RIGHT: case SDLK_PAGEDOWN: irHoja(pagina + 1); break; case SDLK_LEFT: case SDLK_PAGEUP: irHoja(pagina - 1); break;
       case SDLK_F11: SDL_SetWindowFullscreen(v, SDL_GetWindowFlags(v) & SDL_WINDOW_FULLSCREEN_DESKTOP ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP); break; }
   }
-  void revolver() { if (!m.mano.vacia()) return; m.foto(); m.remover(act); so.golpe(240, .2f, .3f); cambio(); }
+  void revolver() { if (!m.mano.vacia()) return; m.foto(); m.remover(act); so.toca(REMOVER); cambio(); }
   void abrir(int b, int k = 0) {  // k < 0: en una caja nueva
-    if (!m.mano.vacia()) return; if (k < 0 && m.cajas + 1 == 1u << Mundo::MAXC) { di("No caben más cajas"); return; } m.foto(); bool nueva = k < 0; if (nueva) k = m.ponerCaja(); act = k; if (foco == 2 || nueva) enfocar(foco == 2 ? 2 : 0); std::vector<int> n; for (size_t i = 0; i < m.piezas.size(); i++) if (m.piezas[i].est == BOLSA) n.push_back((int)i); m.abrirBolsa(b, k); for (int i : n) if (m.piezas[i].est == CAJA) { vis[i] = m.piezas[i].p; vis[i].t.y += 260 + (i * 37 % 160); } so.golpe(260, .25f, .35f); di(m.cajas == 1 ? fmt("Bolsa %d abierta", b) : fmt("Bolsa %d, en la caja %d", b, k + 1)); cambio(); }
-  void pulsa(int b, vec2 p) { if (enIntro()) { raton = ui.raton = p; saltarIntro(); return; } ui.abajo = b == 1; raton = p; ui.raton = p; boton = b; desde = p; arrastra = false; tomado = false; sucio = true; if (enMenu) { ui.clic = b == 1; boton = 0; return; } if (panel && hayPag && !modal() && hojaV.dentro(p)) { hojaAsida = true; boton = 0; return; } if (ui.encima(p) || p.x >= vw() || modal()) { if (b == 1) { ui.clic = true; } boton = 0; return; }
+    if (!m.mano.vacia()) return; if (k < 0 && m.cajas + 1 == 1u << Mundo::MAXC) { di("No caben más cajas"); return; } m.foto(); bool nueva = k < 0; if (nueva) k = m.ponerCaja(); act = k; if (foco == 2 || nueva) enfocar(foco == 2 ? 2 : 0); std::vector<int> n; for (size_t i = 0; i < m.piezas.size(); i++) if (m.piezas[i].est == BOLSA) n.push_back((int)i); m.abrirBolsa(b, k); for (int i : n) if (m.piezas[i].est == CAJA) { vis[i] = m.piezas[i].p; vis[i].t.y += 260 + (i * 37 % 160); } so.toca(BOLSA_S); di(m.cajas == 1 ? fmt("Bolsa %d abierta", b) : fmt("Bolsa %d, en la caja %d", b, k + 1)); cambio(); }
+  void pulsa(int b, vec2 p) { if (enIntro()) { raton = ui.raton = p; if (b == 1 && telon < 0 && ui.encima(p)) ui.clic = true; else saltarIntro(); return; } ui.abajo = b == 1; raton = p; ui.raton = p; boton = b; desde = p; arrastra = false; tomado = false; sucio = true; if (enMenu) { ui.clic = b == 1; boton = 0; return; } if (panel && hayPag && !modal() && hojaV.dentro(p)) { hojaAsida = true; boton = 0; return; } if (ui.encima(p) || p.x >= vw() || modal()) { if (b == 1) { ui.clic = true; } boton = 0; return; }
     apuntar(); if (b == 1) { if (!m.mano.vacia()) dejar(); else if (encima >= 0) { coger(encima, porGrupo()); tomado = true; } } }
   void suelta(int b) { hojaAsida = false; ui.abajo = false; sucio = true; if (b == 1 && tomado && arrastra && !m.mano.vacia()) dejar(); if (b == boton) boton = 0; tomado = false; ratonNuevo = true; }
   void mueve(vec2 p) {
@@ -223,11 +228,11 @@ struct App {
         bool en = b.dentro(ui.raton); ui.tarjeta(b, 9); if (k == act || en) ui.rect(b, k == act ? tema::AMARILLO : tema::FONDO, 9 * s); ui.texto(b.x + 10 * s, b.y + 5 * s, t, T); ui.texto(b.x + b.w - 10 * s, b.y + 7 * s, u, filtro && hallo[k] ? AZ : G, 3, 2); if (ui.zona(b)) { if (mano) meter(k); else { act = k; enfocar(2); } } }
     // arriba: sets, vista, deshacer, ayuda y cuenta de piezas
     { const char* n[4] = {"Sets", "Todo", "Escenario", "Caja"}; const char* tp[4] = {"Elegir otro set", "Ver todo (V)", "Ver el escenario (F)", "Ver la caja elegida (B)"}; int ic[4] = {I_GRID, I_SCAN, I_CUBE, I_FILE_TRAY_FULL}; string cu = fmt("%d de %d", puestas, (int)m.piezas.size()); float cw = ui.ancho(cu) + 48 * s, mw = panel ? 0 : ui.anchoBoton(I_BOOK, "Manual") + 2 * g + M, w = 0;
-      auto mide = [&](bool txt) { float z = 2 * g + 3 * (hb + g) + 36 * s + (txt ? ui.anchoBoton(I_EXTENSION_PUZZLE, "Conjunto") : hb); for (int k = 0; k < 4; k++) z += (txt ? ui.anchoBoton(ic[k], n[k]) : hb) + (k < 3 ? g : 0); return z; }; bool txt = mide(true) < x0 - 3 * M - cw - mw; w = mide(txt); float x = M + g, y = M + g; ui.tarjeta({M, M, w, hb + 2 * g});
+      auto mide = [&](bool txt) { float z = 2 * g + 4 * (hb + g) + 36 * s + (txt ? ui.anchoBoton(I_EXTENSION_PUZZLE, "Conjunto") : hb); for (int k = 0; k < 4; k++) z += (txt ? ui.anchoBoton(ic[k], n[k]) : hb) + (k < 3 ? g : 0); return z; }; bool txt = mide(true) < x0 - 3 * M - cw - mw; w = mide(txt); float x = M + g, y = M + g; ui.tarjeta({M, M, w, hb + 2 * g});
       auto sep = [&] { ui.rect({x + 5 * s, y + 4 * s, 1, hb - 10 * s}, tema::LINEA); x += 12 * s; };
       for (int k = 0; k < 4; k++) { float bw = txt ? ui.anchoBoton(ic[k], n[k]) : hb; if (ui.boton({x, y, bw, hb}, ic[k], txt ? n[k] : "", k && foco == k - 1, true, tp[k])) { if (!k) { irMenu(); ui.termina(); return; } enfocar(k - 1); } x += bw + (k == 3 ? 0 : g); if (!k || k == 3) sep(); }
       { float bw = txt ? ui.anchoBoton(I_EXTENSION_PUZZLE, "Conjunto") : hb; if (ui.boton({x, y, bw, hb}, I_EXTENSION_PUZZLE, txt ? "Conjunto" : "", conjunto, true, "Tomar todo lo unido, no una pieza (C)")) porConjunto(); x += bw; sep(); }
-      if (ui.boton({x, y, hb, hb}, I_ARROW_UNDO, "", 0, true, "Deshacer (Ctrl Z)")) { di(m.deshacer() ? "Deshecho" : "No hay más"); tab = 0; cambio(); } x += hb + g; if (ui.boton({x, y, hb, hb}, I_ARROW_REDO, "", 0, true, "Rehacer (Ctrl Y)")) { di(m.rehacer() ? "Rehecho" : "No hay más"); tab = 0; cambio(); } x += hb + g; if (ui.boton({x, y, hb, hb}, I_HELP_CIRCLE, "", ayuda, true, "Controles (F1)")) ayuda = !ayuda;
+      if (ui.boton({x, y, hb, hb}, I_ARROW_UNDO, "", 0, true, "Deshacer (Ctrl Z)")) { di(m.deshacer() ? "Deshecho" : "No hay más"); tab = 0; cambio(); } x += hb + g; if (ui.boton({x, y, hb, hb}, I_ARROW_REDO, "", 0, true, "Rehacer (Ctrl Y)")) { di(m.rehacer() ? "Rehecho" : "No hay más"); tab = 0; cambio(); } x += hb + g; if (ui.boton({x, y, hb, hb}, I_HELP_CIRCLE, "", ayuda, true, "Controles (F1)")) ayuda = !ayuda; x += hb + g; if (ui.boton({x, y, hb, hb}, so.on ? I_VOLUME_HIGH : I_VOLUME_MUTE, "", 0, true, so.on ? "Apagar el sonido (F2)" : "Encender el sonido (F2)")) sonido(!so.on);
       float xc = x0 - M - cw - mw; ui.tarjeta({xc, M, cw, hb + 2 * g}); ui.icono(I_LAYERS, xc + 22 * s, M + 19 * s, 18 * s, G); ui.texto(xc + 37 * s, M + 11 * s, cu, T); ui.rect({xc + 12 * s, M + 36 * s, cw - 24 * s, 4 * s}, tema::LINEA, 2 * s); if (puestas) ui.rect({xc + 12 * s, M + 36 * s, fmaxf(4 * s, (cw - 24 * s) * puestas / m.piezas.size()), 4 * s}, OKc, 2 * s);
       if (!panel) { float bw = mw - 2 * g - M; ui.tarjeta({x0 - M - bw - 2 * g, M, bw + 2 * g, hb + 2 * g}); if (ui.boton({x0 - M - bw - g, y, bw, hb}, I_BOOK, "Manual", 0, true, "Mostrar el manual (M)")) panel = true; } }
     // abajo izquierda: bolsas, remover, pista y colores de la caja
@@ -279,7 +284,7 @@ struct App {
       auto op = [&](const string& t, const string& u, int est, int k) { Rect b{q.x + 24 * s + (i % col) * (bw + 8 * s), q.y + 56 * s + (i / col) * (bh + 8 * s), bw, bh}; i++; if (ui.boton(b, -1, "", est)) el = k; ui.icono(k < 0 ? I_ADD : I_FILE_TRAY_FULL, b.x + 23 * s, b.y + 25 * s, 20 * s, T); ui.texto(b.x + 42 * s, b.y + 7 * s, t, T); ui.texto(b.x + 42 * s, b.y + 26 * s, u, est ? T : G, 3); };
       if (nq < Mundo::MAXC) op("Caja nueva", "para ella sola", va < 0 ? ACTIVO : NORMAL, -1); for (int k = 0; k < Mundo::MAXC; k++) if (m.cajas >> k & 1) op(fmt("Caja %d", k + 1), hayCaja[k] ? fmt("mezclar con %d", hayCaja[k]) : string("vacía"), k == va ? ACTIVO : NORMAL, k);
       if (el > -2) { int b = bolsaEn; bolsaEn = 0; abrir(b, el); } else if (ck && !q.dentro(raton)) bolsaEn = 0; }
-    if (ayuda) { ui.tapa({0, 0, (float)W, (float)H}); ui.rect({0, 0, (float)W, (float)H}, {.1f, .1f, .12f, .45f}); const char* L[][2] = {{"Clic en una pieza", "tomarla (de la caja o del modelo)"}, {"Clic otra vez, o arrastrar", "ponerla donde encaje"}, {"C, o Mayús + clic", "tomar el conjunto entero, para acoplarlo a otro"}, {"Q E", "girar sobre el suelo"}, {"W S  /  A D", "volcar hacia delante o de lado"}, {"Mayús + giro", "giros finos de 15°"}, {"Tab", "probar otro encaje cercano"}, {"X", "encajar por debajo de lo señalado (o volver a encima)"}, {"Alt", "colocar libre, sin encaje"}, {"Supr", "devolver a la caja"}, {"Ctrl Z  /  Ctrl Y", "deshacer y rehacer"}, {"Botón derecho", "girar la vista (también desde abajo)"}, {"Botón central, rueda", "mover y acercar"}, {"Espacio", "alternar caja y escenario"}, {"H", "pista: resalta lo que falta de la hoja"}, {"R", "remover la caja elegida"}, {"1 a 9", "echar la pieza en esa caja (Mayús: todas las iguales)"}, {"N", "añadir otra caja"}, {"Enter, flechas", "cambiar de hoja"}, {"Rueda sobre el manual", "zoom; arrastra para mover la hoja"}, {"M  /  F11", "manual, pantalla completa"}};
+    if (ayuda) { ui.tapa({0, 0, (float)W, (float)H}); ui.rect({0, 0, (float)W, (float)H}, {.1f, .1f, .12f, .45f}); const char* L[][2] = {{"Clic en una pieza", "tomarla (de la caja o del modelo)"}, {"Clic otra vez, o arrastrar", "ponerla donde encaje"}, {"C, o Mayús + clic", "tomar el conjunto entero, para acoplarlo a otro"}, {"Q E", "girar sobre el suelo"}, {"W S  /  A D", "volcar hacia delante o de lado"}, {"Mayús + giro", "giros finos de 15°"}, {"Tab", "probar otro encaje cercano"}, {"X", "encajar por debajo de lo señalado (o volver a encima)"}, {"Alt", "colocar libre, sin encaje"}, {"Supr", "devolver a la caja"}, {"Ctrl Z  /  Ctrl Y", "deshacer y rehacer"}, {"Botón derecho", "girar la vista (también desde abajo)"}, {"Botón central, rueda", "mover y acercar"}, {"Espacio", "alternar caja y escenario"}, {"H", "pista: resalta lo que falta de la hoja"}, {"R", "remover la caja elegida"}, {"1 a 9", "echar la pieza en esa caja (Mayús: todas las iguales)"}, {"N", "añadir otra caja"}, {"Enter, flechas", "cambiar de hoja"}, {"Rueda sobre el manual", "zoom; arrastra para mover la hoja"}, {"M  /  F11  /  F2", "manual, pantalla completa, sonido"}};
       int n = sizeof L / sizeof *L; float w = 640 * s, h = (n * 27 + 88) * s, x = (W - w) / 2, y = (H - h) / 2; ui.tarjeta({x, y, w, h}, 16); ui.icono(I_HELP_CIRCLE, x + 42 * s, y + 36 * s, 28 * s, AZ); ui.texto(x + 66 * s, y + 21 * s, "Controles", T, 2); ui.boton({x + w - 56 * s, y + 18 * s, 36 * s, 36 * s}, I_CLOSE, ""); y += 70 * s; for (auto& l : L) { ui.tecla(x + 28 * s, y, l[0]); ui.texto(x + 240 * s, y + 2 * s, l[1], G); y += 27 * s; } if (ay && ck) ayuda = false; }
     ui.termina();
   }
@@ -307,6 +312,7 @@ struct App {
       else if (c == "abrir") { s >> x; y = 1; s >> y; abrir((int)x, (int)y - 1); ver(); } else if (c == "cuenta") { s >> x >> y; ver(1); if (!(m.cajas >> ((int)x - 1) & 1) || hayCaja[(int)x - 1] != (int)y) { printf("l.%d caja %d: hay %d, esperaba %d\n", n, (int)x, hayCaja[(int)x - 1], (int)y); fallas++; } } else if (c == "paso") { s >> x; irPaso((int)x - 1); ver(); }
       else if (c == "vista") { float yw, pi, d; s >> x >> y >> z >> yw >> pi >> d; camObj = cam = {{x, y, z}, yw, pi, d}; ver(); }
       else if (c == "apunta") { s >> x >> y >> z; mueve(punto({x, y, z})); ver(); }
+      else if (c == "suena") { s >> x; if (so.tocados != (int)x) { printf("l.%d efectos: %d, esperaba %d\n", n, so.tocados, (int)x); fallas++; } } else if (c == "grabados") { s >> x; if (so.propios != (int)x) { printf("l.%d sonidos grabados: %d, esperaba %d\n", n, so.propios, (int)x); fallas++; } } else if (c == "callado") { if (so.on) { printf("l.%d el sonido sigue encendido\n", n); fallas++; } so.tocados = 0; } else if (c == "encendido") { if (!so.on) { printf("l.%d el sonido sigue apagado\n", n); fallas++; } so.tocados = 0; }
       else if (c == "intro") { if (!enIntro()) { irMenu(); empezarIntro(); } s >> x; while (enIntro() && telon < 0 && tIn < x) cuadro(.016f); if (!enIntro()) { printf("l.%d la intro no arranca\n", n); fallas++; } } else if (c == "telon") { s >> x; if (telon < 0) saltarIntro(); while (enIntro() && telon < x) cuadro(.016f); } else if (c == "sinintro") { if (enIntro()) { printf("l.%d la intro no ha terminado\n", n); fallas++; } }
       else if (c == "vigila") { miraEn = 0; vigilar(SDL_GetTicks()); ver(); } else if (c == "suelta") { std::getline(s >> std::ws, a); recibir(a); ver(); } else if (c == "manuales") { std::getline(s >> std::ws, manuales); leerFichas(); ver(); } else if (c == "activos") { s >> x; int k = 0; for (auto& f : fichas) k += !f.pdf.empty(); if (k != (int)x) { printf("l.%d sets activos: %d, esperaba %d\n", n, k, (int)x); fallas++; } } else if (c == "menu") { irMenu(); ver(); } else if (c == "elige") { s >> a; if (!abrirSet(a)) { printf("l.%d no abre el set %s\n", n, a.c_str()); fallas++; } ver(); }
       else if (c == "clic") { pulsa(1, raton); suelta(1); ver(); } else if (c == "raton") { s >> x >> y; mueve({x, y}); ver(); }
@@ -327,7 +333,7 @@ struct App {
     if (guion.empty()) { SDL_Rect u; if (!SDL_GetDisplayUsableBounds(0, &u)) { W = int(u.w * .9f); H = int(u.h * .86f); } }
     v = SDL_CreateWindow("Bloques", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, W, H, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI | (guion.empty() ? 0 : SDL_WINDOW_HIDDEN)); if (!v) return error(SDL_GetError());
     SDL_GLContext gl = SDL_GL_CreateContext(v); if (!gl || !gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress)) return error("Se necesita OpenGL 3.3"); SDL_GL_SetSwapInterval(guion.empty() ? 1 : 0); SDL_SetWindowMinimumSize(v, 900, 560); SDL_GL_GetDrawableSize(v, &W, &H);
-    if (!ui.iniciar(raiz + "/data/Baloo2-SemiBold.ttf", raiz + "/data/iconos.png")) return error("Faltan data/Baloo2-SemiBold.ttf o data/iconos.png"); so.iniciar();
+    if (!ui.iniciar(raiz + "/data/Baloo2-SemiBold.ttf", raiz + "/data/iconos.png")) return error("Faltan data/Baloo2-SemiBold.ttf o data/iconos.png"); so.cargar({raiz + "/sonidos", raiz + "/data/sonidos"}); if (guion.empty()) { leerAjustes(); so.iniciar(); }
     partidaFija = !partida.empty(); string pide = set; set.clear(); if (pide.empty() && guion.size()) pide = "10334"; leerFichas();
     if (pide.empty()) { enMenu = true; empezarIntro(); } else if (!abrirSet(pide)) { if (guion.size()) return error(aviso); enMenu = true; }
     if (guion.size()) { int f = correrGuion(); if (partida.size()) m.guardar(partida); return f != 0; }
@@ -338,9 +344,9 @@ struct App {
           case SDL_MOUSEBUTTONDOWN: SDL_CaptureMouse(SDL_TRUE); pulsa(e.button.button, vec2(e.button.x * dp, e.button.y * dp)); break; case SDL_MOUSEBUTTONUP: SDL_CaptureMouse(SDL_FALSE); suelta(e.button.button); break; case SDL_MOUSEMOTION: mueve({e.motion.x * dp, e.motion.y * dp}); break; case SDL_MOUSEWHEEL: rueda(e.wheel.preciseY); break; } }
       Uint32 t = SDL_GetTicks(); vigilar(t); if (avisoHasta && t > avisoHasta) { avisoHasta = 0; sucio = true; } if (guardarEn && t > guardarEn) { guardarEn = 0; if (!set.empty() && !enMenu && !m.guardar(partida)) di("No se pudo guardar la partida"); }
       if (W < 8 || H < 8 || SDL_GetWindowFlags(v) & SDL_WINDOW_MINIMIZED) { SDL_Delay(50); t0 = t; continue; }
-      if (sucio || anim || ratonNuevo) { bool c = ui.clic; sucio = false; cuadro(fminf((t - t0) / 1000.f, .05f)); if (c) sucio = true; SDL_GL_SwapWindow(v); } t0 = t; }
+      if (sucio || anim || ratonNuevo) { bool c = ui.clic; sucio = false; cuadro(fminf((t - t0) / 1000.f, .05f)); if (ui.pulsado) { ui.pulsado = false; so.toca(BOTON); } if (c) sucio = true; SDL_GL_SwapWindow(v); } t0 = t; }
     if (!set.empty() && !enMenu) { if (!m.mano.vacia()) m.cancelar(); m.guardar(partida); }
-    SDL_GL_DeleteContext(gl); SDL_DestroyWindow(v); SDL_Quit(); return 0;
+    so.cerrar(); SDL_GL_DeleteContext(gl); SDL_DestroyWindow(v); SDL_Quit(); return 0;
   }
 };
 int main(int n, char** a) { static App app; return app.correr(n, a); }
