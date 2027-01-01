@@ -25,20 +25,29 @@ def dentro(P, T):
     r = np.array([.5773, .2113, .7887]); r /= np.linalg.norm(r); a, e1, e2 = T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]; h = np.cross(r, e2); d = (e1 * h).sum(1); k = np.abs(d) > 1e-9; a, e1, e2, h, d = a[k], e1[k], e2[k], h[k], d[k]; out = []
     for p in P: s = p - a; u = (s * h).sum(1) / d; q = np.cross(s, e1); v = (q @ r) / d; t = (e2 * q).sum(1) / d; out.append(((u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)).sum() % 2)
     return np.array(out, bool)
+def impreso(nombre, r):
+    """Triángulos y materiales de un impreso de formas.py; con r se enrolla (plano z) alrededor de un cilindro de ese radio."""
+    p = Trazos(); formas.IMPRESOS[nombre](p); T = np.array([t for t, _ in p.tr], float); m = np.array([x for _, x in p.tr], float)
+    while r:  # trozos pequeños para que sigan la curva
+        d = np.ptp(T[..., 0], axis=1) > 3
+        if not d.any(): x = T[..., 0] / r; q = r + T[..., 2]; T = np.stack([q * np.sin(x), T[..., 1], q * np.cos(x)], -1); break
+        t = T[d]; a, b, c = (t[:, i] for i in range(3)); ab, bc, ca = (a + b) / 2, (b + c) / 2, (c + a) / 2; n = np.concatenate([np.stack(x, 1) for x in ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca))]); T = np.concatenate([T[~d], n]); m = np.r_[m[~d], np.tile(m[d], 4)]
+    return T, m
 def hornea_auto(L, out, fk, dat, giro, nombre, extra=''):
     tr, col, ar, pr = L.malla(dat + '.dat'); G = (ROT[int(giro)] if giro else np.eye(3)) @ YZ.T; T = tr @ G.T; mn, mx = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0); of = -np.array([(mn[0] + mx[0]) / 2, mn[1], (mn[2] + mx[2]) / 2]); ex = dict(x.split('=', 1) for x in extra.split()); sis = 'sistema' in ex
     if sis: of[[0, 2]] = np.round(of[[0, 2]] / 10) * 10  # las piezas recortadas no llegan a la rejilla: el centro es el de la rejilla
     T = T + of; E = ar @ G.T + of; F = np.eye(4); F[:3, :3] = G; F[:3, 3] = of; pr = [(n, F @ m) for n, m in pr]; con, ma = auto.conectores(T, pr); st = auto.studs(pr); K = []
     an = auto.antis(T, st) if sis else []; con = [c for c in con if not (c[0] in ('PIN', 'BAR') and c[3] < 7) and not (sis and c[0] == 'HOLE') and not (sis and c[0] in ('PIN', 'BAR', 'BARHOLE') and any(np.linalg.norm(np.cross(c[1] - p, d)) < 1 for p, d, h in st))]
+    for x in ex.get('sin', '').split(','): con = [c for c in con if c[0] != x]
     for x in ex.get('mas', '').split(';'):  # conectores añadidos a mano: TIPO,x,y,z,ax,ay,az,largo
         if x: t, *v = x.split(','); v = [float(q) for q in v]; con.append((t, np.array(v[:3]), np.array(v[3:6]), v[6]))
-    for x in ex.get('sin', '').split(','): con = [c for c in con if c[0] != x]
     for t, p, a, l in con:
         K.append((TIPO[t], *p, *a, l))
         if t == 'HOLE' and l >= 8: K += [(TIPO['ANTI'], *(p + a * g * l / 2), *(a * g), 4) for g in (-1, 1)]
     for p, d, h in st:
         K.append((TIPO['STUD'], *p, *d, 4))
         if h: K.append((TIPO['BARHOLE'], *p, *d, 8))
+    if 'antis' in ex: an = [(np.array([float(q) for q in c.split(',')]), 4) for c in ex['antis'].split(';') if c]
     K += [(TIPO['ANTI'], *p, 0, -1, 0, 4) for p, h in an]
     if 'cajas' in ex: B = [tuple(float(q) for q in c.split(',')) for c in ex['cajas'].split(';')]
     else:
@@ -51,6 +60,7 @@ def hornea_auto(L, out, fk, dat, giro, nombre, extra=''):
             for i in (0, 2): v = X[..., i]; q = np.abs(v).max(); v[v > q - .01] -= .25; v[v < .01 - q] += .25
     mats = np.zeros(len(T)); 
     for cc, m in ((0, 1), (256, 1), (72, 2), (8, 2), (15, 3), (4, 0)): mats[col == cc] = m
+    if 'imp' in ex: t, m = impreso(ex['imp'], float(ex.get('curva', 0))); T = np.concatenate([T, t]); mats = np.r_[mats, m]
     V, I = suaviza(T, mats); E = E.reshape(-1, 6); E = np.unique(np.round(E[np.linalg.norm(E[:, :3] - E[:, 3:], axis=1) > .05], 3), axis=0)
     with open(out + fk.replace(' ', '_') + '.pza', 'wb') as g:
         g.write(struct.pack('<4s5I', b'PZA2', len(V), len(I), len(K), len(B), len(E))); g.write(V.astype('<f4').tobytes()); g.write(I.astype('<u4').tobytes())

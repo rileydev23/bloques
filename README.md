@@ -4,7 +4,7 @@
 
 A native app (C++20, SDL2, OpenGL 3.3) for assembling brick sets piece by piece: you find each piece in the box, carry it to the white stage and snap it into place, with the manual alongside.
 
-Included sets: Retro Radio (10334), Game Boy (72046), Ferrari 488 Pista (42235) and Luffy (40799).
+Included sets: Retro Radio (10334), Game Boy (72046), Ferrari 488 Pista (42235), Luffy (40799), Project Hail Mary (11389) and Mario & Yoshi (71438).
 
 **Try it in your browser: <https://rileydev23.github.io/bloques/>**
 
@@ -22,6 +22,8 @@ The game doesn't include the manuals. Put each set's PDF in `manuales/` or drag 
 | Game Boy (72046) | 6634364.pdf | 108 |
 | Ferrari 488 Pista (42235) | 6661840.pdf | 200 |
 | Luffy (40799) | 6592656.pdf | 44 |
+| Project Hail Mary (11389) | 6635229.pdf | 140 |
+| Mario & Yoshi (71438) | 6565261.pdf | 228 |
 
 ## Controls
 
@@ -74,7 +76,7 @@ Each shape is stored once and shared by every colour and set.
 
 LDraw units: 20 = 8 mm (one stud), 24 = 9.6 mm (one brick), 8 = 3.2 mm (one plate).
 
-Shapes with no equivalent LDraw part are modelled in Blender (marked `blender` in `ldraw.tsv`): the sound brick, speaker grille, knob, 1.5×1.5 disc, the three screens and ten Ferrari pieces (panels 45, 56 and 57, seat, 5-long panel, fork, eccentric disc, piston, plate with wing and 4.5 axle). Their measurements come from the manual's drawings and from related LDraw parts, so they are approximate. The prints are approximate too.
+Shapes with no equivalent LDraw part are modelled in Blender (marked `blender` in `ldraw.tsv`): the sound brick, speaker grille, knob, 1.5×1.5 disc, the three screens, ten Ferrari pieces (panels 45, 56 and 57, seat, 5-long panel, fork, eccentric disc, piston, plate with wing and 4.5 axle) and ten from Project Hail Mary and Mario & Yoshi (15-stud ring, claw, map, axle tube, fork brick, two-bar brick, four-bar holder, wheeled and toothed plates, rubber band). Their measurements come from the manual's drawings and from related LDraw parts, so they are approximate. The prints are approximate too.
 
 ## Adding a set
 
@@ -91,7 +93,7 @@ It appears in the menu by itself.
 
 1. Install [MSYS2](https://www.msys2.org) in `C:\msys64`.
 2. In the UCRT64 terminal: `pacman -S mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,SDL2}`
-3. `./build.sh` builds the app and runs the console tests. One of them, `test_armado`, assembles each set step by step under the app's rules: all of Luffy and the delicate parts of the Ferrari in their real positions (`tests/armado/`); the rest by finding a legal fit for each piece, which proves there are pieces and connectors for everything, not that the shape matches the manual.
+3. `./build.sh` builds the app and runs the console tests. One of them, `test_armado`, assembles each set step by step under the app's rules: all of Luffy and the delicate parts of the Ferrari and Project Hail Mary in their real positions (`tests/armado/`); the rest by finding a legal fit for each piece, which proves there are pieces and connectors for everything, not that the shape matches the manual.
 
 `build/bloques.exe --guion tests/guiones/gameboy_1_5.txt` (or any other script in that folder) builds steps with a simulated mouse and keyboard and checks each piece's position. It needs the set's manual in `manuales/`.
 
@@ -118,4 +120,4 @@ Want to add a set, a language or a feature? Read [CONTRIBUTING.md](CONTRIBUTING.
 
 ## Trademarks
 
-A fan project, not affiliated with, sponsored or endorsed by The LEGO Group or the owners of the other trademarks. LEGO® is a trademark of The LEGO Group; Nintendo, Game Boy, Super Mario and Zelda are trademarks of Nintendo; Ferrari and 488 Pista, of Ferrari S.p.A.; Luffy and ONE PIECE, of their respective owners. The names, logos and images printed on some pieces belong to their owners and are **not** covered by this repository's licences. The manuals aren't included either: don't upload or share them.
+A fan project, not affiliated with, sponsored or endorsed by The LEGO Group or the owners of the other trademarks. LEGO® is a trademark of The LEGO Group; Nintendo, Game Boy, Super Mario, Yoshi and Zelda are trademarks of Nintendo; Ferrari and 488 Pista, of Ferrari S.p.A.; Luffy, ONE PIECE and Project Hail Mary, of their respective owners. The names, logos and images printed on some pieces belong to their owners and are **not** covered by this repository's licences. The manuals aren't included either: don't upload or share them.

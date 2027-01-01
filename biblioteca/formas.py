@@ -405,7 +405,7 @@ def patin(p):
         for z in (-8, 8): p.pon(p.cil('z', (x, 3.4, 0), 3.4, z - 2, z + 2, 16))
     p.anti(0, 2.5, 0); p.col(-8, 8, 2, 8, -7, 7)
 @forma('Goma elástica')
-def goma(p): p.pon(p.torno('y', (0, 0, 0), [(20 + 1.6 * cos(2 * pi * i / 10), 1.6 + 1.6 * sin(2 * pi * i / 10)) for i in R(10)], 48))
+def goma(p, n=2): p.pon(p.torno('y', (0, 0, 0), [(10 * n + 1.6 * cos(2 * pi * i / 10), 1.6 + 1.6 * sin(2 * pi * i / 10)) for i in R(10)], 48))
 
 # --- Technic -------------------------------------------------------------------------------------------
 @forma('Ladrillo Technic 1×{0}')
@@ -464,9 +464,9 @@ def pin_eje(p): _eje(p, -20, 0, 8); _pin(p, .5, 20, tapa=1); _aro(p, 0)
 def eje3_pin(p): _eje(p, -30, 10, 8); _pin(p, 10.5, 30, tapa=1); _aro(p, 10)
 def _bola(p, x, y): p.pon(p.esfera((x, y, 0), 8)); p.col(x - 5, x + 5, y - 5, y + 5, -5, 5)
 @forma('Pin con bola')
-def pin_bola(p): _pin(p, -20, -.5, tapa=-1); _aro(p, 0); p.pon(p.cil('x', (0, 8, 0), 4, 0, 6, 16)); _bola(p, 11, 8)
+def pin_bola(p): _pin(p, -20, -.5, tapa=-1); _aro(p, 0); p.pon(p.cil('x', (0, 8, 0), 4, 0, 6, 16)); _bola(p, 11, 8); p.lin('HINGE', (11, 8, 0), (1, 0, 0), 8)
 @forma('Eje con bola')
-def eje_bola(p): _eje(p, -20, 0, 8); _aro(p, 0); p.pon(p.cil('x', (0, 8, 0), 4, 0, 6, 16)); _bola(p, 11, 8)
+def eje_bola(p): _eje(p, -20, 0, 8); _aro(p, 0); p.pon(p.cil('x', (0, 8, 0), 4, 0, 6, 16)); _bola(p, 11, 8); p.lin('HINGE', (11, 8, 0), (1, 0, 0), 8)
 @forma('Pin con agujero perpendicular')
 def pin_agujero(p):
     _pin(p, -20, -.5, 10, tapa=-1); p.pon(p.caja(-1, 3, 4, 16, -6, 6, bis=1)); p.pon(agujeros_z(p, p.cil('z', (10, 10, 0), 9, -10, 10, 28), [10], 10, -10, 10)); p.lin('HOLE', (10, 10, 0), (0, 0, 1), 20); p.col(3, 17, 3, 17, -10, 10)
@@ -811,7 +811,7 @@ def marco_ventana66(p):
 @forma('Placa 1×2 con pin de rueda')
 def placa_pin_rueda(p): cuerpo(p, 2, 1, 8); studs(p, 2, 1, 8); p.pon(p.cil('z', (0, 4, 0), 4, 10, 24, 16)); p.pon(p.cil('z', (0, 4, 0), 6, 9, 11, 16)); p.lin('AXLE', (0, 4, 18), (0, 0, 1), 10); p.col(-3, 3, 2, 7, 11, 13)
 @forma('Neumático liso')
-def neumatico(p): p.pon(p.torno('z', (0, 18, 0), [(10.5, -5.5), (18, -5.5), (18, 5.5), (10.5, 5.5)], 32)); [p.col(a, b, c, d, -5, 5) for a, b, c, d in ((-17, -11, 12, 24), (11, 17, 12, 24), (-6, 6, 1, 7), (-6, 6, 29, 35))]
+def neumatico(p, aro=0): p.pon(p.torno('z', (0, 18, 0), [(10.5, -5.5), (18, -5.5), (18, 5.5), (10.5, 5.5)], 32)); [p.col(a, b, c, d, -5, 5) for a, b, c, d in ((-17, -11, 12, 24), (11, 17, 12, 24), (-6, 6, 1, 7), (-6, 6, 29, 35))]; aro and p.lin('TUBEHOLE', (0, 18, 0), (0, 0, 1), 11)
 @forma('Escuadra 2×1 – 2×1 centrada')
 def esc_panel(p):  # placa con studs tumbada en X y panel vertical en el extremo +X
     cuerpo(p, 2, 1, 8, cx=-4); studs(p, 2, 1, 8, cx=-4); p.pon(p.caja(16, 24, -16, 24, -10, 10)); p.col(16, 24, -16, 24, -10, 10)
@@ -954,3 +954,102 @@ IMPRESOS.update(OJO=_imp_ojo, CICATRIZ=_imp_cicatriz, CHALECO=_imp_chaleco); _re
 def baldosa_redonda11(p, dec=None):
     _redonda_lisa(p)
     if dec: IMPRESOS[dec](p)
+
+# ==================== formas de los sets 11389 y 71438 ====================
+@forma('Soporte redondo 1×1 con 4 barras')
+def soporte_4barras(p):  # barra abajo, cuerpo redondo con stud hueco y cuatro barras hacia arriba
+    _barra(p, 'y', (0, 0, 0), 0, 21); p.pon(p.torno('y', (0, 0, 0), [(4.05, 20), (8, 20), (9.9, 23), (9.9, 32), (4.05, 32)], 28)); p.stud(0, 32, 0, hueco=True); p.lin('BAR', (0, 10, 0), (0, 1, 0), 20); p.col(-7, 7, 20, 32, -7, 7)
+    for x in (-8.6, 8.6):
+        for z in (-8.6, 8.6): _barra(p, 'y', (x, 0, z), 24, 64); p.lin('BAR', (x, 52, z), (0, 1, 0), 24); p.col(x - 2.6, x + 2.6, 24, 40, z - 2.6, z + 2.6)
+@forma('Ladrillo bajo 1×2 con horquilla de ejes')
+def ladrillo_horquilla(p):  # 2 studs detrás y dos brazos hacia +Z con agujero en cruz
+    b = p.restar(p.caja(-20, 20, 0, 16, -25, -5), [p.caja(-16.4, 16.4, -1, 13, -21.4, -8.6, bis=0)]); p.pon(b); p.antis(2, 1, 0, cz=-15); studs(p, 2, 1, 16, True, cz=-15); p.col(-20, 20, 0, 16, -25, -5)
+    for x in (-15, 15):
+        s = p.loft([[(k, y, z) for y, z in [(16, -6), (0, -6)] + [(8 - 8 * cos(radians(a)), 17 + 8 * sin(radians(a))) for a in R(0, 181, 15)]] for k in (x - 5, x + 5)], .5)
+        p.pon(p.restar(s, [p.loft([[(k, 8 + v, 17 + u) for u, v in cruz(6.2, 2.1)] for k in (x - 7, x + 7)])])); p.lin('AXHOLE', (x, 8, 17), (1, 0, 0), 10); p.col(x - 5, x + 5, 0, 16, -5, 24.5)
+@forma('Tubo de eje {0}L')
+def tubo_eje(p, n):
+    L = n * 10; s = p.torno('x', (0, 9, 0), [(0, -L), (7.6, -L), (7.6, -L + 26), (8.9, -L + 29), (8.9, L - 1), (8.2, L), (0, L)], 32)
+    p.pon(p.restar(s, [p.prisma([(a, b + 9) for a, b in cruz(6.2, 2.1)], 'x', -L - 1, L + 1, bis=0)])); p.lin('AXHOLE', (0, 9, 0), (1, 0, 0), 2 * L); p.col(-L, L, 1.5, 16.5, -7.5, 7.5)
+@forma('Placa redonda 2×2 con rueda')
+def placa_redonda_rueda(p):  # por debajo, el cubo donde se mete el neumático
+    p.pon(p.cil('y', (0, 0, 0), 19.9, 12, 20, 40)); studs(p, 2, 2, 20, True); p.pon(p.torno('y', (0, 0, 0), [(0, 0), (10.6, 0), (11.2, .8), (10.4, 1.6), (10.4, 10.4), (11.4, 12.2), (0, 12.2)], 32)); p.lin('TUBE', (0, 6, 0), (0, 1, 0), 11)
+    p.col(-14, 14, 12, 20, -14, 14); p.col(-19, 19, 12, 20, -5, 5); p.col(-5, 5, 12, 20, -19, 19); p.col(-7, 7, 0, 12, -7, 7)
+@forma('Ladrillo bajo 2×2 estriado')
+def placa_rayada22(p):
+    an = []
+    for i in R(5): an += [(19.9, .2 + 3.2 * i), (19.9, 2.4 + 3.2 * i), (18.9, 2.7 + 3.2 * i), (18.9, 3.1 + 3.2 * i)]
+    p.pon(p.restar(p.loft([[(-r, y, -r), (r, y, -r), (r, y, r), (-r, y, r)] for r, y in an[:-2] + [(19.9, 16)]]), [p.caja(-15.5, 15.5, -1, 13.2, -15.5, 15.5, bis=0)])); p.pon(p.tubo('y', (0, 0, 0), 8, 6, .5, 13.4, 20)); p.antis(2, 2, 0); studs(p, 2, 2, 16); p.col(-20, 20, 0, 16, -20, 20)
+@forma('Ladrillo redondeado 1×2 con 2 barras')
+def ladrillo_redondo12(p):  # dos placas redondeadas unidas por dos barras verticales donde se cogen los clips
+    p.pon(p.restar(p.prisma(capsula(20, 9.9), 'y', 0, 7), [p.prisma(capsula(20, 6.3), 'y', -1, 5, bis=0)])); p.pon(p.prisma(capsula(20, 9.9), 'y', 17, 24)); p.pon(p.cil('y', (0, 0, 0), 3.2, .3, 6, 12))
+    for x in (-10, 10): _barra(p, 'y', (x, 0, 0), 6, 18); p.lin('BAR', (x, 12, 0), (0, 1, 0), 10)
+    p.antis(2, 1, 0); studs(p, 2, 1, 24, True)
+    for a, b in ((0, 7), (17, 24)): p.col(-17, 17, a, b, -7.5, 7.5); p.col(-10, 10, a, b, -10, 10)
+@forma('Panel en cuña 3×5 con 2 clips')
+def ventana_mapa(p):  # lámina en el plano XY; los clips, a 3 studs, abrazan una barra vertical en x=-41
+    pl = [(-33, 18), (-33, 82), (-19, 99.5), (49, 69), (49, 31), (-19, .5)]; p.pon(p.prisma(pl, 'z', -2, 2)); p.col(-31, -2, 12, 88, -2, 2); p.col(-2, 24, 12, 88, -2, 2); p.col(24, 48, 26, 74, -2, 2)
+    for y in (20, 80): p.pon(p.restar(p.cil('y', (-41, 0, 0), 6.2, y - 4, y + 4, 24), [p.cil('y', (-41, 0, 0), 4, y - 5, y + 5, 20, bis=0), p.caja(-49, -43, y - 5, y + 5, -2.9, 2.9, bis=0)])); p.pon(p.caja(-36, -31, y - 4, y + 4, -2, 2)); p.lin('BARHOLE', (-41, y, 0), (0, 1, 0), 8)
+    import random; z = random.Random(4); T = lambda q, w, m: p.trazo(q, w, 'z', 2.06, m)
+    for x0, x1, y0, y1, m in ((-26, -8, 78, 90, 13), (-5, 12, 66, 84, 2), (15, 32, 60, 74, 2), (-28, -10, 56, 74, 2), (-28, -14, 30, 52, 1), (-28, -20, 16, 27, 13), (-16, 0, 12, 27, 2), (-10, 2, 32, 62, 2), (5, 11, 20, 60, 13), (15, 30, 38, 56, 2), (34, 45, 36, 62, 2)):
+        for i in R(5):
+            v = y0 + 1.5 + (y1 - y0 - 3) * (i + .5) / 5; a, b = sorted((z.uniform(x0, (x0 + x1) / 2), z.uniform((x0 + x1) / 2, x1))); T([(a, v), (b, v)], (y1 - y0) / 6 if m == 13 else 1.5, m)
+        T([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], .7, m)
+@forma('Aro 15×15 con 6 agujeros')
+def aro15(p):  # dos agujeros en cruz enfrentados y cuatro redondos, a 14 studs de diámetro
+    s = p.torno('y', (0, 0, 0), [(130.2, 0), (149.8, 0), (149.8, 20), (146.5, 20), (146.5, 16.5), (133.5, 16.5), (133.5, 20), (130.2, 20)], 96)
+    for i in R(6):
+        a = radians(60 * i); c = (140 * cos(a), 0, 140 * sin(a)); p.pon(p.torno('y', c, [(6.15, 16), (8, 16), (8, 20), (6.15, 20)], 24)); u = (cos(a), sin(a))
+        s = p.restar(s, [p.cil('y', c, 6.15, -1, 21, 24, bis=0)] if i % 3 else [p.loft([[(c[0] + q * u[0] - v * u[1], y, c[2] + q * u[1] + v * u[0]) for q, v in cruz(6.2, 2.1)] for y in (-1, 21)])])
+        p.lin('HOLE' if i % 3 else 'AXHOLE', (c[0], 10, c[2]), (0, 1, 0), 20)
+    p.pon(s)
+    for i in R(60): a = radians(6 * i); x, z = 140 * cos(a), 140 * sin(a); p.col(x - 7.2, x + 7.2, 0, 20, z - 7.2, z + 7.2)
+@forma('Garra segmentada con clip')
+def garra_clip(p):  # clip abajo, tres tramos que se curvan hacia +X
+    an = [(-5, 3, 8), (-4, 12, 7.6), (1, 24, 6.8), (8, 34, 5.8), (12, 44, 4.2), (12.5, 50, 2.4)]
+    for (x, y, r), (u, v, q) in zip(an, an[1:]): p.pon(p.casco([(a + k * w, b - .25 * k * w, z * e) for a, b, w, e in ((x, y, r, 5), (u, v, q, 5 if q > 3 else 3)) for k in (-1, 1) for z in (-1, 1)], .5))
+    p.pon(p.restar(p.cil('z', (-7, -3, 0), 7, -5, 5, 24), [p.cil('z', (-7, -3, 0), 4, -6, 6, 20, bis=0), p.caja(-16, -7, -5.8, -.2, -6, 6, bis=0)])); p.lin('BARHOLE', (-7, -3, 0), (0, 0, 1), 10); p.col(-10, 4, 5, 22, -4.5, 4.5); p.col(0, 14, 22, 48, -4.5, 4.5)
+
+def _disco(p, x, z, r, y, mat, plano='y'):  # círculo lleno a base de tiras
+    n = max(4, int(r / .7))
+    for i in R(n): v = -r + 2 * r * (i + .5) / n; h = sqrt(max(r * r - v * v, .01)); w = 2 * r / n + .05; a = max(h - w / 2, .05); p.trazo([(x - a, z + v), (x + a, z + v)], w, plano, y, mat)
+def _imp_rojo1(p): _disco(p, -1, 0, 5.4, 8.05, ROJO); _disco(p, -1, 0, 2.4, 8.09, 1); _disco(p, 6.6, 0, 1.2, 8.06, 13)
+def _imp_cuadro(p): _rect(p, -5.4, 5.4, -5.4, 5.4, 8.05, 2); p.trazo([(-6.2, -6.2), (6.2, -6.2), (6.2, 6.2), (-6.2, 6.2), (-6.2, -6.2)], 1.5, 'y', 8.07, 13)
+def _imp_aro(p): p.trazo(arco(0, 0, 10.4, 0, 360, 40), 4, 'y', 8.06, 13)
+def _imp_rayas(p):
+    _rect(p, -17, 17, -17, 17, 8.05, 3)
+    for i in R(5):
+        x = -13.5 + 5.6 * i; p.trazo([(x, -13.5), (x, 13.5 if i < 3 else 5)], 1.5, 'y', 8.08, ROJO); p.trazo([(x + 2, -13.5), (x + 2, 13.5 if i < 3 else 5)], 1.1, 'y', 8.08, AZUL)
+    _disco(p, 10, 11, 4.6, 8.08, RELIEVE); p.trazo([(7.4, 11), (12.6, 11)], .9, 'y', 8.11, 3)
+def _imp_hailmary(p):
+    _rotulo(p, 'THE HAIL MARY', -19, -10, 8.06, 68, 8, 1.3, 'y', 3)
+    for i, (a, b) in enumerate(((22, 14), (20, 24), (26, 20))): z = -1 + 5.4 * i; p.trazo([(-53, z), (-53 + a, z)], 1.3, 'y', 8.06, 3); p.trazo([(-25, z), (-25 + b, z)], 1.3, 'y', 8.06, 3)
+    p.trazo(arco(38, 0, 13, 0, 360, 32), 1.2, 'y', 8.06, 13); p.trazo(arco(38, 0, 11, 20, 160, 12), 2.2, 'y', 8.07, ROJO); p.trazo([(30, 8), (46, -8)], 2.4, 'y', 8.09, 3); p.trazo([(33, -5), (43, 5)], 1.4, 'y', 8.09, 3)
+def _imp_franjas(p):  # plano z, se enrolla en el cilindro
+    L = 29
+    for y, w, m in ((39, 1.6, 13), (17.5, 1, 13), (14.6, 4.6, 1), (11.8, 1, 13)): p.trazo([(-L, y), (L, y)], w, 'z', .05 + w * .01, m)
+    p.trazo(arco(0, 28, 6, 0, 360, 24), .9, 'z', .06, RELIEVE); p.trazo([(-3, 28), (3, 28)], .9, 'z', .06, RELIEVE)
+def _imp_marcas(p):
+    for i in R(7): p.trazo([(10, 24 + 1.9 * i), (14.5, 24 + 1.9 * i)], 1.1, 'z', .06, 2)
+    p.trazo([(2, 26), (2, 37)], 1, 'z', .06, 2); p.trazo([(2, 25), (2, 29)], 2.2, 'z', .07, 2); p.trazo([(12, 12), (12.5, 12)], 2, 'z', .06, 2)
+def _imp_punto(p): _disco(p, 0, 0, 3.6, 8.05, RELIEVE); _disco(p, 0, 0, 2.9, 8.08, 2)
+def _imp_grace(p):
+    for s in (-1, 1): _disco(p, 4.7 * s, 13.2, 1.5, .05, 1, 'z'); p.trazo([(3 * s, 16.3), (6.6 * s, 16.1)], 1, 'z', .05, 12)
+    p.trazo([(-3.4, 8), (-1.6, 7), (1.4, 7), (3.6, 8.4)], .8, 'z', .05, 12); p.trazo([(-1.4, 4.6), (1.4, 4.6)], .6, 'z', .05, 12)
+def _imp_roca(p):
+    import random; z = random.Random(7)
+    for i in R(26): a = z.uniform(0, 2 * pi); r = z.uniform(9, 17); u = a + z.uniform(.15, .4); p.trazo([(r * cos(a), r * sin(a)), ((r + 1) * cos(u), (r + 1) * sin(u))], z.uniform(.8, 1.8), 'y', 7.6 - .38 * (r - 9), (RELIEVE, 12, RELIEVE, OL1)[i % 4])
+def _imp_traje(p):  # frente del torso: cinturón, cremallera, tirantes y bolsillos
+    z = .06; p.trazo([(-15, 9), (15, 9)], 3, 'z', z, 2); p.trazo([(0, 11), (0, 37)], .9, 'z', z, RELIEVE); p.trazo([(-3, 9), (3, 9)], 3.6, 'z', z + .03, 1)
+    for s in (-1, 1):
+        p.trazo([(s * 4, 36.5), (s * 9, 30), (s * 9, 24)], 1.4, 'z', z, 2); p.trazo([(s * 4.5, 24), (s * 11.5, 24), (s * 11.5, 17), (s * 4.5, 17), (s * 4.5, 24)], .8, 'z', z, RELIEVE); p.trazo([(s * 5.5, 21.6), (s * 10.5, 21.6)], 1.2, 'z', z, 2)
+def _imp_piernas(p):
+    for s in (-1, 1):
+        for y in (29, 20): p.trazo([(s * 2, y), (s * 18, y)], 1.8, 'z', 10.07, 2)
+        p.trazo([(s * 6, 27), (s * 14, 27), (s * 14, 22.5), (s * 6, 22.5), (s * 6, 27)], .7, 'z', 10.07, RELIEVE)
+IMPRESOS.update(TRAJE=_imp_traje, PIERNAS=_imp_piernas, ROJO1=_imp_rojo1, CUADRO=_imp_cuadro, ARO=_imp_aro, RAYAS=_imp_rayas, HAILMARY=_imp_hailmary, FRANJAS=_imp_franjas, MARCAS=_imp_marcas, PUNTO=_imp_punto, GRACE=_imp_grace, ROCA=_imp_roca)
+_redonda22_lisa = baldosa_redonda22_lisa
+@forma('Baldosa redonda 2×2')
+def baldosa_redonda22_lisa(p, dec=None):
+    _redonda22_lisa(p, dec)
+    if dec in IMPRESOS: IMPRESOS[dec](p)

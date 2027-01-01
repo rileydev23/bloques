@@ -100,7 +100,8 @@ static int simula(Mundo& W, const string& s, int sem, bool cuenta) {  // devuelv
           if (W.formas[W.elems[W.piezas[i].elem].forma].con.empty()) continue;  // láminas y gomas: van por contacto, sin encaje
           vector<int> o(puestas.rbegin(), puestas.rend()); if (busca(W, i, o, az, g)) { pon(i, g); avanza = true; cola.erase(cola.begin() + k); break; } }
       if (!avanza) for (size_t k = 0; k < cola.size(); k++) { int i = cola[k]; Pose g; if (!W.formas[W.elems[W.piezas[i].elem].forma].con.empty() && !puestas.empty() && (aparte(W, i, puestas, az, g) || recoloca(W, i, puestas, az, g))) { rec++; pon(i, g); avanza = true; cola.erase(cola.begin() + k); break; } } }
-    for (int i : cola) { W.piezas[i].est = BOLSA; bool lam = W.formas[W.elems[W.piezas[i].elem].forma].con.empty(); cuales[clave(W, i)]++; if (!lam) { sueltas++; if (cuenta) FALLA("paso %zu: %s no encuentra encaje", p + 1, clave(W, i)); } W.piezas[i].est = MANO; } }
+    for (int i : cola) { W.piezas[i].est = BOLSA; bool lam = W.formas[W.elems[W.piezas[i].elem].forma].con.empty() || string(clave(W, i)) == "mf_pelo";  // el pelo es la alternativa al casco: con él puesto se queda al lado
+      cuales[clave(W, i)]++; if (!lam) { sueltas++; if (cuenta) FALLA("paso %zu: %s no encuentra encaje", p + 1, clave(W, i)); } W.piezas[i].est = MANO; } }
   auto g = W.grupo(puestas[0]); if (g.size() != puestas.size()) { sueltas++; if (cuenta) FALLA("quedan %zu piezas fuera del conjunto", puestas.size() - g.size()); }
   if (!sueltas || cuenta) printf("  simulado (orden %d): %zu de %zu piezas encajadas sin choques, un conjunto de %zu, %d armadas aparte o recolocadas;", sem, puestas.size(), W.piezas.size(), g.size(), rec); if (!sueltas || cuenta) { for (auto& [k, c] : cuales) printf(" %dx %s sin encaje propio", c, k.c_str()); puts(""); } (void)s; return sueltas;
 }

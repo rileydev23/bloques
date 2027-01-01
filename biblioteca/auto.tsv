@@ -1,4 +1,4 @@
-# forma	pieza LDraw	orientación (0-23)	nombre	extra (sistema=1: también busca agarres en la base | mas=TIPO,x,y,z,ax,ay,az,largo;... | sin=TIPO | cajas=x0,y0,z0,x1,y1,z1;... | radio=r: sin colisión más allá de r del eje Z, para que engranen los dientes)
+# forma	pieza LDraw	orientación (0-23)	nombre	extra (sistema=1: también busca agarres en la base | mas=TIPO,x,y,z,ax,ay,az,largo;... | sin=TIPO | cajas=x0,y0,z0,x1,y1,z1;... | antis=x,y,z;...: los agarres de debajo, a mano | imp=NOMBRE [curva=r]: impreso de formas.py, recto o enrollado en un cilindro | radio=r: sin colisión más allá de r del eje Z, para que engranen los dientes)
 viga 3	32523		Viga 3	
 viga 5	32316		Viga 5	
 viga 7	32524		Viga 7	
@@ -77,3 +77,123 @@ placa_medialuna	22888		Placa semicircular 4×8	sistema=1
 placa22_2studs	4304		Placa 2×2 con 2 studs laterales	sistema=1
 cupula22	5852		Cuarto de cúpula 2×2	sistema=1
 eje_flexible	32199		Eje flexible 11L	
+barra 4	30374		Barra 4L	
+rueda_nudos	32072		Rueda de nudos 4 dientes	radio=8 sin=BARHOLE mas=AXHOLE,0,30,0,0,0,1,20
+placa_pin_rueda_d	18671		Escuadra en escalón 3×2	sistema=1
+esc_doble5	11215		Escuadra en escalón 5×2	sistema=1
+ladrillo_4lados	4733		Ladrillo 1×1 con studs en los 4 lados	sistema=1
+ladrillo_clip	30237		Ladrillo 1×2 con clip	sistema=1 mas=BARHOLE,0,12,10,0,1,0,8
+ladrillo_lat_pinza	4595		Ladrillo bajo 1×2 con studs y pinza	sistema=1
+ladrillo_technic 3	5565		Ladrillo Technic 1×3	sistema=1 mas=HOLE,-20,14,0,0,0,1,20;HOLE,0,14,0,0,0,1,20;HOLE,20,14,0,0,0,1,20
+ladrillo_alto_4	49311		Ladrillo 1×4×3	sistema=1 antis=-30,0,0;-10,0,0;10,0,0;30,0,0
+cremallera13	64781		Cremallera 1×13	
+baldosa_2agujeros	32530		Baldosa 1×2 con 2 agujeros verticales	sistema=1 mas=HOLE,0,10,0,0,0,1,20;HOLE,0,30,0,0,0,1,20
+rueda_bola	55889		Rueda esférica 18 mm	
+ladrillo_redondo22_pin	17485		Ladrillo redondo 2×2 con agujeros	sistema=1 mas=HOLE,0,14,0,1,0,0,40
+corona	39262		Corona de 5 puntas	sistema=1 antis=0,0,0
+ladrillo_redondo33	73111		Ladrillo redondo 3×3×2	sistema=1
+ladrillo_redondo44	6222		Ladrillo redondo 4×4 con agujeros	sistema=1
+cono_15	33492		Cono 1,5×1	
+eje_tope 5_5	59426		Eje 5,5L con tope	sin=PIN
+cuerpo_robot	30361d		Cilindro 2×2×2	sistema=1 mas=HOLE,0,38,0,1,0,0,40
+cuerpo_robot FRANJAS	30361d		Cilindro 2×2×2	sistema=1 imp=FRANJAS curva=20.06 mas=HOLE,0,38,0,1,0,0,40
+rampa33_3	3298		Rampa 33° 3×2	sistema=1
+llave_inglesa	4006		Llave y destornillador	
+bisagra_base	3831		Bisagra 1×4, base	sistema=1 mas=HINGE,20,8,10,0,1,0,16
+bisagra_alta	3830		Bisagra 1×4, tapa	sistema=1 sin=BARHOLE mas=HINGEHOLE,-20,8,10,0,1,0,16
+conector_rotula	52731		Conector de eje con bola	mas=HINGE,0,9.5,20,0,0,1,8
+bisagra_placa4_m	3640		Bisagra de placa 2×4, macho	sistema=1 mas=HINGEHOLE,0,20,40,0,1,0,40
+bisagra_placa4_h	3639		Bisagra de placa 2×4, hembra	sistema=1 mas=HINGE,0,20,50,0,1,0,40
+eje 11	23948		Eje 11L	
+mf_pelo	40233		Pelo corto revuelto	sistema=1 antis=0,18.29,0 cajas=-8,23.5,-8,8,31,8
+rampa_rejilla	61409		Rampa 1×2 con rejilla	sistema=1
+conector_pin 2	75535		Conector redondo de pin 2L	
+plato_giratorio_s	18938		Plato giratorio 60 dientes, arriba	mas=TUBEHOLE,0,5,0,0,1,0,10
+plato_giratorio_i	18939		Plato giratorio 60 dientes, abajo	mas=TUBE,0,25,0,0,1,0,10
+neumatico11	50951		Neumático 14×6	mas=TUBEHOLE,0,19,0,0,0,1,16
+redonda_barra_inc	65578		Placa redonda 1×1 con barra inclinada	sistema=1
+placa_aro33	7610		Placa redonda 1×1 con aro 3×3	sistema=1 antis=0,0,0 mas=BAR,20.00,4,0.00,-0.0000,0,1.0000,10;BAR,14.14,4,14.14,-0.7071,0,0.7071,10;BAR,-0.00,4,20.00,-1.0000,0,-0.0000,10;BAR,-14.14,4,14.14,-0.7071,0,-0.7071,10;BAR,-20.00,4,-0.00,0.0000,0,-1.0000,10;BAR,-14.14,4,-14.14,0.7071,0,-0.7071,10;BAR,0.00,4,-20.00,1.0000,0,0.0000,10;BAR,14.14,4,-14.14,0.7071,0,0.7071,10
+placa_pinza_luz	4081b		Placa 1×1 con aro lateral	sistema=1
+cupula11	20952		Cúpula 1×1	sistema=1
+placa_clip_punta	78256		Placa 1×2 con clip en la punta	sistema=1 mas=BARHOLE,20,4,0,0,1,0,8
+placa_asas12	3839b		Placa 1×2 con asas	sistema=1
+placa_bisagra_abajo	44567b		Placa 1×2 con bisagra lateral	sistema=1
+placa_bola4	3184		Placa 1×4 con bola	sistema=1 sin=BAR antis=-30,4,-10;-10,4,-10;10,4,-10;30,4,-10 mas=HINGE,0,8,18,0,0,1,8
+viga_fina_5	11478		Viga fina 5 con ejes en las puntas	
+placa_pin_bajo22	10247		Placa 2×2 con agujero de pin debajo	sistema=1 mas=HOLE,10,9,0,1,0,0,20
+volante2	30663		Volante de coche	mas=ANTI,0,0,0,0,-1,0,4
+baldosa_inv22	11203		Baldosa invertida 2×2	sistema=1
+placa_giro_base	3680		Base giratoria 2×2	sistema=1 antis=-10,0,-10;10,0,-10;-10,0,10;10,0,10
+placa_enganche23	3176		Placa 2×3 con enganche	sistema=1 mas=HOLE,0,4,20,0,1,0,8
+bloque_ejes24	18975		Bloque 2×4 con agujeros en cruz	sistema=1 mas=HOLE,30,22,0,1,0,0,20;HOLE,-30,22,0,1,0,0,20
+viga 13	41239		Viga 13	
+guardabarros	98282		Guardabarros 4×2	sistema=1
+placa_centro34	88646		Placa 3×4 con 4 studs al centro	sistema=1
+placa_esquina44	2639		Placa esquina 4×4	sistema=1
+ala46_i	48208		Ala 4×6 (izquierda)	sistema=1
+ala46_d	48205		Ala 4×6 (derecha)	sistema=1
+ala38_d	50304		Ala 3×8 (derecha)	sistema=1
+placa_recorte88	2628		Placa 8×8 con recortes	sistema=1
+rueda6_placa	35442		Placa dentada 2×2	sistema=1
+rampa10_6	4569		Rampa 10° 6×1	sistema=1
+bisagra_placa14	73983		Bisagra de placa 1×4	sistema=1
+rampa33_inv3	3747a		Rampa invertida 33° 3×2	sistema=1 antis=-10,0,-20;10,0,-20
+rampa_doble_inv64	30183		Rampa doble invertida 6×4	sistema=1 antis=-30,0,-30;-30,0,-10;-30,0,10;-30,0,30;-10,0,-30;-10,0,-10;-10,0,10;-10,0,30;10,0,-30;10,0,-10;10,0,10;10,0,30;30,0,-30;30,0,-10;30,0,10;30,0,30
+ladrillo_lateral12_8	80796		Ladrillo 1×2×1⅔ con 8 studs laterales	sistema=1
+placa_bola22	15456		Placa 2×2 con bola	sistema=1 sin=BAR antis=-10,4,-20;10,4,-20;-10,4,0;10,4,0 mas=HINGE,0,8,30,0,0,1,8
+rampa45_2	3039		Rampa 45° 2×2	sistema=1
+rampa45_inv6	22889		Rampa 45° 6×1 invertida	sistema=1 antis=-10,0,-30;-10,0,-10;-10,0,10;-10,0,30;10,0,-30;10,0,-10;10,0,10;10,0,30
+rampa65_2	3678b		Rampa 65° 2×2×2	sistema=1
+brazo_grueso	76116		Brazo mecánico grueso	
+brazo_fino	30377		Brazo mecánico fino	
+curva_corte4	93606		Rampa curva 4×2	sistema=1
+curva_inv6	42023		Rampa curva invertida 6×1	sistema=1
+cilindro33	60474		Placa redonda 4×4 con agujero	sistema=1
+conector_eje_aro	42135		Conector de eje con aro	
+curva31	50950		Rampa curva 3×1	sistema=1
+conector_angular6	32014		Conector angular n.º 6 (90°)	
+pin_bola_barra	80477		Pin con bola y barra 1L	mas=HINGE,-21,8,0,1,0,0,8
+pin_medio_barra	61184		Medio pin con barra 2L	
+eje 10	3737		Eje 10L	
+eje 12	3708		Eje 12L	
+conector_eje3_liso	26287		Conector de eje 3L liso	
+conector_3vias	7329		Conector de 3 vías	
+viga_fina_3	6632		Viga fina 3	
+viga_triangulo	99773		Viga triangular 5×3	
+llanta11	42610		Llanta 11×8	mas=TUBE,0,14,0,0,0,1,16
+ladrillo_eje12	32064c		Ladrillo Technic 1×2 con agujero en cruz	sistema=1
+ladrillo_2agujeros	32532b		Ladrillo Technic 4×6 abierto	sistema=1
+bloque_9agujeros	39793		Bloque 3×3 con 9 agujeros	
+bloque_ejes22	98585		Bloque 2×2 con pins	mas=AXHOLE,0,9.2,0,0,0,1,20;AXHOLE,0,29.2,0,0,0,1,20;AXHOLE,0,49.2,0,0,0,1,20
+cruce13_2pins	2393		Cruce 1×3 con 2 pins	
+cruce32	63869		Cruce 3×2	
+mf_casco	50665		Casco espacial	sistema=1 antis=0,23.64,0 mas=HINGE,0,14.2,2,1,0,0,30 cajas=-9,28.3,-9,9,31,9;-12,2,-14.5,12,26,-13.3
+mf_visor	89159		Visor de casco	mas=HINGEHOLE,0,11.8,-8,1,0,0,30 cajas=-12,8,8.5,12,26,12
+mf_mochila	2524		Mochila	sistema=1 mas=HOLE,0,34,10,0,1,0,7.9;STUD,0,16,-15.2,0,0,-1,4 cajas=-14,0,-15,14,32,-.5
+mf_cabeza	3626c		Cabeza de minifigura	sistema=1 mas=HOLE,0,4,0,0,1,0,7.9 antis=0,0,0
+mf_cabeza GRACE	3626c		Cabeza de minifigura	sistema=1 imp=GRACE curva=13.06 mas=HOLE,0,4,0,0,1,0,7.9 antis=0,0,0
+biela_pin3	33299b		Viga fina 3 con saliente y pin	
+eje3_agujero_medio	27940		Eje 3L con agujero en medio	
+pin3_tope_liso	77765		Pin 3L con tope	
+eje_cardan	52730		Eje 3L con cardán	mas=HINGEHOLE,0,13.5,-27,0,0,1,8
+eje_largo_32005	32005		Biela 6L con extremos de bola	sin=AXLE mas=HINGEHOLE,0,6,50,0,1,0,8;HINGEHOLE,0,6,-50,0,1,0,8
+anillo_embrague8	35186		Extensión de embrague	
+polea24	4185b		Polea 24 mm	mas=AXHOLE,0,30,0,0,0,1,10
+bola_trenzada	6900		Bola facetada	sistema=1 sin=AXHOLE
+baldosa_clip_v	2555		Baldosa 1×1 con clip	sistema=1 mas=BARHOLE,0,14,0,0,0,1,8
+baldosa11_media	24246		Baldosa 1×1 semicircular	sistema=1
+baldosa_media12	1748		Baldosa 1×2 semicircular	sistema=1
+baldosa_agujero3	63864		Baldosa 1×3	sistema=1 imp=PUNTO mas=BARHOLE,0,4,0,0,1,0,8
+medio_ladrillo12	68013		Medio cilindro 1×2	sistema=1
+senal22	15210		Señal cuadrada 2×2 con clip	cajas=-20,0,6.1,20,40,8.5;-3,17.2,1,3,24.8,6.1
+plato22	4740		Plato invertido 2×2	sistema=1
+plato22 ROCA	4740		Plato invertido 2×2	sistema=1 imp=ROCA
+cuna25_i	3504		Cuña 2×5 (izquierda)	sistema=1
+cuna25_d	3505		Cuña 2×5 (derecha)	sistema=1
+engranaje_conico20	32198b		Engranaje cónico 20	radio=20 mas=AXHOLE,0,26,0,0,0,1,10
+ladrillo_redondo33 MARCAS	73111		Ladrillo redondo 3×3×2	sistema=1 imp=MARCAS curva=30.06
+engranaje36	32498		Engranaje 36	radio=42 mas=AXHOLE,0,27,0,0,0,1,20;AXHOLE,0,47,0,0,0,1,20;AXHOLE,0,67,0,0,0,1,20
+columna22	91176		Columna 2×2×13 con 5 agujeros	sistema=1 mas=HOLE,0,22,10,0,0,1,20;HOLE,0,142,10,0,0,1,20;HOLE,0,162,10,0,0,1,20;HOLE,0,182,10,0,0,1,20;HOLE,0,302,10,0,0,1,20
+marco193	67491		Marco 19×3 con 3 huecos	
+mf_torso	76382		Torso de minifigura	sistema=1 sin=PIN mas=PIN,0,42.9,-10,0,1,0,7.9;HOLE,10,11.4,-10,0,1,0,7.9;HOLE,-10,11.4,-10,0,1,0,7.9;BARHOLE,-24.7,6.1,7.9,.087,.499,.862,10;BARHOLE,24.7,6.1,7.9,-.087,.499,.862,10 antis= imp=TRAJE
+mf_piernas	3815c01		Piernas de minifigura	sistema=1 sin=PIN mas=PIN,10,44.5,0,0,1,0,7.9;PIN,-10,44.5,0,0,1,0,7.9 imp=PIERNAS

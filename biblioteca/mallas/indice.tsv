@@ -1,18 +1,26 @@
 # forma	nombre	origen
 agujeros_barra	Doble agujero con barra	ldraw:85940
+ala38_d	Ala 3×8 (derecha)	ldraw:50304
+ala46_d	Ala 4×6 (derecha)	ldraw:48205
+ala46_i	Ala 4×6 (izquierda)	ldraw:48208
 aleta	Aleta de buceo	ldraw:10190
 aleta_45	Aleta de rueda 3×9 n.º 45	ldraw:blender
 altavoz	Rejilla de altavoz 4×4	ldraw:blender
 anillo_embrague	Anillo de embrague	ldraw:18947
+anillo_embrague8	Extensión de embrague	ldraw:35186
 antena	Antena, punta	ldraw:63965a
 arco13	Arco 1×3	ldraw:4490
 arco_concavo	Arco cóncavo 3×1×2	ldraw:18653
 arco_curvo12	Arco curvo 1×2×1⅔	ldraw:5907
+aro15	Aro 15×15 con 6 agujeros	ldraw:blender
 articulacion	Articulación lisa	ldraw:32126
 asiento	Asiento curvo 3×5	ldraw:blender
 baldosa 1 1	Baldosa 1×1	ldraw:3070b
+baldosa 1 1 CUADRO	Baldosa 1×1	ldraw:3070b
+baldosa 1 1 ROJO1	Baldosa 1×1	ldraw:3070b
 baldosa 2 1	Baldosa 1×2	ldraw:3069b
 baldosa 2 2	Baldosa 2×2	ldraw:3068b
+baldosa 2 2 RAYAS	Baldosa 2×2	ldraw:3068b
 baldosa 3 1	Baldosa 1×3	ldraw:63864
 baldosa 3 1 SOUND	Baldosa 1×3	ldraw:63864
 baldosa 3 2	Baldosa 2×3	ldraw:26603
@@ -24,78 +32,121 @@ baldosa 4 2 CHALECO	Baldosa 2×4	ldraw:87079
 baldosa 4 2 DIAL2	Baldosa 2×4	ldraw:87079
 baldosa 4 2 PHONES	Baldosa 2×4	ldraw:87079
 baldosa 4 2 ROTULO	Baldosa 2×4	ldraw:87079
+baldosa 4 4	Baldosa 4×4	ldraw:1751
 baldosa 6 1	Baldosa 1×6	ldraw:6636
 baldosa 6 1 DOT	Baldosa 1×6	ldraw:6636
 baldosa 6 1 NINTENDO	Baldosa 1×6	ldraw:6636
 baldosa 6 2	Baldosa 2×6	ldraw:69729
 baldosa 6 2 CARTUCHO	Baldosa 2×6	ldraw:69729
 baldosa 6 2 DIAL1	Baldosa 2×6	ldraw:69729
+baldosa 6 2 HAILMARY	Baldosa 2×6	ldraw:69729
 baldosa 6 6	Baldosa 6×6	ldraw:10202
 baldosa 8 1	Baldosa 1×8	ldraw:4162
 baldosa 8 1 CONTRAST	Baldosa 1×8	ldraw:4162
 baldosa 8 1 OFFON	Baldosa 1×8	ldraw:4162
 baldosa 8 1 VOL	Baldosa 1×8	ldraw:4162
 baldosa 8 6 TAPA	Baldosa 6×8	ldraw:6320
+baldosa11_media	Baldosa 1×1 semicircular	ldraw:24246
 baldosa12_corte_d	Baldosa 1×2 en ángulo (derecha)	ldraw:5092
 baldosa12_corte_i	Baldosa 1×2 en ángulo (izquierda)	ldraw:5091
 baldosa22_corte_d	Baldosa 2×2 en ángulo (derecha)	ldraw:7829
 baldosa22_corte_i	Baldosa 2×2 en ángulo (izquierda)	ldraw:7828
+baldosa_2agujeros	Baldosa 1×2 con 2 agujeros verticales	ldraw:32530
 baldosa_2studs22	Baldosa 2×2 con 2 studs	ldraw:33909
+baldosa_agujero3	Baldosa 1×3	ldraw:63864
 baldosa_clip	Baldosa 1×1 con clip	ldraw:15712
+baldosa_clip_v	Baldosa 1×1 con clip	ldraw:2555
 baldosa_clips	Baldosa 2×3 con 2 clips	ldraw:65886
 baldosa_cuarto	Baldosa cuarto de círculo 1×1	ldraw:25269
 baldosa_esquina	Baldosa esquina 2×2	ldraw:14719
+baldosa_inv22	Baldosa invertida 2×2	ldraw:11203
 baldosa_macarron	Baldosa curva 2×2	ldraw:27925
 baldosa_macarron OFF	Baldosa curva 2×2	ldraw:27925
 baldosa_macarron ON	Baldosa curva 2×2	ldraw:27925
+baldosa_media12	Baldosa 1×2 semicircular	ldraw:1748
 baldosa_pin22	Baldosa 2×2 con pin	ldraw:2460
 baldosa_redonda11	Baldosa redonda 1×1	ldraw:98138
 baldosa_redonda11 OJO	Baldosa redonda 1×1	ldraw:98138
 baldosa_redonda22	Baldosa redonda 2×2 con agujero	ldraw:15535
+baldosa_redonda22_lisa ARO	Baldosa redonda 2×2	ldraw:14769
 baldosa_redonda22_lisa MONEDA	Baldosa redonda 2×2	ldraw:14769
 barra 3	Barra 3L	ldraw:87994
+barra 4	Barra 4L	ldraw:30374
 barra_tope 2	Barra 2L con tope	ldraw:78258
 base_barco	Base convexa 2×2	ldraw:2654b
+biela_pin3	Viga fina 3 con saliente y pin	ldraw:33299b
+bisagra_alta	Bisagra 1×4, tapa	ldraw:3830
+bisagra_base	Bisagra 1×4, base	ldraw:3831
 bisagra_hembra	Bisagra con eje	ldraw:30553
 bisagra_macho	Bisagra con pin	ldraw:41532
+bisagra_placa14	Bisagra de placa 1×4	ldraw:73983
+bisagra_placa4_h	Bisagra de placa 2×4, hembra	ldraw:3639
+bisagra_placa4_m	Bisagra de placa 2×4, macho	ldraw:3640
+bloque_9agujeros	Bloque 3×3 con 9 agujeros	ldraw:39793
+bloque_ejes22	Bloque 2×2 con pins	ldraw:98585
+bloque_ejes24	Bloque 2×4 con agujeros en cruz	ldraw:18975
 bloque_horquilla	Bloque 2×2 en horquilla	ldraw:72008
 bloque_lateral	Bloque 2×2 con studs laterales	ldraw:99206
+bola_trenzada	Bola facetada	ldraw:6900
 bombilla	Bombilla	ldraw:58176
 boton	Botón redondo	ldraw:blender
+brazo_fino	Brazo mecánico fino	ldraw:30377
+brazo_grueso	Brazo mecánico grueso	ldraw:76116
 casquillo	Casquillo	ldraw:3713
+cilindro33	Placa redonda 4×4 con agujero	ldraw:60474
+columna22	Columna 2×2×13 con 5 agujeros	ldraw:91176
 conector_2ejes	Conector con 2 ejes a 90°	ldraw:10197
 conector_31_2pins	Conector 3×1 con 2 pins	ldraw:15461
+conector_3vias	Conector de 3 vías	ldraw:7329
 conector_4vias	Conector de 4 vías a 60°	ldraw:6611
 conector_angular1	Conector angular n.º 1	ldraw:32013
 conector_angular2	Conector angular n.º 2 (180°)	ldraw:32034
 conector_angular3	Conector angular n.º 3 (157,5°)	ldraw:32016
+conector_angular6	Conector angular n.º 6 (90°)	ldraw:32014
 conector_angular7	Conector angular n.º 7 (168,75°)	ldraw:4450
 conector_doble	Conector doble de ejes	ldraw:45590
 conector_eje 2	Conector de ejes 2L	ldraw:59443
 conector_eje 3	Conector de ejes 3L	ldraw:18948
+conector_eje3_liso	Conector de eje 3L liso	ldraw:26287
+conector_eje_aro	Conector de eje con aro	ldraw:42135
 conector_pin	Conector redondo de pin	ldraw:18654
+conector_pin 2	Conector redondo de pin 2L	ldraw:75535
+conector_rotula	Conector de eje con bola	ldraw:52731
 cono	Cono 1×1	ldraw:59900
+cono_15	Cono 1,5×1	ldraw:33492
+corona	Corona de 5 puntas	ldraw:39262
+cremallera13	Cremallera 1×13	ldraw:64781
 cremallera7	Cremallera 1×7	ldraw:87761
 cristal66	Cristal 1×6×6	ldraw:42509
 cruce12	Cruce 1×2 (eje/pin)	ldraw:6536
 cruce13	Cruce 1×3 (eje/pin/pin)	ldraw:42003
+cruce13_2pins	Cruce 1×3 con 2 pins	ldraw:2393
 cruce13_4pins	Cruce 1×3 con 4 pins	ldraw:65489
 cruce13_ejes	Cruce 1×3 (eje/pin/eje)	ldraw:32184
 cruce22	Cruce 2×2 (eje/2 pins)	ldraw:32291
+cruce32	Cruce 3×2	ldraw:63869
 cubierta14	Neumático 43×14	ldraw:30699
 cubierta22	Neumático 43×22	ldraw:44309
 cubo_3ejes	Cubo con 3 ejes	ldraw:57585
+cuerpo_robot	Cilindro 2×2×2	ldraw:30361d
+cuerpo_robot FRANJAS	Cilindro 2×2×2	ldraw:30361d
 cuna15_d	Cuña 1×5 (derecha)	ldraw:3389
 cuna15_i	Cuña 1×5 (izquierda)	ldraw:3388
+cuna25_d	Cuña 2×5 (derecha)	ldraw:3505
+cuna25_i	Cuña 2×5 (izquierda)	ldraw:3504
+cupula11	Cúpula 1×1	ldraw:20952
 cupula22	Cuarto de cúpula 2×2	ldraw:5852
 curva21_d	Rampa curva 2×1 cortada (derecha)	ldraw:29119
 curva21_i	Rampa curva 2×1 cortada (izquierda)	ldraw:29120
+curva31	Rampa curva 3×1	ldraw:50950
 curva_corte 1	Curva 2×1	ldraw:11477
 curva_corte 2	Curva 2×2	ldraw:15068
 curva_corte3	Rampa curva 3×2	ldraw:24309
+curva_corte4	Rampa curva 4×2	ldraw:93606
 curva_doble11	Media caña 1×1	ldraw:49307
 curva_inv 1	Curva invertida 2×1	ldraw:24201
 curva_inv 2	Curva invertida 2×2	ldraw:32803
+curva_inv6	Rampa curva invertida 6×1	ldraw:42023
 curva_inv_alta	Curva invertida alta 2×2	ldraw:1750
 curva_muesca_d	Rampa curva 2×2 con muesca (derecha)	ldraw:5093
 curva_muesca_i	Rampa curva 2×2 con muesca (izquierda)	ldraw:5095
@@ -107,6 +158,9 @@ curva_plataforma_esquina	Curva baja con plataforma, esquina 2×2	ldraw:5846
 diferencial	Diferencial	ldraw:62821
 disco	Disco 3×3	ldraw:2723
 disco15	Disco 1,5×1,5 con stud	ldraw:blender
+eje 10	Eje 10L	ldraw:3737
+eje 11	Eje 11L	ldraw:23948
+eje 12	Eje 12L	ldraw:3708
 eje 2	Eje 2L	ldraw:32062
 eje 3	Eje 3L	ldraw:4519
 eje 4	Eje 4L	ldraw:3705
@@ -115,15 +169,19 @@ eje 6	Eje 6L	ldraw:3706
 eje 7	Eje 7L	ldraw:44294
 eje 9	Eje 9L	ldraw:60485
 eje3_agujero	Eje 3L con agujero perpendicular	ldraw:5713
+eje3_agujero_medio	Eje 3L con agujero en medio	ldraw:27940
 eje3_pin	Eje 2L con pin	ldraw:18651
 eje_agujero	Eje con agujero perpendicular	ldraw:22961
 eje_bola	Eje con bola	ldraw:2736
+eje_cardan	Eje 3L con cardán	ldraw:52730
 eje_centro 4	Eje 4L con tope central	ldraw:99008
 eje_flexible	Eje flexible 11L	ldraw:32199
+eje_largo_32005	Biela 6L con extremos de bola	ldraw:32005
 eje_pin3	Eje con pin 2L	ldraw:11214
 eje_tope 3	Eje 3L con tope	ldraw:24316
 eje_tope 4	Eje 4L con tope	ldraw:87083
 eje_tope 5	Eje 5L con tope	ldraw:15462
+eje_tope 5_5	Eje 5,5L con tope	ldraw:59426
 eje_tope 8	Eje 8L con tope	ldraw:55013
 eje_tope_35	Eje 3,5L con tope	ldraw:8168
 eje_tope_45	Eje 4,5L con tope	ldraw:blender
@@ -131,10 +189,13 @@ engranaje 12	Engranaje 12 dientes	ldraw:32270
 engranaje 16	Engranaje 16 dientes	ldraw:18946
 engranaje 20	Engranaje 20 dientes	ldraw:18575
 engranaje 8	Engranaje 8 dientes	ldraw:10928
+engranaje36	Engranaje 36	ldraw:32498
 engranaje_conico	Engranaje cónico 12 dientes	ldraw:6589
+engranaje_conico20	Engranaje cónico 20	ldraw:32198b
 esc_abajo 1 1 1	Escuadra 1×1 – 1×1 hacia abajo	ldraw:36841
 esc_abajo 1 1 2	Escuadra 1×1 – 2×1 hacia abajo	ldraw:79389
 esc_abajo 2 2 2	Escuadra 1×2 – 2×2 hacia abajo	ldraw:44728
+esc_abajo 2 4 1	Escuadra 1×2 – 1×4 hacia abajo	ldraw:2436b
 esc_abajo 2 4 2	Escuadra 1×2 – 2×4 hacia abajo	ldraw:93274
 esc_arriba 1 1 1	Escuadra 1×1 – 1×1 hacia arriba	ldraw:36840
 esc_arriba 1 1 2	Escuadra 1×1 – 2×1 hacia arriba	ldraw:73825
@@ -142,44 +203,69 @@ esc_arriba 2 2 1	Escuadra 1×2 – 1×2 hacia arriba	ldraw:99780
 esc_arriba 2 2 2	Escuadra 1×2 – 2×2 hacia arriba	ldraw:99207
 esc_arriba 2 4 2	Escuadra 1×2 – 2×4 hacia arriba	ldraw:7452
 esc_centrada	Escuadra 1×2 – 2×2 centrada	ldraw:41682
+esc_doble5	Escuadra en escalón 5×2	ldraw:11215
 esc_panel	Escuadra 2×1 – 2×1 centrada	ldraw:4585
 esquina_curva22	Ladrillo esquina curva 2×2	ldraw:5924
 faro	Ladrillo 1×1 faro	ldraw:4070
+garra_clip	Garra segmentada con clip	ldraw:blender
 goma	Goma elástica	ldraw:85543
+goma 3	Goma elástica	ldraw:blender
+guardabarros	Guardabarros 4×2	ldraw:98282
 horquilla33	Horquilla 3×3 con 5 agujeros	ldraw:blender
 ladrillo 1 1	Ladrillo 1×1	ldraw:3005
 ladrillo 1 1 A	Ladrillo 1×1	ldraw:3005
 ladrillo 1 1 BATTERY	Ladrillo 1×1	ldraw:3005
 ladrillo 10 1	Ladrillo 1×10	ldraw:6111
 ladrillo 12 1	Ladrillo 1×12	ldraw:6112
+ladrillo 16 1	Ladrillo 1×16	ldraw:2465
 ladrillo 2 1	Ladrillo 1×2	ldraw:3004
 ladrillo 2 2	Ladrillo 2×2	ldraw:3003
 ladrillo 3 1	Ladrillo 1×3	ldraw:3622
+ladrillo 3 2	Ladrillo 2×3	ldraw:3002
 ladrillo 4 1	Ladrillo 1×4	ldraw:3010
 ladrillo 4 2	Ladrillo 2×4	ldraw:3001
 ladrillo 6 1	Ladrillo 1×6	ldraw:3009
+ladrillo 6 2	Ladrillo 2×6	ldraw:2456
 ladrillo 8 1	Ladrillo 1×8	ldraw:3008
+ladrillo_2agujeros	Ladrillo Technic 4×6 abierto	ldraw:32532b
+ladrillo_4lados	Ladrillo 1×1 con studs en los 4 lados	ldraw:4733
 ladrillo_abierto	Ladrillo bajo 1×1 stud abierto	ldraw:86996
 ladrillo_alto 120	Ladrillo alto 1×2	ldraw:46212a
 ladrillo_alto 72	Ladrillo alto 1×2	ldraw:22886
+ladrillo_alto_4	Ladrillo 1×4×3	ldraw:49311
 ladrillo_asa	Ladrillo 1×1 con asa	ldraw:2921
+ladrillo_clip	Ladrillo 1×2 con clip	ldraw:30237
 ladrillo_columna	Ladrillo 1×1×5	ldraw:2453b
 ladrillo_curvo12	Ladrillo curvo 1×2	ldraw:37352
 ladrillo_eje	Ladrillo 1×1 con eje	ldraw:73230
+ladrillo_eje12	Ladrillo Technic 1×2 con agujero en cruz	ldraw:32064c
 ladrillo_esquina	Ladrillo esquina 2×2	ldraw:2357
+ladrillo_horquilla	Ladrillo bajo 1×2 con horquilla de ejes	ldraw:blender
+ladrillo_lat_pinza	Ladrillo bajo 1×2 con studs y pinza	ldraw:4595
 ladrillo_lateral 1	Ladrillo 1×1 con studs laterales	ldraw:87087
 ladrillo_lateral 2	Ladrillo 1×2 con studs laterales	ldraw:11211
 ladrillo_lateral 4	Ladrillo 1×4 con studs laterales	ldraw:30414
 ladrillo_lateral12_4	Ladrillo 1×2×1⅔ con 4 studs laterales	ldraw:22885
+ladrillo_lateral12_8	Ladrillo 1×2×1⅔ con 8 studs laterales	ldraw:80796
 ladrillo_lateral_alto	Ladrillo 1×1×1⅔ con 2 studs laterales	ldraw:32952
 ladrillo_macarron	Ladrillo curvo 2×2	ldraw:3063b
 ladrillo_medio_lateral	Ladrillo bajo 1×1 semirredondo con stud lateral	ldraw:3386
 ladrillo_ranura	Ladrillo 1×4 con ranura	ldraw:2653
 ladrillo_redondo11	Ladrillo redondo 1×1	ldraw:3062b
+ladrillo_redondo12	Ladrillo redondeado 1×2 con 2 barras	ldraw:blender
 ladrillo_redondo22	Ladrillo redondo 2×2 estriado	ldraw:92947
+ladrillo_redondo22_pin	Ladrillo redondo 2×2 con agujeros	ldraw:17485
+ladrillo_redondo33	Ladrillo redondo 3×3×2	ldraw:73111
+ladrillo_redondo33 MARCAS	Ladrillo redondo 3×3×2	ldraw:73111
+ladrillo_redondo44	Ladrillo redondo 4×4 con agujeros	ldraw:6222
 ladrillo_sonido	Ladrillo de sonido 4×4	ldraw:blender
+ladrillo_technic 10	Ladrillo Technic 1×10	ldraw:2730
+ladrillo_technic 16	Ladrillo Technic 1×16	ldraw:3703
 ladrillo_technic 2	Ladrillo Technic 1×2	ldraw:3700
+ladrillo_technic 3	Ladrillo Technic 1×3	ldraw:5565
 ladrillo_technic 4	Ladrillo Technic 1×4	ldraw:3701
+ladrillo_technic 6	Ladrillo Technic 1×6	ldraw:3894
+ladrillo_technic 8	Ladrillo Technic 1×8	ldraw:3702
 ladrillo_technic11	Ladrillo Technic 1×1	ldraw:6541
 ladrillo_technic12_2	Ladrillo Technic 1×2 con 2 agujeros	ldraw:32000
 ladrillo_technic_placa	Ladrillo Technic 1×2 con placa	ldraw:73109
@@ -188,12 +274,26 @@ leva_disco	Disco excéntrico	ldraw:blender
 leva_naranja	Leva de cambio	ldraw:35188
 leva_oval	Leva oval	ldraw:6575b
 lingote	Lingote 1×2	ldraw:99563
+llanta11	Llanta 11×8	ldraw:42610
 llanta14	Llanta 30×14	ldraw:56904
 llanta20	Llanta 30×20	ldraw:56145
+llave_inglesa	Llave y destornillador	ldraw:4006
+marco193	Marco 19×3 con 3 huecos	ldraw:67491
 marco_ventana66	Marco de ventana 1×6×6	ldraw:42205
 media_baldosa	Media baldosa redonda 1×2	ldraw:1745
 medio_casquillo	Medio casquillo	ldraw:32123b
+medio_ladrillo12	Medio cilindro 1×2	ldraw:68013
+mf_cabeza	Cabeza de minifigura	ldraw:3626c
+mf_cabeza GRACE	Cabeza de minifigura	ldraw:3626c
+mf_casco	Casco espacial	ldraw:50665
+mf_mochila	Mochila	ldraw:2524
+mf_pelo	Pelo corto revuelto	ldraw:40233
+mf_piernas	Piernas de minifigura	ldraw:3815c01
+mf_torso	Torso de minifigura	ldraw:76382
+mf_visor	Visor de casco	ldraw:89159
 neumatico	Neumático liso	ldraw:3139b
+neumatico 1	Neumático liso	ldraw:3139b
+neumatico11	Neumático 14×6	ldraw:50951
 panel 2 48	Panel 1×2 alto	ldraw:87552
 panel 2 72	Panel 1×2 alto	ldraw:87544
 panel 4 48	Panel 1×4 alto	ldraw:14718
@@ -218,13 +318,16 @@ patin	Patín	ldraw:11253
 pin2	Pin Technic 2L	ldraw:2780
 pin3	Pin Technic 3L	ldraw:6558
 pin3_tope	Pin 3L con casquillo	ldraw:65304
+pin3_tope_liso	Pin 3L con tope	ldraw:77765
 pin_34	Pin ¾	ldraw:32002
 pin_agujero	Pin con agujero perpendicular	ldraw:65487
 pin_bola	Pin con bola	ldraw:6628
+pin_bola_barra	Pin con bola y barra 1L	ldraw:80477
 pin_doble_agujero	Pin largo con agujero	ldraw:44874
 pin_eje	Eje-pin	ldraw:3749
 pin_liso	Pin sin fricción	ldraw:3673
 pin_medio	Medio pin	ldraw:4274
+pin_medio_barra	Medio pin con barra 2L	ldraw:61184
 pin_medio_friccion	Medio pin con fricción	ldraw:89678
 pin_medio_tubo	Medio pin con stud hueco	ldraw:65826
 piston	Pistón 2L	ldraw:blender
@@ -235,12 +338,15 @@ placa 10 4	Placa 4×10	ldraw:3030
 placa 12 1	Placa 1×12	ldraw:60479
 placa 12 2	Placa 2×12	ldraw:2445
 placa 12 4	Placa 4×12	ldraw:3029
+placa 12 6	Placa 6×12	ldraw:3028
 placa 14 2	Placa 2×14	ldraw:91988
+placa 16 2	Placa 2×16	ldraw:4282
 placa 16 8	Placa 8×16	ldraw:92438
 placa 2 1	Placa 1×2	ldraw:3023b
 placa 2 2	Placa 2×2	ldraw:3022
 placa 3 1	Placa 1×3	ldraw:3623
 placa 3 2	Placa 2×3	ldraw:3021
+placa 3 3	Placa 3×3	ldraw:11212
 placa 4 1	Placa 1×4	ldraw:3710
 placa 4 2	Placa 2×4	ldraw:3020
 placa 4 4	Placa 4×4	ldraw:3031
@@ -253,6 +359,7 @@ placa 8 1	Placa 1×8	ldraw:3460
 placa 8 2	Placa 2×8	ldraw:3034
 placa 8 4	Placa 4×8	ldraw:3035
 placa 8 6	Placa 6×8	ldraw:3036
+placa 8 8	Placa 8×8	ldraw:41539
 placa11_barra	Placa 1×1 con barra vertical	ldraw:3661
 placa11_clip_lado	Placa 1×1 con clip horizontal	ldraw:61252
 placa12_clip_lado	Placa 1×2 con clip horizontal	ldraw:11476
@@ -261,67 +368,106 @@ placa_2studs 3	Placa 1×3 con 2 studs	ldraw:34103
 placa_2studs 4	Placa 1×4 con 2 studs	ldraw:92593
 placa_agujeros 4	Placa 2×4 con agujeros	ldraw:3709b
 placa_agujeros 6	Placa 2×6 con agujeros	ldraw:32001
+placa_agujeros 8	Placa 2×8 con agujeros	ldraw:3738
+placa_aro33	Placa redonda 1×1 con aro 3×3	ldraw:7610
 placa_asa	Placa 1×2 con asa	ldraw:48336
 placa_asa_redonda	Placa 1×1 con asa redonda	ldraw:26047
+placa_asas12	Placa 1×2 con asas	ldraw:3839b
 placa_barra	Placa 1×4 con barra	ldraw:30043
 placa_bisagra2	Placa 1×2 con bisagra de 2 dedos	ldraw:44302b
 placa_bisagra34	Placa 3×4 con bisagra doble	ldraw:44570
+placa_bisagra_abajo	Placa 1×2 con bisagra lateral	ldraw:44567b
+placa_bola22	Placa 2×2 con bola	ldraw:15456
+placa_bola4	Placa 1×4 con bola	ldraw:3184
 placa_borde44	Placa 4×4 con studs en un borde	ldraw:6179
 placa_borde46	Placa 4×6 con studs en 3 bordes	ldraw:6180
+placa_centro34	Placa 3×4 con 4 studs al centro	ldraw:88646
 placa_clip	Placa 1×2 con clip	ldraw:44861
 placa_clip_lado	Placa 1×2 con clip en el extremo	ldraw:63868
+placa_clip_punta	Placa 1×2 con clip en la punta	ldraw:78256
 placa_cruz	Placa 3×3 en cruz	ldraw:15397
 placa_cuna	Placa en cuña 2×2	ldraw:24307
 placa_curva33	Placa curva 3×3	ldraw:68568
+placa_enganche23	Placa 2×3 con enganche	ldraw:3176
 placa_escalera	Placa 1×2 con escalera	ldraw:4175
 placa_esq_redonda33	Placa esquina redonda 3×3	ldraw:30357
 placa_esquina 2	Placa esquina 2×2	ldraw:2420
 placa_esquina 3	Placa esquina 3×3	ldraw:77844
+placa_esquina44	Placa esquina 4×4	ldraw:2639
 placa_esquina_redonda22	Placa esquina 2×2 redondeada	ldraw:79491
+placa_giro_base	Base giratoria 2×2	ldraw:3680
 placa_hueco23	Placa 2×3 con hueco 1×1	ldraw:73831
 placa_lateral26	Placa 2×6×⅔ con 4 studs laterales	ldraw:87609
 placa_marco44	Placa 4×4 marco	ldraw:64799
 placa_medialuna	Placa semicircular 4×8	ldraw:22888
 placa_pin_abajo	Placa 1×2 con agujero abajo	ldraw:18677
 placa_pin_arriba	Placa 1×2 con agujero arriba	ldraw:11458
+placa_pin_bajo22	Placa 2×2 con agujero de pin debajo	ldraw:10247
 placa_pin_rueda	Placa 1×2 con pin de rueda	ldraw:21445
+placa_pin_rueda_d	Escuadra en escalón 3×2	ldraw:18671
+placa_pinza_luz	Placa 1×1 con aro lateral	ldraw:4081b
 placa_punta26	Placa 2×6 con 2 esquinas redondas	ldraw:18980
+placa_rayada22	Ladrillo bajo 2×2 estriado	ldraw:blender
+placa_recorte88	Placa 8×8 con recortes	ldraw:2628
 placa_redonda1 3	Placa redondeada 1×3	ldraw:77850
 placa_redonda1 4	Placa redondeada 1×4	ldraw:77845
 placa_redonda12	Placa redondeada 1×2	ldraw:35480
 placa_redonda22	Placa redonda 2×2 con eje	ldraw:4032b
 placa_redonda_ala	Placa redonda 1×1 con ala	ldraw:blender
+placa_redonda_rueda	Placa redonda 2×2 con rueda	ldraw:blender
 placa_riel 2	Placa 1×2 con riel	ldraw:32028
 placa_riel 8	Placa 1×8 con riel	ldraw:4510
+plato22	Plato invertido 2×2	ldraw:4740
+plato22 ROCA	Plato invertido 2×2	ldraw:4740
+plato_giratorio_i	Plato giratorio 60 dientes, abajo	ldraw:18939
+plato_giratorio_s	Plato giratorio 60 dientes, arriba	ldraw:18938
+polea24	Polea 24 mm	ldraw:4185b
 porta_clip	Portabarra con clip	ldraw:11090
+rampa10_6	Rampa 10° 6×1	ldraw:4569
 rampa18	Rampa 18° 2×1	ldraw:5404
 rampa18 SELECT	Rampa 18° 2×1	ldraw:5404
 rampa18 START	Rampa 18° 2×1	ldraw:5404
 rampa30	Rampa 30° 1×2	ldraw:85984
 rampa30_1	Rampa 30° 1×1	ldraw:54200
+rampa33_3	Rampa 33° 3×2	ldraw:3298
+rampa33_inv3	Rampa invertida 33° 3×2	ldraw:3747a
 rampa45	Rampa 45° 2×1	ldraw:3040b
+rampa45_2	Rampa 45° 2×2	ldraw:3039
 rampa45_8	Rampa 45° 2×8	ldraw:4445
+rampa45_inv6	Rampa 45° 6×1 invertida	ldraw:22889
+rampa65_2	Rampa 65° 2×2×2	ldraw:3678b
 rampa75	Rampa 75° 2×2×3	ldraw:3684c
 rampa_corte	Rampa 45° 2×1 recortada	ldraw:28192
 rampa_doble	Rampa doble 2×2	ldraw:1762
+rampa_doble_inv64	Rampa doble invertida 6×4	ldraw:30183
 rampa_inv33	Rampa invertida 33° 3×1	ldraw:4287c
 rampa_inv45 2	Rampa invertida 45° 2×2	ldraw:3660b
 rampa_inv_corte	Rampa invertida 2×1 recortada	ldraw:2310
+rampa_rejilla	Rampa 1×2 con rejilla	ldraw:61409
 redonda11	Placa redonda 1×1	ldraw:6141
 redonda11_abierta	Placa redonda 1×1 abierta	ldraw:85861
 redonda_barra	Baldosa redonda 1×1 con barra	ldraw:20482
+redonda_barra_inc	Placa redonda 1×1 con barra inclinada	ldraw:65578
 redonda_barra_lado	Placa redonda 1×1 con barra	ldraw:32828
 rejilla	Baldosa 1×2 rejilla	ldraw:2412b
 rotula	Rótula con eje	ldraw:32474
+rueda6_placa	Placa dentada 2×2	ldraw:35442
+rueda_bola	Rueda esférica 18 mm	ldraw:55889
+rueda_nudos	Rueda de nudos 4 dientes	ldraw:32072
 saltador12	Saltador 1×2 (1 stud)	ldraw:15573
 saltador22	Saltador 2×2 (1 stud)	ldraw:87580
 saltador_redondo22	Baldosa redonda 2×2 con stud	ldraw:18674
+senal22	Señal cuadrada 2×2 con clip	ldraw:15210
 separador	Separador de piezas	ldraw:96874
 sinfin	Sinfín largo	ldraw:73763
+soporte_4barras	Soporte redondo 1×1 con 4 barras	ldraw:blender
 tubo_antena	Antena, tramo	ldraw:37762
+tubo_eje 5	Tubo de eje 5L	ldraw:blender
 tuerca	Ladrillo 2×2 tuerca de sinfín	ldraw:73764
 varita	Varita	ldraw:36752a
+ventana_mapa	Panel en cuña 3×5 con 2 clips	ldraw:blender
 viga 11	Viga 11	ldraw:32525
+viga 13	Viga 13	ldraw:41239
 viga 15	Viga 15	ldraw:32278
 viga 3	Viga 3	ldraw:32523
 viga 5	Viga 5	ldraw:32316
@@ -336,8 +482,12 @@ viga_cuarto23	Viga curva 2×3	ldraw:71708
 viga_cuarto25	Viga curva 2×5	ldraw:80286
 viga_eje90	Viga 2 con eje perpendicular	ldraw:7244
 viga_eje_pin	Viga 1×2 eje y pin	ldraw:60483
+viga_fina_3	Viga fina 3	ldraw:6632
 viga_fina_4	Viga fina 1×4	ldraw:32449
+viga_fina_5	Viga fina 5 con ejes en las puntas	ldraw:11478
 viga_fina_7	Viga fina 7	ldraw:32065
 viga_fina_9	Viga fina 9 con 3 agujeros	ldraw:4586
 viga_fina_ejes 2	Viga fina 1×2 de ejes	ldraw:41677
+viga_triangulo	Viga triangular 5×3	ldraw:99773
 volante	Volante	ldraw:16091
+volante2	Volante de coche	ldraw:30663
