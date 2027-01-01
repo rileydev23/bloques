@@ -1,6 +1,6 @@
 # Cómo contribuir
 
-*[English below](#contributing-in-english)*
+*[English version](CONTRIBUTING.en.md)*
 
 Gracias por echar una mano. Sirve casi todo: un set nuevo, una pieza que no encaja bien, un idioma, un fallo o una función.
 
@@ -46,18 +46,3 @@ Cómo compilar está en el [README](README.md#compilar-y-probar). Antes de abrir
 ## Licencia
 
 Al enviar un cambio aceptas que tu código se publique con la licencia [MIT](LICENSE) del proyecto. Las mallas derivadas de LDraw siguen con CC BY 4.0.
-
----
-
-# Contributing in English
-
-Thanks for helping! New sets, piece fixes, translations, bug fixes and features are all welcome, and issues and pull requests in English are fine.
-
-1. For anything big, open an [issue](https://github.com/rileydev23/bloques/issues) first. Small fixes can go straight to a pull request.
-2. Fork the repository, create a branch, and open the pull request against `main`. `main` is protected: changes need a pull request with one approving review.
-3. Run `./build.sh` (Windows, MSYS2 UCRT64); it must finish with `0 fallas` and `0 fallos`. Build steps are in the [README](README.md#compilar-y-probar).
-4. Say what changed, why, and how you tested it. Add a screenshot for visual changes, without manual pages.
-
-On-screen text is written in Spanish inside `tr("…")`, with its translations in `data/idiomas.tsv`.
-
-**Never upload LEGO manuals**, whole or in part, or any asset whose licence doesn't allow redistribution. New LDraw pieces must be credited in `biblioteca/AUTORES-LDRAW.md` (see `tools/autores.py`). By contributing you agree to release your code under the [MIT licence](LICENSE).

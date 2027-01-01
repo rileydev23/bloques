@@ -103,7 +103,7 @@ Español, inglés, portugués, francés, alemán e italiano. Por defecto, el del
 
 ## Contribuir
 
-¿Quieres añadir un set, un idioma o una función? Lee [CONTRIBUTING.md](CONTRIBUTING.md) y abre un pull request.
+¿Quieres añadir un set, un idioma o una función? Lee [CONTRIBUTING.md](CONTRIBUTING.md) ([in English](CONTRIBUTING.en.md)) y abre un pull request.
 
 ## Licencias y créditos
 
