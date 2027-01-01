@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bloques</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icono.png">
 <style>
 html, body { margin: 0; height: 100%; overflow: hidden; background: #f1f2f5; font: 600 18px system-ui, sans-serif; color: #1f2129; }
 canvas { display: block; width: 100%; height: 100%; outline: none; }
@@ -40,7 +42,7 @@ var Module = {
   salida: [], print(t) { console.log(t); Module.salida.push(t); }, onExit(n) { Module.fin = n; },
   canvas: $('canvas'),
   arguments: [...new URLSearchParams(location.search)].filter(([k]) => ['set', 'idioma', 'guion'].includes(k)).flatMap(([k, v]) => ['--' + k, v]),  // ?set=40799
-  onRuntimeInitialized() { Module.listo = true; $('carga').hidden = true; },
+  onRuntimeInitialized() { Module.listo = true; $('carga').hidden = true; Manuales.prepara(); },
   onAbort() { fallo(txt[1]); },
   preRun: [() => {
     addRunDependency('paquete'); paquete.then(a => { for (const [ruta, d] of a) { FS.mkdirTree(ruta.slice(0, ruta.lastIndexOf('/'))); FS.writeFile(ruta, d, { canOwn: true }); } removeRunDependency('paquete'); }, e => { console.error(e); fallo(txt[4]); });

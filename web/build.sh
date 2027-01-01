@@ -16,7 +16,7 @@ em++ -O3 -fwasm-exceptions -sUSE_SDL=2 $O \
   -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 -sALLOW_MEMORY_GROWTH -sINITIAL_MEMORY=128MB -sSTACK_SIZE=2MB -sEXIT_RUNTIME=1 -sFORCE_FILESYSTEM=1 -lidbfs.js \
   -sEXPORTED_RUNTIME_METHODS=FS,ccall,HEAPU8 -sEXPORTED_FUNCTIONS=_main,_malloc,_free \
   --shell-file web/pagina.html -o "$B/index.html"
-cp -r web/manuales.js web/creditos.html web/pdfjs "$B/"; mkdir -p "$B/licencias"; lic() { [ ! -f "$1" ] || cp "$1" "$B/licencias/$2"; }
+cp -r web/manuales.js web/creditos.html web/favicon.ico web/icono.png web/pdfjs "$B/"; mkdir -p "$B/licencias"; lic() { [ ! -f "$1" ] || cp "$1" "$B/licencias/$2"; }
 lic LICENSE LICENSE.txt; lic biblioteca/AUTORES-LDRAW.md AUTORES-LDRAW.txt; lic biblioteca/LICENCIA-CC-BY-4.0.txt LICENCIA-CC-BY-4.0.txt; lic data/Baloo2-OFL.txt Baloo2-OFL.txt; lic data/Ionicons-MIT.txt Ionicons-MIT.txt; lic data/sonidos/CREDITOS.txt SONIDOS.txt
  rm -f "$B/index.data"
 "${EMSDK_PYTHON:-python3}" -I web/empaqueta.py . "$B/bloques.paq"

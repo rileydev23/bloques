@@ -458,7 +458,7 @@ static App app;
 #ifdef __EMSCRIPTEN__
 void bl_llego() { app.sucio = true; }
 extern "C" EMSCRIPTEN_KEEPALIVE void bl_recibir(const char* ruta) { app.recibir(ruta); }
-extern "C" EMSCRIPTEN_KEEPALIVE void bl_aviso(int k) { const char* t[] = {tr("Leyendo el PDF"), tr("No se puede leer el PDF"), tr("No hay sitio en el navegador para guardar el PDF")}; app.di(t[k]); }
+extern "C" EMSCRIPTEN_KEEPALIVE void bl_aviso(int k) { const char* t[] = {tr("Leyendo el PDF"), tr("No se puede leer el PDF"), tr("No hay sitio en el navegador para guardar el PDF"), tr("No se pudo cargar el lector de PDF. Revisa la conexión y prueba otra vez")}; app.di(t[k]); }
 extern "C" EMSCRIPTEN_KEEPALIVE void bl_guardar() { app.guardarYa(); app.sucio = true; }  // al ocultar o cerrar la pestaña
 #endif
 int main(int n, char** a) { return app.correr(n, a); }
