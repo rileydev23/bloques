@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloques</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #f1f2f5; font: 600 18px system-ui, sans-serif; color: #1f2129; }
+canvas { display: block; width: 100%; height: 100%; outline: none; }
+#carga { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; background: #f1f2f5; padding: 24px; }
+#carga[hidden] { display: none; }
+progress { width: min(320px, 80vw); height: 12px; accent-color: #0d6bd1; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Bloques"></canvas>
+<div id="carga" role="status"><span id="texto"></span><progress id="barra"></progress></div>
+<script>
+const $ = id => document.getElementById(id);
+const TXT = {  // sólo lo que sale antes de que arranque el juego; lo demás está en data/idiomas.tsv
+  es: ['Preparando las piezas…', 'El juego se ha detenido. Recarga la página; tu partida está guardada.', 'Este navegador no tiene WebGL 2. Prueba con uno más reciente.', 'La tarjeta gráfica se reinició. Recarga la página; tu partida está guardada.', 'No se pudieron descargar las piezas. Revisa la conexión y recarga la página.'],
+  en: ['Getting the pieces ready…', 'The game has stopped. Reload the page; your progress is saved.', 'This browser has no WebGL 2. Try a newer one.', 'The graphics card was reset. Reload the page; your progress is saved.', "The pieces couldn't be downloaded. Check your connection and reload the page."],
+  pt: ['Preparando as peças…', 'O jogo parou. Recarregue a página; seu progresso está salvo.', 'Este navegador não tem WebGL 2. Tente um mais recente.', 'A placa de vídeo foi reiniciada. Recarregue a página; seu progresso está salvo.', 'Não foi possível baixar as peças. Verifique a conexão e recarregue a página.'],
+  fr: ['Préparation des pièces…', "Le jeu s'est arrêté. Rechargez la page ; votre partie est enregistrée.", "Ce navigateur n'a pas WebGL 2. Essayez-en un plus récent.", 'La carte graphique a redémarré. Rechargez la page ; votre partie est enregistrée.', 'Impossible de télécharger les pièces. Vérifiez la connexion et rechargez la page.'],
+  de: ['Teile werden vorbereitet…', 'Das Spiel wurde angehalten. Lade die Seite neu; dein Spielstand ist gespeichert.', 'Dieser Browser hat kein WebGL 2. Versuch einen neueren.', 'Die Grafikkarte wurde zurückgesetzt. Lade die Seite neu; dein Spielstand ist gespeichert.', 'Die Teile konnten nicht geladen werden. Prüf die Verbindung und lade die Seite neu.'],
+  it: ['Preparazione dei pezzi…', 'Il gioco si è fermato. Ricarica la pagina; la partita è salvata.', 'Questo browser non ha WebGL 2. Provane uno più recente.', 'La scheda grafica è stata riavviata. Ricarica la pagina; la partita è salvata.', 'Impossibile scaricare i pezzi. Controlla la connessione e ricarica la pagina.'],
+};
+const lengua = [new URLSearchParams(location.search).get('idioma'), ...navigator.languages].map(l => (l || '').slice(0, 2)).find(l => TXT[l]) || 'en', txt = TXT[lengua];
+document.documentElement.lang = lengua; $('texto').textContent = txt[0];
+async function trae() {  // baja bloques.paq (ver web/empaqueta.py), lo descomprime y deja los archivos donde el juego los busca
+  const r = await fetch('bloques.paq'); if (!r.ok) throw Error(r.status); const total = +r.headers.get('content-length') || 0; let va = 0; $('barra').max = total || 1;
+  const cuenta = new TransformStream({ transform(b, c) { va += b.length; if (total) $('barra').value = va; c.enqueue(b); } });
+  const b = new Uint8Array(await new Response(r.body.pipeThrough(cuenta).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = b.indexOf(10); let o = n + 1;
+  return JSON.parse(new TextDecoder().decode(b.subarray(0, n))).map(([ruta, t]) => [ruta, b.subarray(o, o += t)]);
+}
+const paquete = trae(); paquete.catch(() => {});
+const fallo = t => { $('carga').hidden = false; $('texto').textContent = t; $('barra').hidden = true; };
+const guion = new URLSearchParams(location.search).get('guion');  // pruebas: ?guion=/g/arrastrar.txt corre ese guion y deja el resultado en la consola
+var Module = {
+  salida: [], print(t) { console.log(t); Module.salida.push(t); }, onExit(n) { Module.fin = n; },
+  canvas: $('canvas'),
+  arguments: [...new URLSearchParams(location.search)].filter(([k]) => ['set', 'idioma', 'guion'].includes(k)).flatMap(([k, v]) => ['--' + k, v]),  // ?set=40799
+  onRuntimeInitialized() { Module.listo = true; $('carga').hidden = true; },
+  onAbort() { fallo(txt[1]); },
+  preRun: [() => {
+    addRunDependency('paquete'); paquete.then(a => { for (const [ruta, d] of a) { FS.mkdirTree(ruta.slice(0, ruta.lastIndexOf('/'))); FS.writeFile(ruta, d, { canOwn: true }); } removeRunDependency('paquete'); }, e => { console.error(e); fallo(txt[4]); });
+    if (guion) { addRunDependency('guion'); fetch(guion.slice(1)).then(r => r.text()).then(t => { FS.mkdirTree(guion.replace(/\/[^/]*$/, '')); FS.writeFile(guion, t); removeRunDependency('guion'); }); }
+  }, () => {  // partidas y ajustes: viven en este navegador (IndexedDB)
+    FS.mkdirTree('/libsdl'); FS.mount(IDBFS, { autoPersist: true }, '/libsdl'); FS.mkdirTree('/manuales'); FS.mount(IDBFS, { autoPersist: true }, '/manuales');
+    addRunDependency('partidas'); FS.syncfs(true, e => { if (e) console.warn('partidas', e); removeRunDependency('partidas'); });
+  }],
+};
+if (!document.createElement('canvas').getContext('webgl2')) fallo(txt[2]);
+// SDL sólo mira la posición al mover, no al pulsar: antes de cada pulsación se le avisa de dónde está el puntero.
+$('canvas').addEventListener('pointerdown', e => $('canvas').dispatchEvent(new MouseEvent('mousemove', { clientX: e.clientX, clientY: e.clientY, bubbles: true })));
+$('canvas').addEventListener('contextmenu', e => e.preventDefault());
+$('canvas').addEventListener('webglcontextlost', e => { e.preventDefault(); fallo(txt[3]); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && Module._bl_guardar && Module.listo) Module._bl_guardar(); });
+</script>
+<script src="manuales.js"></script>
+{{{ SCRIPT }}}
+</body>
+</html>

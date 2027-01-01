@@ -8,9 +8,10 @@
 #include "stb_image.h"
 namespace bl {
 static unsigned sig(const std::string& s, size_t& i) { unsigned char c = s[i++]; if (c < 0x80) return c; int n = c >= 0xE0 ? (c >= 0xF0 ? 3 : 2) : 1; unsigned r = c & (0x3F >> n); while (n-- && i < s.size()) r = r << 6 | (s[i++] & 0x3F); return r; }
+static int hueco(unsigned c) { if (c == 0x2013 || c == 0x2014) c = 45; return c >= 32 && c < 256 ? c - 32 : 31; }  // la letra no trae el guion largo
 bool Ui::iniciar(const std::string& f, const std::string& fi) {
   std::ifstream in(f, std::ios::binary); ttf.assign(std::istreambuf_iterator<char>(in), {}); if (ttf.size() < 1000) return false;
-  prog = programa("layout(location=0) in vec4 p; layout(location=1) in vec4 c; layout(location=2) in vec4 l; layout(location=3) in vec2 m; uniform vec2 S; out vec2 u; out vec4 C; out vec4 K; out vec2 M; void main(){ u=p.zw; C=c; K=l; M=m; gl_Position=vec4(p.x/S.x*2-1,1-p.y/S.y*2,0,1); }",
+  prog = programa("layout(location=0) in vec4 p; layout(location=1) in vec4 c; layout(location=2) in vec4 l; layout(location=3) in vec2 m; uniform vec2 S; out vec2 u; out vec4 C; out vec4 K; out vec2 M; void main(){ u=p.zw; C=c; K=l; M=m; gl_Position=vec4(p.x/S.x*2.-1.,1.-p.y/S.y*2.,0,1); }",
                   "in vec2 u; in vec4 C; in vec4 K; in vec2 M; uniform sampler2D t; out vec4 o; void main(){ vec2 q=abs(K.xy)-K.zw+M.x; float d=length(max(q,0.))+min(max(q.x,q.y),0.)-M.x; float a=clamp(.5-d,0.,1.); if(M.y>2.5) { q=abs(K.xy)-K.zw+u.x+M.x; d=length(max(q,0.))+min(max(q.x,q.y),0.)-M.x; a=1.-smoothstep(-u.x,u.x,d); o=vec4(C.rgb,C.a*a*a); } else if(M.y<.5) o=vec4(C.rgb,C.a*a); else if(M.y<1.5) o=vec4(C.rgb,C.a*texture(t,u).r); else { o=texture(t,u)*C; o.a*=a; } }");
   glGenVertexArrays(1, &vao); glGenBuffers(1, &vbo); glBindVertexArray(vao); glBindBuffer(GL_ARRAY_BUFFER, vbo); int o = 0, z[4] = {4, 4, 4, 2}; for (int k = 0; k < 4; k++) { glEnableVertexAttribArray(k); glVertexAttribPointer(k, z[k], GL_FLOAT, 0, sizeof(V), (void*)(size_t)(o * 4)); o += z[k]; }
   glGenTextures(1, &atlas); int w, h, n; unsigned char* p = stbi_load(fi.c_str(), &w, &h, &n, 1); if (!p) return false;
@@ -40,8 +41,8 @@ void Ui::quad(GLuint t, Rect r, vec4 uv, vec4 c, float rad, float m) {
 }
 void Ui::rect(Rect r, vec4 c, float rad, float b, vec4 cb) { GLuint t = ls.empty() ? atlas : ls.back().t; if (b > 0) { quad(t, r, {}, cb, rad, 0); r = {r.x + b, r.y + b, r.w - 2 * b, r.h - 2 * b}; rad = fmaxf(0, rad - b); } quad(t, r, {}, c, rad, 0); }
 void Ui::imagen(GLuint t, Rect r, vec4 uv, vec4 c) { quad(t, r, uv, c, 2, 2); }
-float Ui::ancho(const std::string& s, int t) { float x = 0; for (size_t i = 0; i < s.size();) { unsigned c = sig(s, i); x += g[t][c >= 32 && c < 256 ? c - 32 : 31].av; } return x; }
-float Ui::texto(float x, float y, const std::string& s, vec4 c, int t, int al) { if (al) x -= ancho(s, t) * (al == 1 ? .5f : 1); x = roundf(x); y = roundf(y + asc[t]); for (size_t i = 0; i < s.size();) { unsigned k = sig(s, i); auto& q = g[t][k >= 32 && k < 256 ? k - 32 : 31]; if (k != 32) quad(atlas, {x + q.x0, y + q.y0, q.x1 - q.x0, q.y1 - q.y0}, {q.u0, q.v0, q.u1, q.v1}, c, 0, 1); x += q.av; } return x; }
+float Ui::ancho(const std::string& s, int t) { float x = 0; for (size_t i = 0; i < s.size();) { unsigned c = sig(s, i); x += g[t][hueco(c)].av; } return x; }
+float Ui::texto(float x, float y, const std::string& s, vec4 c, int t, int al) { if (al) x -= ancho(s, t) * (al == 1 ? .5f : 1); x = roundf(x); y = roundf(y + asc[t]); for (size_t i = 0; i < s.size();) { unsigned k = sig(s, i); auto& q = g[t][hueco(k)]; if (k != 32) quad(atlas, {x + q.x0, y + q.y0, q.x1 - q.x0, q.y1 - q.y0}, {q.u0, q.v0, q.u1, q.v1}, c, 0, 1); x += q.av; } return x; }
 bool Ui::zona(Rect r) { tapa(r); return clic && r.dentro(raton); }
 static vec4 tono(vec4 c, float k) { return k < 1 ? vec4(c.x * k, c.y * k, c.z * k, c.w) : vec4(c.x + (1 - c.x) * (k - 1), c.y + (1 - c.y) * (k - 1), c.z + (1 - c.z) * (k - 1), c.w); }
 void Ui::icono(int i, float cx, float cy, float t, vec4 c) { const float C = 96, P = 6, w = C * ICO_COL, h = C * ICO_FIL, x = i % ICO_COL * C + P, y = i / ICO_COL * C + P, k = C - 2 * P; quad(icos, {roundf(cx - t / 2), roundf(cy - t / 2), t, t}, {x / w, y / h, (x + k) / w, (y + k) / h}, c, 0, 1); }

@@ -4,7 +4,7 @@ App nativa (C++20, SDL2, OpenGL 3.3) para armar sets de ladrillos pieza por piez
 
 Sets incluidos: Radio retro (10334), Game Boy (72046), Ferrari 488 Pista (42235) y Luffy (40799).
 
-Sólo Windows 10/11. Compílala (abajo) y ábrela con `Abrir Bloques.cmd`. Al empezar eliges el set; cada uno guarda su propia partida.
+En Windows 10/11, compílala (abajo) y ábrela con `Abrir Bloques.cmd`. Al empezar eliges el set; cada uno guarda su propia partida.
 
 Al abrirla, la palabra BLOQUES se arma con ladrillos y da paso al menú; cualquier tecla o clic la salta.
 
@@ -91,12 +91,21 @@ Aparece solo en el menú.
 
 `build/bloques.exe --guion tests/guiones/gameboy_1_5.txt` (o cualquier otro de la carpeta) arma pasos con ratón y teclado simulados y comprueba la posición de cada pieza. Necesita el manual del set en `manuales/`.
 
+## Idiomas
+
+Español, inglés, portugués, francés, alemán e italiano. Por defecto, el del dispositivo o el del navegador (si no está, inglés); se cambia con el botón de idioma del menú o de Controles (F1). Los textos del código están en español y `data/idiomas.tsv` lleva una columna por idioma: para añadir otro, añade su columna. En los nombres de pieza, `#` es cada medida. La letra sólo trae alfabeto latino.
+
+## Versión web (en pruebas)
+
+`./web/build.sh` (necesita [Emscripten](https://emscripten.org) en `~/emsdk`) compila el mismo código para el navegador y lo deja en `build/web`. Para verlo: `python -m http.server 8321 --bind 127.0.0.1 --directory build/web` y abre `http://localhost:8321`. Las partidas y los manuales se guardan en el navegador: arrastra el PDF a la página (o «Elegir el PDF») y no sale de tu equipo; lo dibuja [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0, en `web/pdfjs`). Aún no está pensada para móvil. `?set=40799` abre un set y `?idioma=en` fuerza un idioma; para pasar un guion, copia `tests/guiones` en `build/web/g` y abre `?guion=/g/cajas.txt` (el resultado sale en la consola).
+
 ## Licencias y créditos
 
 - Código: MIT ([LICENSE](LICENSE)).
 - Geometría de las piezas: derivada de la [LDraw.org Parts Library](https://www.ldraw.org), CC BY 4.0. [Autores y cambios](biblioteca/AUTORES-LDRAW.md), [licencia](biblioteca/LICENCIA-CC-BY-4.0.txt).
 - Texto: Baloo 2, OFL ([licencia](data/Baloo2-OFL.txt)). Iconos: Ionicons, MIT ([licencia](data/Ionicons-MIT.txt)); para cambiarlos, `tools/iconos.py <carpeta de los SVG>`.
 - Sonidos: Freesound, CC0 ([autores](data/sonidos/CREDITOS.txt)).
+- `web/pdfjs/`: PDF.js de Mozilla, Apache 2.0 ([licencia](web/pdfjs/LICENSE)).
 - `third_party/`: glad y stb, con sus avisos dentro de cada archivo.
 
 ## Marcas

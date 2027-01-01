@@ -10,6 +10,7 @@
 #include <winstring.h>
 #include <condition_variable>
 #include <deque>
+#include <filesystem>
 #include <functional>
 #include <map>
 #include <mutex>
@@ -53,6 +54,7 @@ struct Pdf::Dentro {
 };
 Pdf::Pdf() : d(new Dentro) {}
 Pdf::~Pdf() = default;
+unsigned long long Pdf::bytes(const std::string& ruta) { std::error_code e; auto n = std::filesystem::file_size(std::filesystem::path(ruta), e); return e ? 0 : n; }
 int Pdf::paginas() const { std::lock_guard<std::mutex> l(d->mx); return d->n; }
 bool Pdf::abrir(const std::string& ruta) {
   bool listo = false; std::unique_lock<std::mutex> l(d->mx); d->cola.clear(); d->espera.clear(); d->img.clear(); d->orden.clear(); d->n = 0;

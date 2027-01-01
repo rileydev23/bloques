@@ -1,0 +1,432 @@
+es	en	pt	fr	de	it
+Español	English	Português	Français	Deutsch	Italiano
+Idioma	Language	Idioma	Langue	Sprache	Lingua
+Automático	Automatic	Automático	Automatique	Automatisch	Automatico
+Créditos y licencias	Credits and licences	Créditos e licenças	Crédits et licences	Credits und Lizenzen	Crediti e licenze
+Cambiar el idioma	Change language	Mudar o idioma	Changer de langue	Sprache ändern	Cambia lingua
+Esta hoja usa la bolsa %d: ábrela en la caja	This page uses bag %d: open it into the box	Esta página usa o saco %d: abra-o na caixa	Cette page utilise le sachet %d : ouvrez-le dans la boîte	Diese Seite braucht Beutel %d: öffne ihn in die Kiste	Questa pagina usa il sacchetto %d: aprilo nella scatola
+No se puede leer el PDF	The PDF can't be read	Não é possível ler o PDF	Impossible de lire le PDF	Das PDF lässt sich nicht lesen	Impossibile leggere il PDF
+El PDF tiene %d hojas y debe tener %d	The PDF has %d pages and should have %d	O PDF tem %d páginas e deveria ter %d	Le PDF a %d pages et devrait en avoir %d	Das PDF hat %d Seiten, es sollten %d sein	Il PDF ha %d pagine e dovrebbe averne %d
+%s: manual reconocido. Ya puedes armarlo	%s: manual recognised. You can build it now	%s: manual reconhecido. Já pode montar	%s : notice reconnue. Vous pouvez le construire	%s: Anleitung erkannt. Du kannst jetzt bauen	%s: istruzioni riconosciute. Ora puoi costruirlo
+Suelta el PDF de instrucciones de un set	Drop the instructions PDF of a set	Solte o PDF de instruções de um set	Déposez le PDF de la notice d'un set	Zieh das Anleitungs-PDF eines Sets hierher	Rilascia il PDF delle istruzioni di un set
+No se pudo copiar el PDF a la carpeta manuales	The PDF couldn't be copied to the manuales folder	Não foi possível copiar o PDF para a pasta manuales	Impossible de copier le PDF dans le dossier manuales	Das PDF konnte nicht in den Ordner manuales kopiert werden	Impossibile copiare il PDF nella cartella manuales
+Ese PDF no es de ninguno de los sets disponibles	That PDF doesn't belong to any available set	Esse PDF não é de nenhum dos sets disponíveis	Ce PDF ne correspond à aucun des sets disponibles	Dieses PDF gehört zu keinem der verfügbaren Sets	Quel PDF non è di nessuno dei set disponibili
+La carpeta es %s	The folder is %s	A pasta é %s	Le dossier est %s	Der Ordner ist %s	La cartella è %s
+Falta su manual: arrastra aquí %s	Manual missing: drag %s here	Falta o manual: arraste %s para aqui	Notice manquante : glissez %s ici	Anleitung fehlt: zieh %s hierher	Mancano le istruzioni: trascina qui %s
+Falta su manual: deja %s en la carpeta manuales	Manual missing: put %s in the manuales folder	Falta o manual: coloque %s na pasta manuales	Notice manquante : placez %s dans le dossier manuales	Anleitung fehlt: leg %s in den Ordner manuales	Mancano le istruzioni: metti %s nella cartella manuales
+Arrastra las piezas para moverlas	Drag pieces to move them	Arraste as peças para movê-las	Glissez les pièces pour les déplacer	Zieh die Teile, um sie zu bewegen	Trascina i pezzi per spostarli
+Clic para tomar la pieza y otro para ponerla	Click to pick up a piece, click again to place it	Clique para pegar a peça e de novo para colocá-la	Un clic pour prendre la pièce, un autre pour la poser	Klick zum Aufnehmen, noch ein Klick zum Ablegen	Un clic per prendere il pezzo, un altro per metterlo
+Sonido activado	Sound on	Som ligado	Son activé	Ton an	Audio attivato
+Sonido apagado	Sound off	Som desligado	Son coupé	Ton aus	Audio disattivato
+Apagar el sonido (F2)	Turn sound off (F2)	Desligar o som (F2)	Couper le son (F2)	Ton ausschalten (F2)	Disattiva l'audio (F2)
+Encender el sonido (F2)	Turn sound on (F2)	Ligar o som (F2)	Activer le son (F2)	Ton einschalten (F2)	Attiva l'audio (F2)
+No se pudo guardar la partida	Your progress couldn't be saved	Não foi possível salvar o progresso	Impossible d'enregistrer la partie	Der Spielstand konnte nicht gespeichert werden	Impossibile salvare la partita
+No se pudo abrir el set: %s	The set couldn't be opened: %s	Não foi possível abrir o set: %s	Impossible d'ouvrir le set : %s	Das Set konnte nicht geöffnet werden: %s	Impossibile aprire il set: %s
+Datos dañados: %s	Damaged data: %s	Dados danificados: %s	Données endommagées : %s	Beschädigte Daten: %s	Dati danneggiati: %s
+La partida guardada no se pudo leer; empiezas de nuevo	The saved progress couldn't be read; you're starting over	Não foi possível ler o progresso salvo; você começa de novo	La partie enregistrée est illisible ; vous recommencez	Der Spielstand war nicht lesbar; du fängst neu an	La partita salvata non è leggibile; ricominci da capo
+¿Qué quieres armar?	What do you want to build?	O que você quer montar?	Que voulez-vous construire ?	Was möchtest du bauen?	Cosa vuoi costruire?
+No hay sets en la carpeta sets	There are no sets in the sets folder	Não há sets na pasta sets	Aucun set dans le dossier sets	Im Ordner sets sind keine Sets	Non ci sono set nella cartella sets
+Falta su manual	Manual missing	Falta o manual	Notice manquante	Anleitung fehlt	Istruzioni mancanti
+Este manual no sirve	This manual doesn't fit	Este manual não serve	Cette notice ne convient pas	Diese Anleitung passt nicht	Queste istruzioni non vanno bene
+Arrastra aquí %s	Drag %s here	Arraste %s para aqui	Glissez %s ici	Zieh %s hierher	Trascina qui %s
+Se queda en tu navegador, no se sube	It stays in your browser, nothing is uploaded	Fica no seu navegador, nada é enviado	Il reste dans votre navigateur, rien n'est envoyé	Bleibt im Browser, wird nicht hochgeladen	Resta nel tuo browser, non viene caricato
+o déjalo en la carpeta manuales	or put it in the manuales folder	ou coloque-o na pasta manuales	ou placez-la dans le dossier manuales	oder leg sie in den Ordner manuales	o mettilo nella cartella manuales
+%d piezas	%d pieces	%d peças	%d pièces	%d Teile	%d pezzi
+%d pasos	%d steps	%d passos	%d étapes	%d Schritte	%d passi
+%d puestas	%d placed	%d colocadas	%d posées	%d verbaut	%d messi
+Elegir el PDF	Choose PDF	Escolher o PDF	Choisir le PDF	PDF wählen	Scegli il PDF
+Abrir carpeta	Open folder	Abrir pasta	Ouvrir le dossier	Ordner öffnen	Apri cartella
+Bajar de LEGO	Get from LEGO	Baixar da LEGO	Chez LEGO	Von LEGO laden	Scarica da LEGO
+Abre la página oficial de instrucciones en tu navegador	Opens the official instructions page in your browser	Abre a página oficial de instruções no seu navegador	Ouvre la page officielle des notices dans votre navigateur	Öffnet die offizielle Anleitungsseite im Browser	Apre la pagina ufficiale delle istruzioni nel browser
+Seguir armando	Keep building	Continuar montando	Continuer	Weiterbauen	Continua a costruire
+Empezar	Start	Começar	Commencer	Loslegen	Inizia
+Ahí no cabe: la pieza vuelve a su sitio	It doesn't fit there: the piece goes back	Aí não cabe: a peça volta ao lugar	Pas de place ici : la pièce retourne à sa place	Passt da nicht: Das Teil geht zurück	Lì non ci sta: il pezzo torna al suo posto
+No hay caja %d. Añádela con +	There is no box %d. Add it with +	Não há caixa %d. Adicione com +	Pas de boîte %d. Ajoutez-la avec +	Kiste %d gibt es nicht. Mit + hinzufügen	Non c'è la scatola %d. Aggiungila con +
+%d piezas iguales, a la caja %d	%d matching pieces, to box %d	%d peças iguais, para a caixa %d	%d pièces identiques, dans la boîte %d	%d gleiche Teile in Kiste %d	%d pezzi uguali, nella scatola %d
+A la caja %d	To box %d	Para a caixa %d	Dans la boîte %d	In Kiste %d	Nella scatola %d
+Por conjunto: tomas todo lo que esté unido	By assembly: you pick up everything connected	Por conjunto: você pega tudo o que estiver unido	Par ensemble : vous prenez tout ce qui est assemblé	Als Baugruppe: du nimmst alles Verbundene	Per gruppo: prendi tutto ciò che è unito
+Por pieza: tomas una a una	By piece: you pick them up one by one	Por peça: você pega uma a uma	Par pièce : vous les prenez une à une	Einzeln: du nimmst Teil für Teil	Per pezzo: li prendi uno a uno
+No caben más cajas	No room for more boxes	Não cabem mais caixas	Plus de place pour d'autres boîtes	Kein Platz für weitere Kisten	Non ci stanno altre scatole
+Caja %d lista	Box %d ready	Caixa %d pronta	Boîte %d prête	Kiste %d ist bereit	Scatola %d pronta
+Caja %d quitada. Sus piezas están en la %d	Box %d removed. Its pieces are in box %d	Caixa %d removida. As peças estão na %d	Boîte %d retirée. Ses pièces sont dans la %d	Kiste %d entfernt. Ihre Teile sind in Kiste %d	Scatola %d tolta. I suoi pezzi sono nella %d
+Caja %d quitada	Box %d removed	Caixa %d removida	Boîte %d retirée	Kiste %d entfernt	Scatola %d tolta
+Ahí no cabe. Gira la pieza, prueba Tab o mantén Alt para colocarla libre	It doesn't fit there. Turn the piece, try Tab or hold Alt to place it freely	Aí não cabe. Gire a peça, tente Tab ou segure Alt para colocá-la livre	Pas de place ici. Tournez la pièce, essayez Tab ou maintenez Alt pour la poser librement	Passt da nicht. Dreh das Teil, versuch Tab oder halte Alt, um es frei abzulegen	Lì non ci sta. Gira il pezzo, prova Tab o tieni premuto Alt per metterlo libero
+¡Esa era la última pieza! Pulsa Listo	That was the last piece! Press Done	Essa era a última peça! Aperte Pronto	C'était la dernière pièce ! Appuyez sur Terminé	Das war das letzte Teil! Drück auf Fertig	Era l'ultimo pezzo! Premi Fatto
+¡Esa era la última pieza! Ve a la última hoja y pulsa Listo	That was the last piece! Go to the last page and press Done	Essa era a última peça! Vá à última página e aperte Pronto	C'était la dernière pièce ! Allez à la dernière page et appuyez sur Terminé	Das war das letzte Teil! Geh zur letzten Seite und drück auf Fertig	Era l'ultimo pezzo! Vai all'ultima pagina e premi Fatto
+Hoja completa	Page complete	Página completa	Page terminée	Seite fertig	Pagina completata
+Hoja completa. Enter: siguiente hoja	Page complete. Enter: next page	Página completa. Enter: próxima página	Page terminée. Entrée : page suivante	Seite fertig. Enter: nächste Seite	Pagina completata. Invio: pagina successiva
+Paso %d listo. Sigue el %d	Step %d done. Next is %d	Passo %d pronto. Agora o %d	Étape %d terminée. Passez à la %d	Schritt %d fertig. Weiter mit %d	Passo %d fatto. Ora il %d
+Deshecho	Undone	Desfeito	Annulé	Rückgängig gemacht	Annullato
+Rehecho	Redone	Refeito	Rétabli	Wiederholt	Ripristinato
+No hay más	Nothing more	Não há mais	Rien de plus	Nichts mehr	Non c'è altro
+Bolsa %d abierta	Bag %d opened	Saco %d aberto	Sachet %d ouvert	Beutel %d geöffnet	Sacchetto %d aperto
+Bolsa %d, en la caja %d	Bag %d, into box %d	Saco %d, na caixa %d	Sachet %d, dans la boîte %d	Beutel %d in Kiste %d	Sacchetto %d, nella scatola %d
+Arrastra la pieza para moverla. Se cambia en Controles (F1)	Drag the piece to move it. You can change this in Controls (F1)	Arraste a peça para movê-la. Isso muda em Controles (F1)	Glissez la pièce pour la déplacer. Réglable dans Commandes (F1)	Zieh das Teil, um es zu bewegen. Änderbar unter Steuerung (F1)	Trascina il pezzo per spostarlo. Si cambia in Comandi (F1)
+Falta %d pieza: mira la hoja %d, paso %d	%d piece missing: see page %d, step %d	Falta %d peça: veja a página %d, passo %d	Il manque %d pièce : voir page %d, étape %d	%d Teil fehlt: siehe Seite %d, Schritt %d	Manca %d pezzo: guarda pagina %d, passo %d
+Faltan %d piezas: mira la hoja %d, paso %d	%d pieces missing: see page %d, step %d	Faltam %d peças: veja a página %d, passo %d	Il manque %d pièces : voir page %d, étape %d	%d Teile fehlen: siehe Seite %d, Schritt %d	Mancano %d pezzi: guarda pagina %d, passo %d
+Sin medir	Not timed	Sem medição	Non mesuré	Nicht gemessen	Non misurato
+%d piezas  ·  %d pasos	%d pieces  ·  %d steps	%d peças  ·  %d passos	%d pièces  ·  %d étapes	%d Teile  ·  %d Schritte	%d pezzi  ·  %d passi
+Lo armaste antes de que el juego midiera el tiempo	You built it before the game kept time	Você montou antes de o jogo medir o tempo	Construit avant que le jeu ne mesure le temps	Gebaut, bevor das Spiel die Zeit gemessen hat	Costruito prima che il gioco misurasse il tempo
+Sin contar las primeras %d piezas: aún no se medía	Not counting the first %d pieces: timing came later	Sem contar as primeiras %d peças: ainda não se media	Sans les %d premières pièces : pas encore mesurées	Ohne die ersten %d Teile: noch nicht gemessen	Senza i primi %d pezzi: non si misurava ancora
+Volver al manual	Back to manual	Voltar ao manual	Retour à la notice	Zurück zur Anleitung	Torna alle istruzioni
+Elegir otro set	Choose another set	Escolher outro set	Choisir un autre set	Anderes Set wählen	Scegli un altro set
+Tiempo de armado	Building time	Tempo de montagem	Temps de construction	Bauzeit	Tempo di costruzione
+Esc	Esc	Esc	Échap	Esc	Esc
+Caja %d	Box %d	Caixa %d	Boîte %d	Kiste %d	Scatola %d
+%d aquí	%d here	%d aqui	%d ici	%d hier	%d qui
+vacía	empty	vazia	vide	leer	vuota
+Sets	Sets	Sets	Sets	Sets	Set
+Todo	All	Tudo	Tout	Alles	Tutto
+Escenario	Table	Mesa	Table	Tisch	Tavolo
+Caja	Box	Caixa	Boîte	Kiste	Scatola
+Ver todo (V)	See everything (V)	Ver tudo (V)	Tout voir (V)	Alles zeigen (V)	Vedi tutto (V)
+Ver el escenario (F)	See the table (F)	Ver a mesa (F)	Voir la table (F)	Tisch zeigen (F)	Vedi il tavolo (F)
+Ver la caja elegida (B)	See the chosen box (B)	Ver a caixa escolhida (B)	Voir la boîte choisie (B)	Gewählte Kiste zeigen (B)	Vedi la scatola scelta (B)
+%d de %d	%d of %d	%d de %d	%d sur %d	%d von %d	%d di %d
+Manual	Manual	Manual	Notice	Anleitung	Istruzioni
+Conjunto	Assembly	Conjunto	Ensemble	Gruppe	Gruppo
+Tomar todo lo unido, no una pieza (C)	Pick up everything connected, not one piece (C)	Pegar tudo o que está unido, não uma peça (C)	Prendre tout l'assemblage, pas une pièce (C)	Alles Verbundene nehmen, nicht ein Teil (C)	Prendi tutto ciò che è unito, non un pezzo (C)
+Deshacer (Ctrl Z)	Undo (Ctrl Z)	Desfazer (Ctrl Z)	Annuler (Ctrl Z)	Rückgängig (Strg Z)	Annulla (Ctrl Z)
+Rehacer (Ctrl Y)	Redo (Ctrl Y)	Refazer (Ctrl Y)	Rétablir (Ctrl Y)	Wiederholen (Strg Y)	Ripeti (Ctrl Y)
+Controles y ajustes (F1)	Controls and settings (F1)	Controles e ajustes (F1)	Commandes et réglages (F1)	Steuerung und Einstellungen (F1)	Comandi e impostazioni (F1)
+Mostrar el manual (M)	Show the manual (M)	Mostrar o manual (M)	Afficher la notice (M)	Anleitung zeigen (M)	Mostra le istruzioni (M)
+Remover	Shuffle	Misturar	Mélanger	Mischen	Mescola
+Pista	Hint	Dica	Indice	Tipp	Aiuto
+Bolsas	Bags	Sacos	Sachets	Beutel	Sacchetti
+Bolsa %d, ya abierta	Bag %d, already open	Saco %d, já aberto	Sachet %d, déjà ouvert	Beutel %d, schon offen	Sacchetto %d, già aperto
+Abrir la bolsa %d: la pide esta hoja	Open bag %d: this page needs it	Abrir o saco %d: esta página precisa dele	Ouvrir le sachet %d : cette page en a besoin	Beutel %d öffnen: Diese Seite braucht ihn	Apri il sacchetto %d: serve a questa pagina
+Abrir la bolsa %d	Open bag %d	Abrir o saco %d	Ouvrir le sachet %d	Beutel %d öffnen	Apri il sacchetto %d
+Suelta antes la pieza	Put the piece down first	Solte a peça antes	Posez d'abord la pièce	Leg zuerst das Teil ab	Prima lascia il pezzo
+Remover la caja %d (R)	Shuffle box %d (R)	Misturar a caixa %d (R)	Mélanger la boîte %d (R)	Kiste %d mischen (R)	Mescola la scatola %d (R)
+Remover la caja (R)	Shuffle the box (R)	Misturar a caixa (R)	Mélanger la boîte (R)	Kiste mischen (R)	Mescola la scatola (R)
+Resaltar lo que falta de esta hoja (H)	Highlight what this page still needs (H)	Destacar o que falta nesta página (H)	Montrer ce qui manque à cette page (H)	Zeigen, was auf dieser Seite fehlt (H)	Evidenzia cosa manca in questa pagina (H)
+Cajas	Boxes	Caixas	Boîtes	Kisten	Scatole
+Echar la pieza en la caja %d	Drop the piece into box %d	Jogar a peça na caixa %d	Mettre la pièce dans la boîte %d	Teil in Kiste %d legen	Metti il pezzo nella scatola %d
+Ver la caja %d: %d piezas	See box %d: %d pieces	Ver a caixa %d: %d peças	Voir la boîte %d : %d pièces	Kiste %d zeigen: %d Teile	Vedi la scatola %d: %d pezzi
+Ver la caja %d: vacía	See box %d: empty	Ver a caixa %d: vazia	Voir la boîte %d : vide	Kiste %d zeigen: leer	Vedi la scatola %d: vuota
+Añadir una caja (N)	Add a box (N)	Adicionar uma caixa (N)	Ajouter une boîte (N)	Kiste hinzufügen (N)	Aggiungi una scatola (N)
+Quitar la caja %d y pasar sus piezas a otra	Remove box %d and move its pieces to another	Remover a caixa %d e passar as peças para outra	Retirer la boîte %d et passer ses pièces dans une autre	Kiste %d entfernen und ihre Teile umfüllen	Togli la scatola %d e sposta i pezzi in un'altra
+Quitar la caja %d	Remove box %d	Remover a caixa %d	Retirer la boîte %d	Kiste %d entfernen	Togli la scatola %d
+%s: %d en las cajas	%s: %d in the boxes	%s: %d nas caixas	%s : %d dans les boîtes	%s: %d in den Kisten	%s: %d nelle scatole
+La caja está vacía. Abre la bolsa 1 para empezar	The box is empty. Open bag 1 to start	A caixa está vazia. Abra o saco 1 para começar	La boîte est vide. Ouvrez le sachet 1 pour commencer	Die Kiste ist leer. Öffne Beutel 1, um loszulegen	La scatola è vuota. Apri il sacchetto 1 per iniziare
+Conjunto de %d piezas	Assembly of %d pieces	Conjunto de %d peças	Ensemble de %d pièces	Gruppe aus %d Teilen	Gruppo di %d pezzi
+por debajo	from below	por baixo	par-dessous	von unten	da sotto
+Clic	Click	Clique	Clic	Klick	Clic
+poner	place	colocar	poser	ablegen	metti
+girar	turn	girar	tourner	drehen	gira
+Tab	Tab	Tab	Tab	Tab	Tab
+otro encaje	other fit	outro encaixe	autre position	andere Stelle	altro incastro
+Alt	Alt	Alt	Alt	Alt	Alt
+libre	free	livre	libre	frei	libero
+cancelar	cancel	cancelar	annuler	abbrechen	annulla
+Hoja anterior	Previous page	Página anterior	Page précédente	Vorherige Seite	Pagina precedente
+Hoja siguiente (Enter)	Next page (Enter)	Próxima página (Enter)	Page suivante (Entrée)	Nächste Seite (Enter)	Pagina successiva (Invio)
+Hoja %d	Page %d	Página %d	Page %d	Seite %d	Pagina %d
+sin pasos	no steps	sem passos	aucune étape	keine Schritte	nessun passo
+paso %d	step %d	passo %d	étape %d	Schritt %d	passo %d
+: %d y %d	: %d and %d	: %d e %d	 : %d et %d	: %d und %d	: %d e %d
+: %d a %d	: %d to %d	: %d a %d	 : %d à %d	: %d bis %d	: da %d a %d
+bolsa %d	bag %d	saco %d	sachet %d	Beutel %d	sacchetto %d
+Paso %d	Step %d	Passo %d	Étape %d	Schritt %d	Passo %d
+sin piezas nuevas	no new pieces	sem peças novas	pas de pièce nouvelle	keine neuen Teile	nessun pezzo nuovo
+Cargando la hoja	Loading page	Carregando a página	Chargement de la page	Seite wird geladen	Caricamento della pagina
+Reducir el manual	Shrink the manual	Reduzir o manual	Réduire la notice	Anleitung verkleinern	Riduci le istruzioni
+Ampliar el manual	Enlarge the manual	Ampliar o manual	Agrandir la notice	Anleitung vergrößern	Ingrandisci le istruzioni
+Ver la hoja entera	See the whole page	Ver a página inteira	Voir la page entière	Ganze Seite zeigen	Vedi la pagina intera
+No se puede mostrar el manual	The manual can't be shown	Não é possível mostrar o manual	Impossible d'afficher la notice	Anleitung nicht verfügbar	Impossibile mostrare le istruzioni
+Vuelve a añadir su PDF desde el menú	Add its PDF again from the menu	Adicione o PDF de novo pelo menu	Ajoutez à nouveau son PDF depuis le menu	Füg das PDF im Menü neu hinzu	Aggiungi di nuovo il PDF dal menu
+Comprueba su PDF en la carpeta manuales	Check its PDF in the manuales folder	Confira o PDF na pasta manuales	Vérifiez son PDF dans le dossier manuales	Prüf das PDF im Ordner manuales	Controlla il PDF nella cartella manuales
+Rueda: zoom. Arrastra para mover	Wheel: zoom. Drag to move	Roda: zoom. Arraste para mover	Molette : zoom. Glissez pour déplacer	Mausrad: Zoom. Ziehen zum Bewegen	Rotella: zoom. Trascina per spostare
+Esta hoja no lleva pasos: pasa a la siguiente	This page has no steps: go to the next one	Esta página não tem passos: vá para a próxima	Cette page n'a pas d'étape : passez à la suivante	Keine Schritte hier: weiter zur nächsten Seite	Questa pagina non ha passi: vai alla successiva
+Busca en la caja	Look in the box	Procure na caixa	Cherchez dans la boîte	Such in der Kiste	Cerca nella scatola
+No queda ninguna en las cajas. Mira si su bolsa está cerrada	None left in the boxes. Check whether its bag is still closed	Não há mais nenhuma nas caixas. Veja se o saco está fechado	Il n'y en a plus dans les boîtes. Son sachet est peut-être fermé	Keins mehr in den Kisten. Vielleicht ist der Beutel noch zu	Non ce ne sono più nelle scatole. Forse il sacchetto è chiuso
+Listo	Done	Pronto	Terminé	Fertig	Fatto
+Terminar el set (Enter)	Finish the set (Enter)	Terminar o set (Enter)	Terminer le set (Entrée)	Set abschließen (Enter)	Termina il set (Invio)
+Aún faltan piezas	Some pieces are still missing	Ainda faltam peças	Il manque encore des pièces	Es fehlen noch Teile	Mancano ancora dei pezzi
+Clic en una pieza para resaltarla en las cajas	Click a piece to highlight it in the boxes	Clique numa peça para destacá-la nas caixas	Cliquez sur une pièce pour la repérer	Klick auf ein Teil, um es in den Kisten zu sehen	Clicca un pezzo per evidenziarlo nelle scatole
+¿Dónde abro la bolsa %d?	Where should bag %d go?	Onde abro o saco %d?	Où ouvrir le sachet %d ?	Wohin mit Beutel %d?	Dove apro il sacchetto %d?
+Caja nueva	New box	Caixa nova	Nouvelle boîte	Neue Kiste	Scatola nuova
+para ella sola	just for it	só para ele	rien que pour lui	nur dafür	solo per lui
+mezclar con %d	mix with %d	misturar com %d	mélanger avec %d	zu %d mischen	mescola con %d
+Arrastrar una pieza	Drag a piece	Arrastar uma peça	Glisser une pièce	Teil ziehen	Trascina un pezzo
+Clic en una pieza	Click a piece	Clique numa peça	Clic sur une pièce	Klick auf ein Teil	Clic su un pezzo
+tomarla (de la caja o del modelo)	pick it up (from the box or the model)	pegá-la (da caixa ou do modelo)	la prendre (boîte ou modèle)	aufnehmen (aus Kiste oder Modell)	prenderlo (dalla scatola o dal modello)
+Soltar el botón	Release the button	Soltar o botão	Relâcher le bouton	Taste loslassen	Rilascia il pulsante
+Clic otra vez, o arrastrar	Click again, or drag	Clique de novo, ou arraste	Nouveau clic, ou glisser	Nochmal klicken oder ziehen	Altro clic, o trascina
+ponerla donde encaje	place it where it fits	colocá-la onde encaixar	la poser où elle s'emboîte	ablegen, wo es passt	metterlo dove si incastra
+C, o Mayús + arrastrar	C, or Shift + drag	C, ou Shift + arrastar	C, ou Maj + glisser	C oder Umschalt + ziehen	C, o Maiusc + trascina
+C, o Mayús + clic	C, or Shift + click	C, ou Shift + clique	C, ou Maj + clic	C oder Umschalt + Klick	C, o Maiusc + clic
+tomar el conjunto entero, para acoplarlo a otro	pick up the whole assembly, to join it to another	pegar o conjunto inteiro, para uni-lo a outro	prendre tout l'ensemble, pour l'assembler à un autre	ganze Gruppe nehmen und woanders anbauen	prendere tutto il gruppo, per unirlo a un altro
+girar sobre el suelo	turn on the floor	girar sobre o chão	tourner à plat	flach drehen	girare sul piano
+volcar hacia delante o de lado	tip forwards or sideways	virar para a frente ou de lado	basculer en avant ou de côté	nach vorn oder zur Seite kippen	ribaltare in avanti o di lato
+Mayús + giro	Shift + turn	Shift + giro	Maj + rotation	Umschalt + drehen	Maiusc + giro
+giros finos de 15°	fine 15° turns	giros finos de 15°	rotation fine de 15°	fein drehen, in 15°-Schritten	giri fini di 15°
+probar otro encaje cercano	try another fit nearby	testar outro encaixe próximo	essayer une autre position proche	andere Stelle in der Nähe probieren	provare un altro incastro vicino
+encajar por debajo de lo señalado (o volver a encima)	attach below what you point at (or back on top)	encaixar por baixo do apontado (ou voltar para cima)	fixer sous l'élément visé (ou revenir dessus)	unter das Gezeigte stecken (oder wieder oben)	incastrare sotto l'elemento indicato (o di nuovo sopra)
+colocar libre, sin encaje	place freely, without snapping	colocar livre, sem encaixe	poser librement, sans emboîter	frei ablegen, ohne Einrasten	mettere libero, senza incastro
+Supr	Del	Del	Suppr	Entf	Canc
+devolver a la caja	return to the box	devolver à caixa	remettre dans la boîte	zurück in die Kiste	rimettere nella scatola
+Ctrl Z  /  Ctrl Y	Ctrl Z  /  Ctrl Y	Ctrl Z  /  Ctrl Y	Ctrl Z  /  Ctrl Y	Strg Z  /  Strg Y	Ctrl Z  /  Ctrl Y
+deshacer y rehacer	undo and redo	desfazer e refazer	annuler et rétablir	rückgängig und wiederholen	annullare e ripetere
+Botón derecho	Right button	Botão direito	Bouton droit	Rechte Maustaste	Tasto destro
+girar la vista (también desde abajo)	turn the view (also from below)	girar a vista (também por baixo)	tourner la vue (aussi par-dessous)	Ansicht drehen (auch von unten)	girare la vista (anche da sotto)
+Botón central, rueda	Middle button, wheel	Botão do meio, roda	Bouton central, molette	Mittlere Taste, Mausrad	Tasto centrale, rotella
+mover y acercar	move and zoom	mover e aproximar	déplacer et zoomer	verschieben und zoomen	spostare e avvicinare
+Espacio	Space	Espaço	Espace	Leertaste	Spazio
+alternar caja y escenario	switch between box and table	alternar caixa e mesa	passer de la boîte à la table	zwischen Kiste und Tisch wechseln	passare dalla scatola al tavolo
+pista: resalta lo que falta de la hoja	hint: highlights what the page still needs	dica: destaca o que falta na página	indice : montre ce qui manque à la page	Tipp: zeigt, was auf der Seite fehlt	aiuto: evidenzia cosa manca nella pagina
+remover la caja elegida	shuffle the chosen box	misturar a caixa escolhida	mélanger la boîte choisie	gewählte Kiste mischen	mescolare la scatola scelta
+1 a 9	1 to 9	1 a 9	1 à 9	1 bis 9	da 1 a 9
+echar la pieza en esa caja (Mayús: todas las iguales)	drop the piece into that box (Shift: all matching ones)	jogar a peça nessa caixa (Shift: todas as iguais)	mettre la pièce dans cette boîte (Maj : toutes les mêmes)	Teil in diese Kiste legen (Umschalt: alle gleichen)	mettere il pezzo in quella scatola (Maiusc: tutti gli uguali)
+añadir otra caja	add another box	adicionar outra caixa	ajouter une boîte	weitere Kiste hinzufügen	aggiungere un'altra scatola
+Enter, flechas	Enter, arrows	Enter, setas	Entrée, flèches	Enter, Pfeiltasten	Invio, frecce
+cambiar de hoja	change page	mudar de página	changer de page	umblättern	cambiare pagina
+Rueda sobre el manual	Wheel over the manual	Roda sobre o manual	Molette sur la notice	Mausrad auf Anleitung	Rotella sulle istruzioni
+zoom; arrastra para mover la hoja	zoom; drag to move the page	zoom; arraste para mover a página	zoom ; glissez pour déplacer la page	Zoom; ziehen, um die Seite zu bewegen	zoom; trascina per spostare la pagina
+manual, pantalla completa, sonido	manual, full screen, sound	manual, tela cheia, som	notice, plein écran, son	Anleitung, Vollbild, Ton	istruzioni, schermo intero, audio
+Controles	Controls	Controles	Commandes	Steuerung	Comandi
+Arrastrar piezas (F3)	Drag pieces (F3)	Arrastar peças (F3)	Glisser les pièces (F3)	Teile ziehen (F3)	Trascina i pezzi (F3)
+No encuentro la carpeta biblioteca junto al programa	The biblioteca folder isn't next to the program	Não encontro a pasta biblioteca junto ao programa	Le dossier biblioteca est introuvable à côté du programme	Der Ordner biblioteca fehlt neben dem Programm	Non trovo la cartella biblioteca accanto al programma
+Se necesita OpenGL 3.3	OpenGL 3.3 is required	É necessário OpenGL 3.3	OpenGL 3.3 est nécessaire	OpenGL 3.3 wird benötigt	È necessario OpenGL 3.3
+Leyendo el PDF	Reading the PDF	Lendo o PDF	Lecture du PDF	PDF wird gelesen	Lettura del PDF
+No hay sitio en el navegador para guardar el PDF	There's no room in the browser to keep the PDF	Não há espaço no navegador para guardar o PDF	Pas assez de place dans le navigateur pour garder le PDF	Im Browser ist kein Platz für das PDF	Non c'è spazio nel browser per conservare il PDF
+Radio retro	Retro Radio	Rádio retrô	Radio rétro	Retro-Radio	Radio rétro
+Blanco	White	Branco	Blanc	Weiß	Bianco
+Rojo	Red	Vermelho	Rouge	Rot	Rosso
+Arena	Tan	Areia	Beige	Beige	Sabbia
+Azul	Blue	Azul	Bleu	Blau	Blu
+Amarillo	Yellow	Amarelo	Jaune	Gelb	Giallo
+Naranja transparente	Transparent orange	Laranja transparente	Orange transparent	Transparentes Orange	Arancione trasparente
+Marrón rojizo	Reddish brown	Marrom avermelhado	Brun rouge	Rotbraun	Marrone rossiccio
+Negro	Black	Preto	Noir	Schwarz	Nero
+Naranja	Orange	Laranja	Orange	Orange	Arancione
+Transparente	Transparent	Transparente	Transparent	Transparent	Trasparente
+Gris claro	Light grey	Cinza-claro	Gris clair	Hellgrau	Grigio chiaro
+Gris oscuro	Dark grey	Cinza-escuro	Gris foncé	Dunkelgrau	Grigio scuro
+Lima	Lime	Lima	Citron vert	Limette	Lime
+Azul celeste	Sky blue	Azul-celeste	Bleu ciel	Himmelblau	Celeste
+Celeste oscuro	Dark azure	Celeste-escuro	Azur foncé	Dunkles Azur	Azzurro scuro
+Nougat	Nougat	Nougat	Nougat	Nougat	Nougat
+Aqua claro	Light aqua	Aqua-claro	Aqua clair	Helles Aqua	Acqua chiaro
+Plata metalizada	Metallic silver	Prata metálica	Argent métallisé	Silber metallic	Argento metallizzato
+Verde	Green	Verde	Vert	Grün	Verde
+Verde vivo	Bright green	Verde vivo	Vert vif	Leuchtendes Grün	Verde vivo
+Verde oscuro	Dark green	Verde-escuro	Vert foncé	Dunkelgrün	Verde scuro
+Verde amarillento	Yellowish green	Verde-amarelado	Vert jaunâtre	Gelbgrün	Verde giallastro
+Magenta	Magenta	Magenta	Magenta	Magenta	Magenta
+Oro perla	Pearl gold	Ouro perolado	Or perlé	Perlgold	Oro perla
+Azul marino	Navy blue	Azul-marinho	Bleu marine	Marineblau	Blu marino
+Rojo oscuro	Dark red	Vermelho-escuro	Rouge foncé	Dunkelrot	Rosso scuro
+Arena oscuro	Dark tan	Areia-escuro	Beige foncé	Dunkelbeige	Sabbia scuro
+Rosa claro	Light pink	Rosa-claro	Rose clair	Hellrosa	Rosa chiaro
+Naranja claro	Light orange	Laranja-claro	Orange clair	Hellorange	Arancione chiaro
+Azul arena	Sand blue	Azul-areia	Bleu sable	Sandblau	Blu sabbia
+Rojo transparente	Transparent red	Vermelho transparente	Rouge transparent	Transparentes Rot	Rosso trasparente
+Placa #	Plate #	Placa #	Plaque #	Platte #	Piastra #
+Baldosa #	Tile #	Ladrilho liso #	Tuile #	Fliese #	Piastrella #
+Ladrillo #	Brick #	Tijolo #	Brique #	Stein #	Mattoncino #
+Eje #L	Axle #L	Eixo #L	Axe #L	Achse #L	Asse #L
+Viga #	Beam #	Viga #	Poutre #	Balken #	Trave #
+Rampa #° #	Slope #° #	Rampa #° #	Pente #° #	Schrägstein #° #	Inclinato #° #
+Escuadra # – # hacia arriba	Bracket # – # up	Suporte # – # para cima	Équerre # – # vers le haut	Winkel # – # nach oben	Staffa # – # verso l'alto
+Escuadra # – # hacia abajo	Bracket # – # down	Suporte # – # para baixo	Équerre # – # vers le bas	Winkel # – # nach unten	Staffa # – # verso il basso
+Escuadra # – # centrada	Bracket # – # centred	Suporte # – # centrado	Équerre # – # centrée	Winkel # – # mittig	Staffa # – # centrata
+Engranaje # dientes	Gear, # teeth	Engrenagem de # dentes	Engrenage # dents	Zahnrad, # Zähne	Ingranaggio # denti
+Engranaje cónico # dientes	Bevel gear, # teeth	Engrenagem cônica de # dentes	Engrenage conique # dents	Kegelrad, # Zähne	Ingranaggio conico # denti
+Eje #L con tope	Axle #L with stop	Eixo #L com batente	Axe #L avec butée	Achse #L mit Anschlag	Asse #L con fermo
+Eje #,#L con tope	Axle #.#L with stop	Eixo #,#L com batente	Axe #,#L avec butée	Achse #,#L mit Anschlag	Asse #,#L con fermo
+Eje #L con tope central	Axle #L with centre stop	Eixo #L com batente central	Axe #L avec butée centrale	Achse #L mit Mittelanschlag	Asse #L con fermo centrale
+Eje #L con pin	Axle #L with pin	Eixo #L com pino	Axe #L avec pin	Achse #L mit Pin	Asse #L con pin
+Eje con pin #L	Axle with pin #L	Eixo com pino #L	Axe avec pin #L	Achse mit Pin #L	Asse con pin #L
+Eje #L con agujero perpendicular	Axle #L with cross hole	Eixo #L com furo perpendicular	Axe #L avec trou perpendiculaire	Achse #L mit Querloch	Asse #L con foro perpendicolare
+Eje con agujero perpendicular	Axle with cross hole	Eixo com furo perpendicular	Axe avec trou perpendiculaire	Achse mit Querloch	Asse con foro perpendicolare
+Eje flexible #L	Flexible axle #L	Eixo flexível #L	Axe flexible #L	Flexible Achse #L	Asse flessibile #L
+Eje con bola	Axle with ball	Eixo com bola	Axe à bille	Achse mit Kugel	Asse con sfera
+Eje-pin	Axle pin	Eixo-pino	Axe-pin	Achspin	Asse-pin
+Placa redondeada #	Rounded plate #	Placa arredondada #	Plaque arrondie #	Abgerundete Platte #	Piastra arrotondata #
+Placa redonda #	Round plate #	Placa redonda #	Plaque ronde #	Runde Platte #	Piastra tonda #
+Placa redonda # con eje	Round plate # with axle	Placa redonda # com eixo	Plaque ronde # avec axe	Runde Platte # mit Achse	Piastra tonda # con asse
+Placa redonda # con barra	Round plate # with bar	Placa redonda # com barra	Plaque ronde # avec barre	Runde Platte # mit Stange	Piastra tonda # con barra
+Placa redonda # con ala	Round plate # with wing	Placa redonda # com aba	Plaque ronde # avec aile	Runde Platte # mit Flügel	Piastra tonda # con ala
+Placa redonda # abierta	Round plate # open	Placa redonda # aberta	Plaque ronde # ouverte	Runde Platte # offen	Piastra tonda # aperta
+Placa semicircular #	Half-round plate #	Placa semicircular #	Plaque demi-ronde #	Halbrunde Platte #	Piastra semicircolare #
+Placa esquina #	Corner plate #	Placa de canto #	Plaque d'angle #	Eckplatte #	Piastra angolare #
+Placa esquina redonda #	Round corner plate #	Placa de canto redonda #	Plaque d'angle ronde #	Runde Eckplatte #	Piastra angolare tonda #
+Placa esquina # redondeada	Corner plate # rounded	Placa de canto # arredondada	Plaque d'angle # arrondie	Eckplatte # abgerundet	Piastra angolare # arrotondata
+Placa en cuña #	Wedge plate #	Placa em cunha #	Plaque biseautée #	Keilplatte #	Piastra a cuneo #
+Placa curva #	Curved plate #	Placa curva #	Plaque courbe #	Gebogene Platte #	Piastra curva #
+Placa # con riel	Plate # with rail	Placa # com trilho	Plaque # avec rail	Platte # mit Schiene	Piastra # con binario
+Placa # con clip horizontal	Plate # with horizontal clip	Placa # com clipe horizontal	Plaque # avec clip horizontal	Platte # mit waagrechtem Clip	Piastra # con clip orizzontale
+Placa # con clip en el extremo	Plate # with end clip	Placa # com clipe na ponta	Plaque # avec clip au bout	Platte # mit Clip am Ende	Piastra # con clip all'estremità
+Placa # con clip	Plate # with clip	Placa # com clipe	Plaque # avec clip	Platte # mit Clip	Piastra # con clip
+Placa # con # studs	Plate # with # studs	Placa # com # pinos	Plaque # avec # tenons	Platte # mit # Noppen	Piastra # con # bottoncini
+Placa #⅔ con # studs laterales	Plate #⅔ with # side studs	Placa #⅔ com # pinos laterais	Plaque #⅔ avec # tenons latéraux	Platte #⅔ mit # seitlichen Noppen	Piastra #⅔ con # bottoncini laterali
+Placa # con # studs laterales	Plate # with # side studs	Placa # com # pinos laterais	Plaque # avec # tenons latéraux	Platte # mit # seitlichen Noppen	Piastra # con # bottoncini laterali
+Placa # con studs en un borde	Plate # with studs on one edge	Placa # com pinos em uma borda	Plaque # avec tenons sur un bord	Platte # mit Noppen an einer Kante	Piastra # con bottoncini su un bordo
+Placa # con studs en # bordes	Plate # with studs on # edges	Placa # com pinos em # bordas	Plaque # avec tenons sur # bords	Platte # mit Noppen an # Kanten	Piastra # con bottoncini su # bordi
+Placa # marco	Plate # frame	Placa # moldura	Plaque # cadre	Platte # Rahmen	Piastra # cornice
+Placa # en cruz	Plate # cross	Placa # em cruz	Plaque # en croix	Platte # Kreuz	Piastra # a croce
+Placa # con pin de rueda	Plate # with wheel pin	Placa # com pino de roda	Plaque # avec pin de roue	Platte # mit Radpin	Piastra # con pin per ruota
+Placa # con hueco #	Plate # with # gap	Placa # com vão #	Plaque # avec creux #	Platte # mit Aussparung #	Piastra # con vano #
+Placa # con escalera	Plate # with ladder	Placa # com escada	Plaque # avec échelle	Platte # mit Leiter	Piastra # con scala
+Placa # con bisagra doble	Plate # with double hinge	Placa # com dobradiça dupla	Plaque # avec double charnière	Platte # mit Doppelscharnier	Piastra # con cerniera doppia
+Placa # con bisagra de # dedos	Plate # with #-finger hinge	Placa # com dobradiça de # dedos	Plaque # avec charnière à # doigts	Platte # mit #-Finger-Scharnier	Piastra # con cerniera a # dita
+Placa # con barra vertical	Plate # with upright bar	Placa # com barra vertical	Plaque # avec barre verticale	Platte # mit senkrechter Stange	Piastra # con barra verticale
+Placa # con barra	Plate # with bar	Placa # com barra	Plaque # avec barre	Platte # mit Stange	Piastra # con barra
+Placa # con asa redonda	Plate # with round handle	Placa # com alça redonda	Plaque # avec poignée ronde	Platte # mit rundem Griff	Piastra # con maniglia tonda
+Placa # con asa	Plate # with handle	Placa # com alça	Plaque # avec poignée	Platte # mit Griff	Piastra # con maniglia
+Placa # con agujeros	Plate # with holes	Placa # com furos	Plaque # avec trous	Platte # mit Löchern	Piastra # con fori
+Placa # con agujero arriba	Plate # with hole above	Placa # com furo em cima	Plaque # avec trou au-dessus	Platte # mit Loch oben	Piastra # con foro sopra
+Placa # con agujero abajo	Plate # with hole below	Placa # com furo embaixo	Plaque # avec trou au-dessous	Platte # mit Loch unten	Piastra # con foro sotto
+Placa # con # esquinas redondas	Plate # with # round corners	Placa # com # cantos redondos	Plaque # avec # coins ronds	Platte # mit # runden Ecken	Piastra # con # angoli tondi
+Panel # alto	Panel # tall	Painel # alto	Panneau # haut	Paneel # hoch	Pannello # alto
+Panel #	Panel #	Painel #	Panneau #	Paneel #	Pannello #
+Panel curvo # n.º #	Curved panel # no. #	Painel curvo # n.º #	Panneau courbe # n° #	Gebogenes Paneel # Nr. #	Pannello curvo # n. #
+Panel curvo #	Curved panel #	Painel curvo #	Panneau courbe #	Gebogenes Paneel #	Pannello curvo #
+Panel curvo # con # agujeros	Curved panel # with # holes	Painel curvo # com # furos	Panneau courbe # avec # trous	Gebogenes Paneel # mit # Löchern	Pannello curvo # con # fori
+Panel curvo # acodado	Curved panel # angled	Painel curvo # em ângulo	Panneau courbe # coudé	Gebogenes Paneel # gewinkelt	Pannello curvo # ad angolo
+Panel curvo # Technic	Curved panel # Technic	Painel curvo # Technic	Panneau courbe # Technic	Gebogenes Paneel # Technic	Pannello curvo # Technic
+Panel carenado n.º #	Fairing panel no. #	Painel de carenagem n.º #	Panneau de carénage n° #	Verkleidung Nr. #	Pannello carenatura n. #
+Panel de esquina #	Corner panel #	Painel de canto #	Panneau d'angle #	Eckpaneel #	Pannello angolare #
+Panel # con divisor	Panel # with divider	Painel # com divisória	Panneau # avec séparation	Paneel # mit Trennwand	Pannello # con divisorio
+Ladrillo Technic #	Technic brick #	Tijolo Technic #	Brique Technic #	Technic-Stein #	Mattoncino Technic #
+Ladrillo Technic # con placa	Technic brick # with plate	Tijolo Technic # com placa	Brique Technic # avec plaque	Technic-Stein # mit Platte	Mattoncino Technic # con piastra
+Ladrillo Technic # con # agujeros	Technic brick # with # holes	Tijolo Technic # com # furos	Brique Technic # avec # trous	Technic-Stein # mit # Löchern	Mattoncino Technic # con # fori
+Ladrillo # con studs laterales	Brick # with side studs	Tijolo # com pinos laterais	Brique # avec tenons latéraux	Stein # mit seitlichen Noppen	Mattoncino # con bottoncini laterali
+Ladrillo #⅔ con # studs laterales	Brick #⅔ with # side studs	Tijolo #⅔ com # pinos laterais	Brique #⅔ avec # tenons latéraux	Stein #⅔ mit # seitlichen Noppen	Mattoncino #⅔ con # bottoncini laterali
+Ladrillo tronco #	Log brick #	Tijolo tronco #	Brique rondin #	Baumstamm-Stein #	Mattoncino tronco #
+Ladrillo redondo # estriado	Round brick # ribbed	Tijolo redondo # estriado	Brique ronde # striée	Runder Stein # gerillt	Mattoncino tondo # scanalato
+Ladrillo redondo #	Round brick #	Tijolo redondo #	Brique ronde #	Runder Stein #	Mattoncino tondo #
+Ladrillo esquina curva #	Curved corner brick #	Tijolo de canto curvo #	Brique d'angle courbe #	Gebogener Eckstein #	Mattoncino angolare curvo #
+Ladrillo esquina #	Corner brick #	Tijolo de canto #	Brique d'angle #	Eckstein #	Mattoncino angolare #
+Ladrillo de sonido #	Sound brick #	Tijolo de som #	Brique sonore #	Soundstein #	Mattoncino sonoro #
+Ladrillo curvo #	Curved brick #	Tijolo curvo #	Brique courbe #	Gebogener Stein #	Mattoncino curvo #
+Ladrillo bajo # stud abierto	Low brick # open stud	Tijolo baixo # pino aberto	Brique basse # tenon ouvert	Flacher Stein # offene Noppe	Mattoncino basso # bottoncino aperto
+Ladrillo bajo # semirredondo con stud lateral	Low brick # half-round with side stud	Tijolo baixo # semirredondo com pino lateral	Brique basse # demi-ronde avec tenon latéral	Flacher Stein # halbrund mit seitlicher Noppe	Mattoncino basso # semitondo con bottoncino laterale
+Ladrillo alto #	Tall brick #	Tijolo alto #	Brique haute #	Hoher Stein #	Mattoncino alto #
+Ladrillo # tuerca de sinfín	Brick # worm nut	Tijolo # porca sem-fim	Brique # écrou de vis sans fin	Stein # Schneckenmutter	Mattoncino # madrevite
+Ladrillo # faro	Brick # headlight	Tijolo # farol	Brique # phare	Stein # Scheinwerfer	Mattoncino # faro
+Ladrillo # con ranura	Brick # with groove	Tijolo # com ranhura	Brique # avec rainure	Stein # mit Nut	Mattoncino # con scanalatura
+Ladrillo # con eje	Brick # with axle	Tijolo # com eixo	Brique # avec axe	Stein # mit Achse	Mattoncino # con asse
+Ladrillo # con asa	Brick # with handle	Tijolo # com alça	Brique # avec poignée	Stein # mit Griff	Mattoncino # con maniglia
+Baldosa redonda #	Round tile #	Ladrilho liso redondo #	Tuile ronde #	Runde Fliese #	Piastrella tonda #
+Baldosa redonda # con stud	Round tile # with stud	Ladrilho liso redondo # com pino	Tuile ronde # avec tenon	Runde Fliese # mit Noppe	Piastrella tonda # con bottoncino
+Baldosa redonda # con barra	Round tile # with bar	Ladrilho liso redondo # com barra	Tuile ronde # avec barre	Runde Fliese # mit Stange	Piastrella tonda # con barra
+Baldosa redonda # con agujero	Round tile # with hole	Ladrilho liso redondo # com furo	Tuile ronde # avec trou	Runde Fliese # mit Loch	Piastrella tonda # con foro
+Media baldosa redonda #	Half-round tile #	Meio ladrilho liso redondo #	Demi-tuile ronde #	Halbrunde Fliese #	Mezza piastrella tonda #
+Baldosa curva #	Curved tile #	Ladrilho liso curvo #	Tuile courbe #	Gebogene Fliese #	Piastrella curva #
+Baldosa # en ángulo (izquierda)	Tile # angled (left)	Ladrilho liso # em ângulo (esquerda)	Tuile # en angle (gauche)	Fliese # schräg (links)	Piastrella # ad angolo (sinistra)
+Baldosa # en ángulo (derecha)	Tile # angled (right)	Ladrilho liso # em ângulo (direita)	Tuile # en angle (droite)	Fliese # schräg (rechts)	Piastrella # ad angolo (destra)
+Baldosa esquina #	Corner tile #	Ladrilho liso de canto #	Tuile d'angle #	Eckfliese #	Piastrella angolare #
+Baldosa cuarto de círculo #	Quarter-circle tile #	Ladrilho liso quarto de círculo #	Tuile quart de cercle #	Viertelkreis-Fliese #	Piastrella quarto di cerchio #
+Baldosa # rejilla	Tile # grille	Ladrilho liso # grade	Tuile # grille	Fliese # Gitter	Piastrella # griglia
+Baldosa # con pin	Tile # with pin	Ladrilho liso # com pino	Tuile # avec pin	Fliese # mit Pin	Piastrella # con pin
+Baldosa # con clip	Tile # with clip	Ladrilho liso # com clipe	Tuile # avec clip	Fliese # mit Clip	Piastrella # con clip
+Baldosa # con # clips	Tile # with # clips	Ladrilho liso # com # clipes	Tuile # avec # clips	Fliese # mit # Clips	Piastrella # con # clip
+Baldosa # con # studs	Tile # with # studs	Ladrilho liso # com # pinos	Tuile # avec # tenons	Fliese # mit # Noppen	Piastrella # con # bottoncini
+Viga fina #	Thin beam #	Viga fina #	Poutre fine #	Dünner Balken #	Trave sottile #
+Viga en L #	L-shaped beam #	Viga em L #	Poutre en L #	L-Balken #	Trave a L #
+Viga curva #	Bent beam #	Viga curva #	Poutre courbe #	Gebogener Balken #	Trave curva #
+Viga fina en L #	Thin L-shaped beam #	Viga fina em L #	Poutre fine en L #	Dünner L-Balken #	Trave sottile a L #
+Viga fina # de ejes	Thin beam # for axles	Viga fina # de eixos	Poutre fine # pour axes	Dünner Balken # für Achsen	Trave sottile # per assi
+Viga fina # con # agujeros	Thin beam # with # holes	Viga fina # com # furos	Poutre fine # avec # trous	Dünner Balken # mit # Löchern	Trave sottile # con # fori
+Viga en T #	T-shaped beam #	Viga em T #	Poutre en T #	T-Balken #	Trave a T #
+Viga # eje y pin	Beam # axle and pin	Viga # eixo e pino	Poutre # axe et pin	Balken # Achse und Pin	Trave # asse e pin
+Viga # con eje perpendicular	Beam # with cross axle	Viga # com eixo perpendicular	Poutre # avec axe perpendiculaire	Balken # mit Querachse	Trave # con asse perpendicolare
+Viga # con agujeros alternos	Beam # with alternating holes	Viga # com furos alternados	Poutre # à trous alternés	Balken # mit wechselnden Löchern	Trave # con fori alternati
+Saltador # (# stud)	Jumper plate # (# stud)	Placa saltadora # (# pino)	Plaque décalée # (# tenon)	Jumper-Platte # (# Noppe)	Piastra jumper # (# bottoncino)
+Saltador # (# studs)	Jumper plate # (# studs)	Placa saltadora # (# pinos)	Plaque décalée # (# tenons)	Jumper-Platte # (# Noppen)	Piastra jumper # (# bottoncini)
+Pin Technic #L	Technic pin #L	Pino Technic #L	Pin Technic #L	Technic-Pin #L	Pin Technic #L
+Pin ¾	Pin ¾	Pino ¾	Pin ¾	Pin ¾	Pin ¾
+Pin sin fricción	Frictionless pin	Pino sem atrito	Pin sans friction	Pin ohne Reibung	Pin senza attrito
+Pin largo con agujero	Long pin with hole	Pino longo com furo	Pin long avec trou	Langer Pin mit Loch	Pin lungo con foro
+Pin con bola	Pin with ball	Pino com bola	Pin à bille	Pin mit Kugel	Pin con sfera
+Pin con agujero perpendicular	Pin with cross hole	Pino com furo perpendicular	Pin avec trou perpendiculaire	Pin mit Querloch	Pin con foro perpendicolare
+Pin #L con casquillo	Pin #L with bush	Pino #L com bucha	Pin #L avec bague	Pin #L mit Buchse	Pin #L con boccola
+Medio pin con stud hueco	Half pin with hollow stud	Meio pino com pino oco	Demi-pin avec tenon creux	Halber Pin mit hohler Noppe	Mezzo pin con bottoncino cavo
+Medio pin con fricción	Half pin with friction	Meio pino com atrito	Demi-pin à friction	Halber Pin mit Reibung	Mezzo pin con attrito
+Medio pin	Half pin	Meio pino	Demi-pin	Halber Pin	Mezzo pin
+Medio casquillo	Half bush	Meia bucha	Demi-bague	Halbe Buchse	Mezza boccola
+Casquillo	Bush	Bucha	Bague	Buchse	Boccola
+Neumático #	Tyre #	Pneu #	Pneu #	Reifen #	Pneumatico #
+Neumático liso	Smooth tyre	Pneu liso	Pneu lisse	Glatter Reifen	Pneumatico liscio
+Llanta #	Wheel rim #	Aro #	Jante #	Felge #	Cerchio #
+Aleta de rueda # n.º #	Wheel arch # no. #	Para-lama # n.º #	Aile de roue # n° #	Radkasten # Nr. #	Passaruota # n. #
+Aleta de buceo	Flipper	Nadadeira	Palme	Schwimmflosse	Pinna
+Curva #	Curved slope #	Rampa curva #	Pente courbe #	Bogenstein #	Inclinato curvo #
+Curva invertida #	Inverted curved slope #	Rampa curva invertida #	Pente courbe inversée #	Umgekehrter Bogenstein #	Inclinato curvo invertito #
+Curva invertida alta #	Tall inverted curved slope #	Rampa curva invertida alta #	Pente courbe inversée haute #	Hoher umgekehrter Bogenstein #	Inclinato curvo invertito alto #
+Curva con plataforma #	Curved slope with platform #	Rampa curva com plataforma #	Pente courbe à plateau #	Bogenstein mit Plattform #	Inclinato curvo con piano #
+Curva baja con plataforma #	Low curved slope with platform #	Rampa curva baixa com plataforma #	Pente courbe basse à plateau #	Flacher Bogenstein mit Plattform #	Inclinato curvo basso con piano #
+Curva baja con plataforma, esquina #	Low curved slope with platform, corner #	Rampa curva baixa com plataforma, canto #	Pente courbe basse à plateau, angle #	Flacher Bogenstein mit Plattform, Ecke #	Inclinato curvo basso con piano, angolo #
+Rampa curva #	Curved ramp #	Rampa curva #	Rampe courbe #	Gebogene Rampe #	Rampa curva #
+Rampa curva # cortada (izquierda)	Curved ramp # cut (left)	Rampa curva # cortada (esquerda)	Rampe courbe # coupée (gauche)	Gebogene Rampe # geschnitten (links)	Rampa curva # tagliata (sinistra)
+Rampa curva # cortada (derecha)	Curved ramp # cut (right)	Rampa curva # cortada (direita)	Rampe courbe # coupée (droite)	Gebogene Rampe # geschnitten (rechts)	Rampa curva # tagliata (destra)
+Rampa curva # con muesca (izquierda)	Curved ramp # notched (left)	Rampa curva # com entalhe (esquerda)	Rampe courbe # à encoche (gauche)	Gebogene Rampe # mit Kerbe (links)	Rampa curva # con tacca (sinistra)
+Rampa curva # con muesca (derecha)	Curved ramp # notched (right)	Rampa curva # com entalhe (direita)	Rampe courbe # à encoche (droite)	Gebogene Rampe # mit Kerbe (rechts)	Rampa curva # con tacca (destra)
+Rampa invertida #° #	Inverted slope #° #	Rampa invertida #° #	Pente inversée #° #	Umgekehrter Schrägstein #° #	Inclinato invertito #° #
+Rampa invertida # recortada	Inverted slope # trimmed	Rampa invertida # recortada	Pente inversée # tronquée	Umgekehrter Schrägstein # gekürzt	Inclinato invertito # tagliato
+Rampa doble #	Double slope #	Rampa dupla #	Double pente #	Doppelter Schrägstein #	Doppio inclinato #
+Rampa #° # recortada	Slope #° # trimmed	Rampa #° # recortada	Pente #° # tronquée	Schrägstein #° # gekürzt	Inclinato #° # tagliato
+Conector de ejes #L	Axle connector #L	Conector de eixos #L	Connecteur d'axes #L	Achsverbinder #L	Connettore per assi #L
+Conector angular n.º # (#,#°)	Angle connector no. # (#.#°)	Conector angular n.º # (#,#°)	Connecteur angulaire n° # (#,#°)	Winkelverbinder Nr. # (#,#°)	Connettore angolare n. # (#,#°)
+Conector angular n.º # (#°)	Angle connector no. # (#°)	Conector angular n.º # (#°)	Connecteur angulaire n° # (#°)	Winkelverbinder Nr. # (#°)	Connettore angolare n. # (#°)
+Conector angular n.º #	Angle connector no. #	Conector angular n.º #	Connecteur angulaire n° #	Winkelverbinder Nr. #	Connettore angolare n. #
+Conector redondo de pin	Round pin connector	Conector redondo de pino	Connecteur de pin rond	Runder Pinverbinder	Connettore tondo per pin
+Conector doble de ejes	Double axle connector	Conector duplo de eixos	Double connecteur d'axes	Doppelter Achsverbinder	Doppio connettore per assi
+Conector de # vías a #°	#-way connector at #°	Conector de # vias a #°	Connecteur # voies à #°	#-Wege-Verbinder, #°	Connettore a # vie a #°
+Conector con # ejes a #°	Connector with # axles at #°	Conector com # eixos a #°	Connecteur à # axes à #°	Verbinder mit # Achsen, #°	Connettore con # assi a #°
+Conector # con # pins	Connector # with # pins	Conector # com # pinos	Connecteur # avec # pins	Verbinder # mit # Pins	Connettore # con # pin
+Cruce # con # pins	Cross block # with # pins	Cruzamento # com # pinos	Croisement # avec # pins	Kreuzblock # mit # Pins	Incrocio # con # pin
+Cruce # (eje/pin/pin)	Cross block # (axle/pin/pin)	Cruzamento # (eixo/pino/pino)	Croisement # (axe/pin/pin)	Kreuzblock # (Achse/Pin/Pin)	Incrocio # (asse/pin/pin)
+Cruce # (eje/pin/eje)	Cross block # (axle/pin/axle)	Cruzamento # (eixo/pino/eixo)	Croisement # (axe/pin/axe)	Kreuzblock # (Achse/Pin/Achse)	Incrocio # (asse/pin/asse)
+Cruce # (eje/pin)	Cross block # (axle/pin)	Cruzamento # (eixo/pino)	Croisement # (axe/pin)	Kreuzblock # (Achse/Pin)	Incrocio # (asse/pin)
+Cruce # (eje/# pins)	Cross block # (axle/# pins)	Cruzamento # (eixo/# pinos)	Croisement # (axe/# pins)	Kreuzblock # (Achse/# Pins)	Incrocio # (asse/# pin)
+Volante	Steering wheel	Volante	Volant	Lenkrad	Volante
+Varita	Wand	Varinha	Baguette	Zauberstab	Bacchetta
+Sinfín largo	Long worm gear	Sem-fim longo	Vis sans fin longue	Lange Schnecke	Vite senza fine lunga
+Separador de piezas	Brick separator	Separador de peças	Sépare-briques	Steinetrenner	Separa-mattoncini
+Rótula con eje	Ball joint with axle	Rótula com eixo	Rotule avec axe	Kugelgelenk mit Achse	Giunto sferico con asse
+Rejilla de altavoz #	Speaker grille #	Grade de alto-falante #	Grille de haut-parleur #	Lautsprechergitter #	Griglia altoparlante #
+Portabarra con clip	Bar holder with clip	Porta-barra com clipe	Porte-barre avec clip	Stangenhalter mit Clip	Portabarra con clip
+Pistón #L	Piston #L	Pistão #L	Piston #L	Kolben #L	Pistone #L
+Patín	Skate	Patim	Patin	Schlittschuh	Pattino
+Pantalla ZELDA	ZELDA screen	Tela ZELDA	Écran ZELDA	ZELDA-Bildschirm	Schermo ZELDA
+Pantalla NINTENDO	NINTENDO screen	Tela NINTENDO	Écran NINTENDO	NINTENDO-Bildschirm	Schermo NINTENDO
+Pantalla MARIO	MARIO screen	Tela MARIO	Écran MARIO	MARIO-Bildschirm	Schermo MARIO
+Media caña #	Half-round trim #	Meia-cana #	Moulure demi-ronde #	Halbrundleiste #	Mezzotondo #
+Marco de ventana #	Window frame #	Moldura de janela #	Cadre de fenêtre #	Fensterrahmen #	Telaio finestra #
+Lingote #	Ingot #	Lingote #	Lingot #	Barren #	Lingotto #
+Leva oval	Oval cam	Came oval	Came ovale	Ovale Nocke	Camma ovale
+Leva de cambio	Gear shifter	Alavanca de câmbio	Came de changement de vitesse	Schaltnocke	Camma del cambio
+Horquilla # con # agujeros	Fork # with # holes	Garfo # com # furos	Fourche # avec # trous	Gabel # mit # Löchern	Forcella # con # fori
+Goma elástica	Rubber band	Elástico	Élastique	Gummiband	Elastico
+Doble agujero con barra	Double hole with bar	Furo duplo com barra	Double trou avec barre	Doppelloch mit Stange	Doppio foro con barra
+Disco excéntrico	Eccentric disc	Disco excêntrico	Disque excentrique	Exzenterscheibe	Disco eccentrico
+Disco #,#,# con stud	Disc #,#,# with stud	Disco #,#,# com pino	Disque #,#,# avec tenon	Scheibe #,#,# mit Noppe	Disco #,#,# con bottoncino
+Disco #	Dish #	Disco #	Disque #	Scheibe #	Disco #
+Diferencial	Differential	Diferencial	Différentiel	Differenzial	Differenziale
+Cuña # (izquierda)	Wedge # (left)	Cunha # (esquerda)	Coin # (gauche)	Keil # (links)	Cuneo # (sinistra)
+Cuña # (derecha)	Wedge # (right)	Cunha # (direita)	Coin # (droite)	Keil # (rechts)	Cuneo # (destra)
+Cubo con # ejes	Hub with # axles	Cubo com # eixos	Moyeu à # axes	Nabe mit # Achsen	Mozzo con # assi
+Cuarto de cúpula #	Quarter dome #	Quarto de cúpula #	Quart de dôme #	Viertelkuppel #	Quarto di cupola #
+Cristal #	Glass #	Vidro #	Vitre #	Scheibe aus Glas #	Vetro #
+Cremallera #	Gear rack #	Cremalheira #	Crémaillère #	Zahnstange #	Cremagliera #
+Cono #	Cone #	Cone #	Cône #	Kegel #	Cono #
+Botón redondo	Round button	Botão redondo	Bouton rond	Runder Knopf	Pulsante tondo
+Bombilla	Light bulb	Lâmpada	Ampoule	Glühbirne	Lampadina
+Bloque # en horquilla	Block # forked	Bloco # em garfo	Bloc # en fourche	Block # gegabelt	Blocco # a forcella
+Bloque # con studs laterales	Block # with side studs	Bloco # com pinos laterais	Bloc # avec tenons latéraux	Block # mit seitlichen Noppen	Blocco # con bottoncini laterali
+Bisagra con pin	Hinge with pin	Dobradiça com pino	Charnière avec pin	Scharnier mit Pin	Cerniera con pin
+Bisagra con eje	Hinge with axle	Dobradiça com eixo	Charnière avec axe	Scharnier mit Achse	Cerniera con asse
+Base convexa #	Convex base #	Base convexa #	Base convexe #	Gewölbter Boden #	Base convessa #
+Barra #L con tope	Bar #L with stop	Barra #L com batente	Barre #L avec butée	Stange #L mit Anschlag	Barra #L con fermo
+Barra #L	Bar #L	Barra #L	Barre #L	Stange #L	Barra #L
+Asiento curvo #	Curved seat #	Assento curvo #	Siège courbe #	Gebogener Sitz #	Sedile curvo #
+Articulación lisa	Smooth joint	Articulação lisa	Articulation lisse	Glattes Gelenk	Snodo liscio
+Arco cóncavo #	Concave arch #	Arco côncavo #	Arche concave #	Hohler Bogen #	Arco concavo #
+Arco curvo #⅔	Curved arch #⅔	Arco curvo #⅔	Arche courbe #⅔	Gebogener Bogen #⅔	Arco curvo #⅔
+Arco #	Arch #	Arco #	Arche #	Bogen #	Arco #
+Antena, tramo	Antenna, section	Antena, trecho	Antenne, tronçon	Antenne, Abschnitt	Antenna, tratto
+Antena, punta	Antenna, tip	Antena, ponta	Antenne, pointe	Antenne, Spitze	Antenna, punta
+Anillo de embrague	Clutch ring	Anel de embreagem	Bague d'embrayage	Kupplungsring	Anello frizione

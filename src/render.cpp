@@ -2,8 +2,14 @@
 #include <SDL.h>
 #include <cstdio>
 #include <cstddef>
+#ifdef __EMSCRIPTEN__
+#define GLSL "#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D; precision highp sampler2DShadow;\n"
+#else
+#define GLSL "#version 330 core\n"
+#endif
 namespace bl {
-static GLuint sh(GLenum t, const char* s) { GLuint o = glCreateShader(t); const char* p[2] = {"#version 330 core\n", s}; glShaderSource(o, 2, p, nullptr); glCompileShader(o); GLint ok; glGetShaderiv(o, GL_COMPILE_STATUS, &ok); if (!ok) { char b[2000]; glGetShaderInfoLog(o, 2000, nullptr, b); SDL_Log("shader: %s\n%s", b, s); fprintf(stderr, "shader: %s\n", b); } return o; }
+// Los shaders valen para OpenGL 3.3 y WebGL 2: GLSL ES no convierte enteros solo, así que todo número real lleva su punto.
+static GLuint sh(GLenum t, const char* s) { GLuint o = glCreateShader(t); const char* p[2] = {GLSL, s}; glShaderSource(o, 2, p, nullptr); glCompileShader(o); GLint ok; glGetShaderiv(o, GL_COMPILE_STATUS, &ok); if (!ok) { char b[2000]; glGetShaderInfoLog(o, 2000, nullptr, b); SDL_Log("shader: %s\n%s", b, s); fprintf(stderr, "shader: %s\n", b); } return o; }
 GLuint programa(const char* v, const char* f) { GLuint p = glCreateProgram(); glAttachShader(p, sh(GL_VERTEX_SHADER, v)); glAttachShader(p, sh(GL_FRAGMENT_SHADER, f)); glLinkProgram(p); return p; }
 static void um(GLuint p, const char* n, const mat4& m) { glUniformMatrix4fv(glGetUniformLocation(p, n), 1, 0, m.m); }
 static void u3(GLuint p, const char* n, vec3 v) { glUniform3f(glGetUniformLocation(p, n), v.x, v.y, v.z); }
@@ -11,14 +17,14 @@ static void u1i(GLuint p, const char* n, int v) { glUniform1i(glGetUniformLocati
 static void u2(GLuint p, const char* n, float a, float b) { glUniform2f(glGetUniformLocation(p, n), a, b); }
 
 static const char* VP = R"(layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in float mat; layout(location=3) in vec4 q; layout(location=4) in vec4 t; layout(location=5) in vec4 col;
-uniform mat4 VP; out vec3 P, N; flat out vec4 C; flat out float A; out float M; vec3 rot(vec4 q, vec3 v){ vec3 c=2*cross(q.xyz,v); return v+q.w*c+cross(q.xyz,c); }
+uniform mat4 VP; out vec3 P, N; flat out vec4 C; flat out float A; out float M; vec3 rot(vec4 q, vec3 v){ vec3 c=2.*cross(q.xyz,v); return v+q.w*c+cross(q.xyz,c); }
 void main(){ P=rot(q,p)+t.xyz; N=rot(q,n); C=col; A=t.w; M=mat; gl_Position=VP*vec4(P,1); })";
 static const char* LUZ = R"(uniform vec3 ojo, L; uniform mat4 SM; uniform sampler2DShadow sombra; uniform sampler2D ao; uniform vec2 px;
-float som(vec3 P, vec3 N){ vec4 s=SM*vec4(P+N*1.3,1); vec3 c=s.xyz*.5+.5; if(any(lessThan(c.xy,vec2(0)))||any(greaterThan(c.xy,vec2(1)))) return 1.; float r=0,w=0; vec2 e=1./vec2(textureSize(sombra,0)); for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){ float g=exp(-float(i*i+j*j)*.13); r+=g*texture(sombra,vec3(c.xy+vec2(i,j)*e*1.25,c.z-.0004)); w+=g; } return r/w; }
+float som(vec3 P, vec3 N){ vec4 s=SM*vec4(P+N*1.3,1); vec3 c=s.xyz*.5+.5; if(any(lessThan(c.xy,vec2(0)))||any(greaterThan(c.xy,vec2(1)))) return 1.; float r=0.,w=0.; vec2 e=1./vec2(textureSize(sombra,0)); for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){ float g=exp(-float(i*i+j*j)*.13); r+=g*texture(sombra,vec3(c.xy+vec2(i,j)*e*1.25,c.z-.0004)); w+=g; } return r/w; }
 )";
 static const char* FP = R"(in vec3 P,N; flat in vec4 C; flat in float A; in float M; out vec4 o;
 float env(vec3 r){ float s=.35+.45*smoothstep(-.3,.9,r.y); s+=1.6*smoothstep(.80,.93,dot(r,normalize(vec3(-.35,.8,.5)))); s+=.7*smoothstep(.72,.9,dot(r,normalize(vec3(.8,.35,.3)))); return s; }
-void main(){ vec3 n=normalize(N), V=normalize(ojo-P); if(dot(n,V)<0) n=-n; vec3 c=pow(C.rgb,vec3(2.2)); int m=int(M+.5); if(m==1)c=vec3(.012); if(m==2)c=vec3(.10,.11,.12); if(m==3)c=vec3(.85); if(m>3){ const vec3 I[10]=vec3[10](vec3(.007,.061,.305),vec3(.40,.03,.26),vec3(.42),vec3(.65,.01,.01),vec3(.21,.24,.02),vec3(.12,.145,.013),vec3(.062,.08,.009),vec3(.019,.026,.004),vec3(.50,.22,.10),vec3(.80,.45,.01)); c=m==6?c*I[2]:I[min(m,13)-4]; } int ef=int(C.a+.5);
+void main(){ vec3 n=normalize(N), V=normalize(ojo-P); if(dot(n,V)<0.) n=-n; vec3 c=pow(C.rgb,vec3(2.2)); int m=int(M+.5); if(m==1)c=vec3(.012); if(m==2)c=vec3(.10,.11,.12); if(m==3)c=vec3(.85); if(m>3){ const vec3 I[10]=vec3[10](vec3(.007,.061,.305),vec3(.40,.03,.26),vec3(.42),vec3(.65,.01,.01),vec3(.21,.24,.02),vec3(.12,.145,.013),vec3(.062,.08,.009),vec3(.019,.026,.004),vec3(.50,.22,.10),vec3(.80,.45,.01)); c=m==6?c*I[2]:I[min(m,13)-4]; } int ef=int(C.a+.5);
  float s=som(P,n), a=texture(ao,gl_FragCoord.xy*px).r; float d=max(dot(n,L),0.)*s; float amb=mix(.36,.62,n.y*.5+.5)*a;
  vec3 r=c*(amb*1.02+d*.62)+c*c*.10*a; vec3 R=reflect(-V,n); float f=.04+.55*pow(1.-max(dot(n,V),0.),5.); float metal=A>1.5?1.:0.; vec3 F=mix(vec3(f),c,metal*.8); r=mix(r,r*.45,metal)+F*env(R)*mix(.55,1.,a)*(.6+.4*s)*(metal>.5?1.:.9);
  vec3 h=normalize(L+V); r+=pow(max(dot(n,h),0.),90.)*.35*s;
@@ -30,15 +36,15 @@ void main(){ vec3 n=normalize(N); float s=som(P,n), a=texture(ao,gl_FragCoord.xy
  if(M<.5){ float d=length(P.xz-vec2(-450,0)); float k=smoothstep(1500.,2600.,d); vec2 g=abs(fract(P.xz/20.+.5)-.5)*20.; float ce=length(P.xz); float dots=(1.-smoothstep(.5,1.1,length(g)))*(1.-smoothstep(200.,420.,ce))*.10; c=vec3(.93)*(1.-(1.-s)*vec3(.40,.385,.36))*mix(.45,1.,a)-dots; c=mix(c,vec3(.93),k); if(!gl_FrontFacing) discard; }
  else { vec3 k=pow(vec3(.80,.63,.44),vec3(2.2)); float t=h(floor(P.xy*vec2(.7,.12)+P.z*.3))*.05; float on=M>1.5?.92+.08*sin((P.x+P.z)*1.1):1.; k*=(.97+t)*on; c=k*(mix(.42,.66,n.y*.5+.5)*mix(.35,1.,a)+max(dot(n,L),0.)*s*.6); }
  o=vec4(c,1); })";
-static const char* VT = "out vec2 u; void main(){ u=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(u*2-1,0,1); }";
+static const char* VT = "out vec2 u; void main(){ u=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(u*2.-1.,0,1); }";
 static const char* FAO = R"(in vec2 u; out float o; uniform sampler2D z, nor; uniform mat4 IP, PR; uniform mat4 VW;
-vec3 pos(vec2 t){ vec4 p=IP*vec4(vec3(t,texture(z,t).r)*2-1,1); return p.xyz/p.w; }
-void main(){ float d=texture(z,u).r; if(d>=1.){o=1.;return;} vec3 p=pos(u), n=normalize(mat3(VW)*(texture(nor,u).xyz*2-1)); float a=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283, r=0; const int K=14;
- for(int i=0;i<K;i++){ float f=(i+.5)/K; float ra=mix(2.,26.,f*f), th=a+i*2.4; vec3 q=p+vec3(cos(th),sin(th),0)*ra; vec4 c=PR*vec4(q,1); vec2 t=c.xy/c.w*.5+.5; vec3 v=pos(t)-p; float l=length(v)+1e-3; r+=max(dot(n,v/l)-.08,0.)*(1.-smoothstep(12.,34.,l)); }
- o=clamp(1.-r/K*2.1,0.,1.); })";
-static const char* FBL = R"(in vec2 u; out float o; uniform sampler2D t, z; uniform vec2 e; uniform mat4 IP; float lz(vec2 q){ vec4 p=IP*vec4(0,0,texture(z,q).r*2-1,1); return p.z/p.w; }
-void main(){ float r=0,w=0,d=lz(u); for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){ vec2 q=u+vec2(i,j)*e; float k=max(1.-abs(lz(q)-d)/6.,.001); r+=k*texture(t,q).r; w+=k; } o=r/w; })";
-static const char* FFIN = R"(in vec2 u; out vec4 o; uniform sampler2D t; void main(){ vec3 c=texture(t,u).rgb; c=min(c,c/(1.+max(c-.8,0.)*.8)); o=vec4(pow(clamp(c*1.08,0.,1.),vec3(1/2.2)),1); })";
+vec3 pos(vec2 t){ vec4 p=IP*vec4(vec3(t,texture(z,t).r)*2.-1.,1); return p.xyz/p.w; }
+void main(){ float d=texture(z,u).r; if(d>=1.){o=1.;return;} vec3 p=pos(u), n=normalize(mat3(VW)*(texture(nor,u).xyz*2.-1.)); float a=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283, r=0.; const int K=14;
+ for(int i=0;i<K;i++){ float f=(float(i)+.5)/float(K); float ra=mix(2.,26.,f*f), th=a+float(i)*2.4; vec3 q=p+vec3(cos(th),sin(th),0)*ra; vec4 c=PR*vec4(q,1); vec2 t=c.xy/c.w*.5+.5; vec3 v=pos(t)-p; float l=length(v)+1e-3; r+=max(dot(n,v/l)-.08,0.)*(1.-smoothstep(12.,34.,l)); }
+ o=clamp(1.-r/float(K)*2.1,0.,1.); })";
+static const char* FBL = R"(in vec2 u; out float o; uniform sampler2D t, z; uniform vec2 e; uniform mat4 IP; float lz(vec2 q){ vec4 p=IP*vec4(0,0,texture(z,q).r*2.-1.,1); return p.z/p.w; }
+void main(){ float r=0.,w=0.,d=lz(u); for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){ vec2 q=u+vec2(i,j)*e; float k=max(1.-abs(lz(q)-d)/6.,.001); r+=k*texture(t,q).r; w+=k; } o=r/w; })";
+static const char* FFIN = R"(in vec2 u; out vec4 o; uniform sampler2D t; void main(){ vec3 c=texture(t,u).rgb; c=min(c,c/(1.+max(c-.8,0.)*.8)); o=vec4(pow(clamp(c*1.08,0.,1.),vec3(1./2.2)),1); })";
 
 Render::Malla Render::sube(const std::vector<Vert>& v, const std::vector<uint32_t>& i) {
   Malla m; m.n = (int)i.size(); glGenVertexArrays(1, &m.vao); glBindVertexArray(m.vao); glGenBuffers(1, &m.vbo); glBindBuffer(GL_ARRAY_BUFFER, m.vbo); glBufferData(GL_ARRAY_BUFFER, v.size() * 28, v.data(), GL_STATIC_DRAW);
@@ -65,12 +71,12 @@ bool Render::iniciar(const Mundo& m) {
   { float R = 9000; std::vector<Vert> v{{{-R, -1.2f, -R}, {0, 1, 0}, 0}, {{-R, -1.2f, R}, {0, 1, 0}, 0}, {{R, -1.2f, R}, {0, 1, 0}, 0}, {{R, -1.2f, -R}, {0, 1, 0}, 0}}; for (auto& x : v) x.p.y = -.25f; sueloM = sube(v, {0, 1, 2, 0, 2, 3}); }
   std::string a = std::string(LUZ) + FP, b = std::string(LUZ) + FS_SUELO; pPieza = programa(VP, a.c_str()); pSuelo = programa(VP, b.c_str());
   pProf = programa(VP, "in vec3 P,N; flat in vec4 C; flat in float A; in float M; out vec4 o; void main(){ if(A<.9) discard; o=vec4(normalize(N)*.5+.5,1); }"); pSombra = programa(VP, "in vec3 P,N; flat in vec4 C; flat in float A; in float M; void main(){ if(A<.9&&fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9,78.2)))*43758.5)>.3) discard; }");
-  pArista = programa("layout(location=0) in vec3 p; layout(location=3) in vec4 q; layout(location=4) in vec4 t; layout(location=5) in vec4 col; uniform mat4 VP; uniform vec3 ojo; uniform float nit; flat out vec4 C; vec3 rot(vec4 q, vec3 v){ vec3 c=2*cross(q.xyz,v); return v+q.w*c+cross(q.xyz,c); } void main(){ vec3 P=rot(q,p)+t.xyz; float d=distance(P,ojo); vec3 c=pow(col.rgb,vec3(2.2)); float l=dot(c,vec3(.3,.6,.1)); float f=smoothstep(3200.,700.,d); C=vec4(l<.05?mix(c,vec3(.30),.55):c*.28,(l<.05?.55:.5)*f*nit); if(col.a>3.5&&col.a<4.5||col.a>1.5&&col.a<2.5) C.a*=.25; gl_Position=VP*vec4(P+normalize(ojo-P)*(.12+d*.00025),1); }",
+  pArista = programa("layout(location=0) in vec3 p; layout(location=3) in vec4 q; layout(location=4) in vec4 t; layout(location=5) in vec4 col; uniform mat4 VP; uniform vec3 ojo; uniform float nit; flat out vec4 C; vec3 rot(vec4 q, vec3 v){ vec3 c=2.*cross(q.xyz,v); return v+q.w*c+cross(q.xyz,c); } void main(){ vec3 P=rot(q,p)+t.xyz; float d=distance(P,ojo); vec3 c=pow(col.rgb,vec3(2.2)); float l=dot(c,vec3(.3,.6,.1)); float f=smoothstep(3200.,700.,d); C=vec4(l<.05?mix(c,vec3(.30),.55):c*.28,(l<.05?.55:.5)*f*nit); if(col.a>3.5&&col.a<4.5||col.a>1.5&&col.a<2.5) C.a*=.25; gl_Position=VP*vec4(P+normalize(ojo-P)*(.12+d*.00025),1); }",
                       "flat in vec4 C; out vec4 o; void main(){ o=C; }");
   pAO = programa(VT, FAO); pBlur = programa(VT, FBL); pFin = programa(VT, FFIN);
   pIcono = programa(VP, "in vec3 P,N; flat in vec4 C; flat in float A; in float M; out vec4 o; void main(){ vec3 n=normalize(N),L=normalize(vec3(-.35,.8,.55)); int m=int(M+.5); vec3 c=C.rgb; if(m==1)c=vec3(.1); if(m==2)c=vec3(.36); if(m==3)c=vec3(.95); if(m>3){ const vec3 I[10]=vec3[10](vec3(.007,.061,.305),vec3(.40,.03,.26),vec3(.42),vec3(.65,.01,.01),vec3(.21,.24,.02),vec3(.12,.145,.013),vec3(.062,.08,.009),vec3(.019,.026,.004),vec3(.50,.22,.10),vec3(.80,.45,.01)); c=m==6?c*I[2]:pow(I[min(m,13)-4],vec3(.4545)); } float d=max(dot(n,L),0.); float s=pow(max(dot(reflect(-normalize(vec3(-.7,.84,1)),n),L),0.),20.); o=vec4(c*(.55+.5*d)+.05+.16*s,A>1.5?1.:max(A,.55)); }");
   glGenVertexArrays(1, &vaoV);
-  glGenFramebuffers(1, &fSombra); glGenTextures(1, &tSombra); glBindTexture(GL_TEXTURE_2D, tSombra); glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, 4096, 4096, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+  glGenFramebuffers(1, &fSombra); glGenTextures(1, &tSombra); glBindTexture(GL_TEXTURE_2D, tSombra); glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, 4096, 4096, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, nullptr);
   for (GLenum q : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glTexParameteri(GL_TEXTURE_2D, q, GL_LINEAR); for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D, q, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_FUNC, GL_LEQUAL);
   glBindFramebuffer(GL_FRAMEBUFFER, fSombra); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, tSombra, 0); glDrawBuffer(GL_NONE); glReadBuffer(GL_NONE);
   glGenFramebuffers(1, &fMS); glGenFramebuffers(1, &fRes); glGenFramebuffers(1, &fPre); glGenFramebuffers(2, fAO); glGenRenderbuffers(1, &rC); glGenRenderbuffers(1, &rZ); glGenTextures(1, &tRes); glGenTextures(1, &tNor); glGenTextures(1, &tZ); glGenTextures(2, tAO);
@@ -83,7 +89,7 @@ void Render::tam(int W, int H) {
   w = W; h = H;
   int s; glGetIntegerv(GL_MAX_SAMPLES, &s); s = s > 4 ? 4 : s; glBindRenderbuffer(GL_RENDERBUFFER, rC); glRenderbufferStorageMultisample(GL_RENDERBUFFER, s, GL_RGBA16F, w, h); glBindRenderbuffer(GL_RENDERBUFFER, rZ); glRenderbufferStorageMultisample(GL_RENDERBUFFER, s, GL_DEPTH_COMPONENT24, w, h);
   glBindFramebuffer(GL_FRAMEBUFFER, fMS); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rC); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, rZ);
-  tex(tRes, GL_RGBA16F, w, h, GL_RGBA, GL_FLOAT, GL_LINEAR); cuelga(fRes, tRes); tex(tNor, GL_RGBA8, w, h, GL_RGBA, GL_UNSIGNED_BYTE, GL_NEAREST); tex(tZ, GL_DEPTH_COMPONENT24, w, h, GL_DEPTH_COMPONENT, GL_FLOAT, GL_NEAREST); cuelga(fPre, tNor, tZ);
+  tex(tRes, GL_RGBA16F, w, h, GL_RGBA, GL_FLOAT, GL_LINEAR); cuelga(fRes, tRes); tex(tNor, GL_RGBA8, w, h, GL_RGBA, GL_UNSIGNED_BYTE, GL_NEAREST); tex(tZ, GL_DEPTH_COMPONENT24, w, h, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, GL_NEAREST); cuelga(fPre, tNor, tZ);
   for (int k = 0; k < 2; k++) { tex(tAO[k], GL_R8, w, h, GL_RED, GL_UNSIGNED_BYTE, GL_LINEAR); cuelga(fAO[k], tAO[k]); }
 }
 static const float FOV = .55f;
