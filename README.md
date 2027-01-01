@@ -4,6 +4,8 @@ App nativa (C++20, SDL2, OpenGL 3.3) para armar sets de ladrillos pieza por piez
 
 Sets incluidos: Radio retro (10334), Game Boy (72046), Ferrari 488 Pista (42235) y Luffy (40799).
 
+**Pruébala en el navegador: <https://rileydev23.github.io/bloques/>**
+
 En Windows 10/11, compílala (abajo) y ábrela con `Abrir Bloques.cmd`. Al empezar eliges el set; cada uno guarda su propia partida.
 
 Al abrirla, la palabra BLOQUES se arma con ladrillos y da paso al menú; cualquier tecla o clic la salta.
@@ -98,6 +100,10 @@ Español, inglés, portugués, francés, alemán e italiano. Por defecto, el del
 ## Versión web (en pruebas)
 
 `./web/build.sh` (necesita [Emscripten](https://emscripten.org) en `~/emsdk`) compila el mismo código para el navegador y lo deja en `build/web`. Para verlo: `python -m http.server 8321 --bind 127.0.0.1 --directory build/web` y abre `http://localhost:8321`. Las partidas y los manuales se guardan en el navegador: arrastra el PDF a la página (o «Elegir el PDF») y no sale de tu equipo; lo dibuja [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0, en `web/pdfjs`). Aún no está pensada para móvil. `?set=40799` abre un set y `?idioma=en` fuerza un idioma; para pasar un guion, copia `tests/guiones` en `build/web/g` y abre `?guion=/g/cajas.txt` (el resultado sale en la consola).
+
+## Contribuir
+
+¿Quieres añadir un set, un idioma o una función? Lee [CONTRIBUTING.md](CONTRIBUTING.md) y abre un pull request.
 
 ## Licencias y créditos
 
