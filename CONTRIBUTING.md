@@ -1,48 +1,48 @@
-# Cómo contribuir
+# Contributing
 
-*[English version](CONTRIBUTING.en.md)*
+*[Versión en español](CONTRIBUTING.es.md)*
 
-Gracias por echar una mano. Sirve casi todo: un set nuevo, una pieza que no encaja bien, un idioma, un fallo o una función.
+Thanks for lending a hand. Almost anything helps: a new set, a piece that doesn't fit properly, a language, a bug fix or a feature. Issues and pull requests can be in English or Spanish.
 
-## Antes de empezar
+## Before you start
 
-- **Cambio pequeño** (un fallo, una traducción, una pieza): abre directamente el pull request.
-- **Cambio grande** (función nueva, otra forma de jugar): abre primero un [issue](https://github.com/rileydev23/bloques/issues) y cuéntalo, para no trabajar en balde.
-- **Fallo sin arreglo**: abre un issue con los pasos para repetirlo, si fue en Windows o en la web (y qué navegador), y una captura.
+- **Small change** (a bug, a translation, a piece): open the pull request directly.
+- **Big change** (a new feature, another way to play): open an [issue](https://github.com/rileydev23/bloques/issues) first and describe it, so your work isn't wasted.
+- **Bug you can't fix**: open an issue with the steps to reproduce it, whether it happened on Windows or on the web (and in which browser), and a screenshot.
 
-## Abrir un pull request
+## Opening a pull request
 
-La rama `main` está protegida: los cambios entran por pull request y con una revisión aprobada.
+The `main` branch is protected: changes go in through a pull request with one approving review.
 
-1. Haz un fork y clónalo.
-2. Crea una rama: `git switch -c mi-cambio`
-3. Haz el cambio y pruébalo (abajo).
-4. Súbela a tu fork y abre el pull request hacia `main`.
+1. Fork the repository and clone your fork.
+2. Create a branch: `git switch -c my-change`
+3. Make the change and test it (see below).
+4. Push it to your fork and open the pull request against `main`.
 
-En la descripción pon qué cambia, por qué y cómo lo has probado. Si se ve en pantalla, añade una captura, pero sin páginas del manual. Un pull request por tema se revisa mucho antes que uno con varios.
+In the description, say what changes, why, and how you tested it. If the change is visible on screen, add a screenshot, but without any manual pages. A pull request about one thing gets reviewed much sooner than one that mixes several.
 
-## Probar
+## Testing
 
-Cómo compilar está en el [README](README.md#compilar-y-probar). Antes de abrir el pull request:
+How to build is in the [README](README.md#building-and-testing). Before opening the pull request:
 
-- `./build.sh` tiene que acabar con `0 fallas` y `0 fallos`.
-- Si tocas los controles, la caja o el manual, pasa también los guiones de `tests/guiones/`. Algunos necesitan el PDF de un set en `manuales/`; si no lo tienes, dilo en el pull request.
-- Si tocas `src/` o `web/`, comprueba que la [versión web](README.md#versión-web-en-pruebas) sigue compilando. Si no puedes instalar Emscripten, dilo y se comprueba en la revisión.
+- `./build.sh` must finish with `0 fallas` and `0 fallos` (both mean "0 failures").
+- If you touch the controls, the box or the manual, also run the scripts in `tests/guiones/`, for example `build/bloques.exe --guion tests/guiones/cajas.txt`. Some need a set's PDF in `manuales/`; if you don't have it, say so in the pull request.
+- If you touch `src/` or `web/`, check that the [web version](README.md#web-version-experimental) still builds. If you can't install Emscripten, say so and it will be checked during review.
 
-## Según lo que añadas
+## Depending on what you add
 
-- **Un set:** sigue [Añadir un set](README.md#añadir-un-set). `build/test_armado.exe <número>` debe armarlo sin fallos.
-- **Una pieza de LDraw:** actualiza `biblioteca/AUTORES-LDRAW.md` con `tools/autores.py`. Su licencia obliga a citar a sus autores.
-- **Un texto en pantalla:** va en español dentro de `tr("…")` y con su fila en `data/idiomas.tsv`. Si no sabes un idioma, dilo en el pull request.
-- **Un idioma:** añade su columna en `data/idiomas.tsv`. La letra sólo trae alfabeto latino.
-- **Código:** sigue el estilo que ya hay (C++20, nombres en español) y no añadas dependencias sin hablarlo antes.
+- **A set:** follow [Adding a set](README.md#adding-a-set). `build/test_armado.exe <number>` must assemble it without failures.
+- **An LDraw piece:** update `biblioteca/AUTORES-LDRAW.md` with `tools/autores.py`. The licence requires crediting its authors.
+- **On-screen text:** write it in Spanish inside `tr("…")` and add its row to `data/idiomas.tsv`. If you don't know one of the languages, say so in the pull request.
+- **A language:** add its column to `data/idiomas.tsv`. The font only covers the Latin alphabet.
+- **Code:** follow the existing style (C++20, names in Spanish) and don't add dependencies without discussing it first.
 
-## Lo que no se puede subir
+## What you can't upload
 
-- **Manuales**, ni enteros ni en páginas o capturas: son de The LEGO Group. El `.gitignore` ya excluye los PDF.
-- Mallas, imágenes, sonidos o letras de otros sin una licencia que permita redistribuirlos. Indica siempre el origen y la licencia.
-- Partidas guardadas, claves o datos personales.
+- **Manuals**, whole or as pages or screenshots: they belong to The LEGO Group. The `.gitignore` already excludes PDFs.
+- Other people's meshes, images, sounds or fonts without a licence that allows redistribution. Always state the source and the licence.
+- Saved games, keys or personal data.
 
-## Licencia
+## Licence
 
-Al enviar un cambio aceptas que tu código se publique con la licencia [MIT](LICENSE) del proyecto. Las mallas derivadas de LDraw siguen con CC BY 4.0.
+By submitting a change you agree to release your code under the project's [MIT licence](LICENSE). Meshes derived from LDraw remain under CC BY 4.0.
