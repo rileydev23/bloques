@@ -2,7 +2,12 @@
 // El juego sólo ve una ficha por manual en /manuales: una línea «BLOQUESPDF bytes hojas clave» y la portada en BMP.
 const Manuales = (() => {
   const base = new URL('pdfjs/', document.baseURI).href; let lib, bd, doc = null, cola = Promise.resolve();
-  const pdfjs = () => lib ??= import(base + 'pdf.min.mjs').then(m => { m.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs'; return m; });
+  // El lector se baja al arrancar, no al soltar el primer PDF: así un corte de red no parece un PDF estropeado. Si falla, se reintenta en cada uso.
+  let va = 0; const pdfjs = () => lib ??= (async () => {
+    const q = va++ ? '?' + Date.now() : ''; try {
+      const [m, w] = await Promise.all([import(base + 'pdf.min.mjs' + q), fetch(base + 'pdf.worker.min.mjs' + q).then(r => { if (!r.ok) throw Error(r.status); return r.text(); })]);
+      m.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([w], { type: 'text/javascript' })); return m;
+    } catch (e) { lib = null; throw e; } })();
   const abreBd = () => bd ??= new Promise((si, no) => { const q = indexedDB.open('bloques-manuales', 1); q.onupgradeneeded = () => q.result.createObjectStore('pdf'); q.onsuccess = () => si(q.result); q.onerror = () => { bd = null; no(q.error); }; });
   const pide = async (modo, f) => { const d = await abreBd(); return new Promise((si, no) => { const t = d.transaction('pdf', modo), q = f(t.objectStore('pdf')); t.oncomplete = () => si(q.result); t.onerror = t.onabort = () => no(t.error); }); };
   const abre = async blob => (await pdfjs()).getDocument({ data: new Uint8Array(await blob.arrayBuffer()), wasmUrl: base + 'wasm/', iccUrl: base + 'iccs/', cMapUrl: base + 'cmaps/', cMapPacked: true, standardFontDataUrl: base + 'standard_fonts/' }).promise;
@@ -24,6 +29,7 @@ const Manuales = (() => {
     Module._bl_aviso(0); let d; const nombre = archivo.name.replace(/[\/\\\n\r]/g, '_'), clave = archivo.size + '-' + nombre, ruta = '/tmp/' + nombre;
     try {
       if (!/\.pdf$/i.test(nombre)) { Module.ccall('bl_recibir', 'number', ['string'], [ruta]); return; }
+      try { await pdfjs(); } catch (e) { console.warn('lector', e); Module._bl_aviso(3); return; }
       try { d = await abre(archivo); } catch (e) { console.warn('pdf', e); Module._bl_aviso(1); return; }
       const cab = new TextEncoder().encode(`BLOQUESPDF ${archivo.size} ${d.numPages} ${clave}\n`), por = bmp(await dibuja(d, 1, 900)), t = new Uint8Array(cab.length + por.length); t.set(cab); t.set(por, cab.length);
       try { await pide('readwrite', s => s.put(archivo, clave)); } catch (e) { console.warn('guardar', e); Module._bl_aviso(2); return; }
@@ -39,5 +45,5 @@ const Manuales = (() => {
   const recibeTodos = fs => { for (const f of [...fs]) cola = cola.then(() => recibe(f)).catch(e => console.error(e)); return cola; };
   elige.onchange = () => { recibeTodos(elige.files); elige.value = ''; };
   addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); if (Module.listo) recibeTodos(e.dataTransfer.files); });
-  return { elegir: () => elige.click(), hoja: (...a) => { cola = cola.then(() => hoja(...a)); } };
+  return { prepara: () => pdfjs().catch(() => {}), elegir: () => elige.click(), hoja: (...a) => { cola = cola.then(() => hoja(...a)); } };
 })();

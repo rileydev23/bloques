@@ -1,1 +1,1 @@
-pdfjs-dist 6.5.438, de npm, sin cambios (sólo los archivos que se usan)
+pdfjs-dist 6.5.438, de npm, variante «legacy» (navegadores menos recientes), sin cambios (sólo los archivos que se usan)
